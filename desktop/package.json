@@ -1,0 +1,50 @@
+{
+  "name": "kana-path-desktop",
+  "productName": "Kana Path",
+  "version": "1.0.0",
+  "description": "さくらみち: learn Japanese kana, grammar and speaking",
+  "main": "main.js",
+  "author": "Kana Path",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --publish never"
+  },
+  "build": {
+    "appId": "app.kanapath.desktop",
+    "productName": "Kana Path",
+    "files": [
+      "main.js",
+      "app-url.json"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "out"
+    },
+    "mac": {
+      "category": "public.app-category.education",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "identity": null,
+      "artifactName": "KanaPath.${ext}"
+    },
+    "win": {
+      "target": "nsis",
+      "artifactName": "KanaPath-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}

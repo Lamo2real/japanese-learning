@@ -84,6 +84,12 @@ export default function App() {
   }, [])
 
   useEffect(() => {
+    const out = () => { setMe(null); setState('out') }
+    addEventListener('kp-signed-out', out)
+    return () => removeEventListener('kp-signed-out', out)
+  }, [])
+
+  useEffect(() => {
     apply(settings)
     refresh().then(async (ok) => {
       if (!ok) return setState('out')

@@ -30,6 +30,8 @@ export function refresh(): Promise<boolean> {
   refreshing ??= fetch('/api/auth/refresh', { method: 'POST', credentials: 'same-origin' })
     .then(async (r) => {
       if (!r.ok) {
+        // Was logged in, now the refresh cookie is gone or expired: send the learner to the login screen.
+        if (access) dispatchEvent(new Event('kp-signed-out'))
         access = null
         return false
       }
