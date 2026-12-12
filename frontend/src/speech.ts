@@ -29,7 +29,8 @@ type Rec = { lang: string; interimResults: boolean; maxAlternatives: number; sta
 
 const RecCtor = (globalThis as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec })
 const Recognition = RecCtor.SpeechRecognition ?? RecCtor.webkitSpeechRecognition
-export const canListen = () => !!Recognition
+// Electron ships the API but not Google's speech service, so the desktop app uses shadowing instead.
+export const canListen = () => !!Recognition && !/KanaPathDesktop/.test(navigator.userAgent)
 
 /** Listens once and resolves with every alternative heard ([] if nothing). */
 export function listen(): { done: Promise<string[]>; stop: () => void } {
