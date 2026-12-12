@@ -70,9 +70,6 @@ export function similarity(a: string, b: string): number {
   return 1 - d[b.length] / Math.max(a.length, b.length)
 }
 
-/** What the learner sees as the "meaning" of an item: romaji for single kana, English otherwise. */
-export const meaning = (i: Item) => i.en
-
 function distractors(item: Item, pool: Item[], n: number, field: 'jp' | 'en'): string[] {
   const same = pool.filter((p) => p.kind === item.kind && p.id !== item.id && p[field] !== item[field])
   let picks: Item[] = []
