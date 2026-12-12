@@ -108,7 +108,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: desktop/package-lock.json }
       - run: npm ci
-      - run: echo '{ "url": "${{ needs.deploy.outputs.url }}" }' > app-url.json
+      - name: Point the app at the deployed site
+        run: |
+          echo '{ "url": "${{ needs.deploy.outputs.url }}" }' > app-url.json
       - run: npm run dist
         env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' } # unsigned build (no Apple Developer ID yet)
       - uses: aws-actions/configure-aws-credentials@v4
