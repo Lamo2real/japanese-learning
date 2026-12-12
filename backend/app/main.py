@@ -134,7 +134,7 @@ def me(user_id: str = Depends(current_user)):
 @app.get("/api/progress")
 def progress(user_id: str = Depends(current_user)):
     lessons = db.query_prefix(f"USER#{user_id}", "LESSON#")
-    hist = db.query_prefix(f"USER#{user_id}", "HIST#")[-200:]
+    hist = db.query_prefix(f"USER#{user_id}", "HIST#", newest=200)
     srs = db.query_prefix(f"USER#{user_id}", "SRS#")
     now = datetime.now(timezone.utc).isoformat()
     return plain({

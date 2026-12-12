@@ -72,6 +72,8 @@ def test_session_updates_progress(client):
     p = client.get("/api/progress", headers=h).json()
     assert p["lessons"]["c1.s1"]["best"] == 8
     assert "k.i" in p["srs"] and len(p["history"]) == 1
+    user_pk = "USER#" + auth.read_access(h["Authorization"][7:])
+    assert db.query_prefix(user_pk, "HIST#", newest=1)[0]["lesson"] == "c1.s1"
     body["local_day"] = "2026-12-13"
     assert client.post("/api/sessions", json=body, headers=h).json()["streak"] == 2
     assert client.post("/api/sessions", json={**body, "correct": 11}, headers=h).status_code == 422

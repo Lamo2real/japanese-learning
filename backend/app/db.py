@@ -28,12 +28,12 @@ def put(item: dict, **kwargs):
     table().put_item(Item=item, **kwargs)
 
 
-def delete(pk: str, sk: str):
-    table().delete_item(Key={"pk": pk, "sk": sk})
-
-
-def query_prefix(pk: str, prefix: str) -> list[dict]:
-    items, kwargs = [], {"KeyConditionExpression": Key("pk").eq(pk) & Key("sk").begins_with(prefix)}
+def query_prefix(pk: str, prefix: str, newest: int | None = None) -> list[dict]:
+    """All items under pk whose sk starts with prefix, oldest first. newest=N reads only the last N."""
+    kwargs = {"KeyConditionExpression": Key("pk").eq(pk) & Key("sk").begins_with(prefix)}
+    if newest:
+        return table().query(**kwargs, ScanIndexForward=False, Limit=newest)["Items"][::-1]
+    items = []
     while True:
         page = table().query(**kwargs)
         items += page["Items"]
