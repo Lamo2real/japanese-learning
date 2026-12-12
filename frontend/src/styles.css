@@ -9,6 +9,7 @@
   --blossom: oklch(0.74 0.13 355);
   --lantern: oklch(0.66 0.19 35);
   --lantern-hi: oklch(0.72 0.19 40);
+  --lantern-edge: oklch(0.46 0.15 30);
   --amber: oklch(0.84 0.13 78);
   --matcha: oklch(0.80 0.14 140);
   --beni: oklch(0.70 0.17 20);
@@ -46,6 +47,7 @@
   --beni: oklch(0.55 0.19 22);
   --lantern: oklch(0.58 0.19 33);
   --lantern-hi: oklch(0.63 0.19 36);
+  --lantern-edge: oklch(0.42 0.15 30);
   color-scheme: light;
 }
 
@@ -66,8 +68,16 @@ body {
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 12px; }
 * { scrollbar-width: thin; scrollbar-color: oklch(0.74 0.13 355 / 0.5) transparent; }
 input, textarea { caret-color: var(--blossom); }
-button { font: inherit; color: inherit; cursor: pointer; }
-button:disabled { cursor: not-allowed; }
+button {
+  font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background-color 0.2s, color 0.2s;
+}
+/* Every press sinks a little and springs back; the press itself is quick, the release is soft. */
+button:not(:disabled):active { transform: scale(0.96); transition-duration: 0.06s; }
+/* Disabled buttons let the tap fall through, so main.tsx can answer it with the "not yet" sound and a shake. */
+button:disabled { cursor: not-allowed; pointer-events: none; }
+button.shake { animation: shake 0.32s var(--ease); }
+@keyframes shake { 20% { translate: -5px 0; } 45% { translate: 4px 0; } 70% { translate: -2px 0; } }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.2; margin: 0; text-wrap: balance; letter-spacing: 0.01em; }
 p { margin: 0; text-wrap: pretty; }
 .jp { font-family: var(--display); }
@@ -107,7 +117,7 @@ p { margin: 0; text-wrap: pretty; }
 }
 .nav button {
   flex: 1; display: grid; justify-items: center; gap: 2px; padding: 8px 4px; border: 0; background: none; border-radius: 16px;
-  font-size: 0.72rem; color: var(--text-2); transition: background 0.3s var(--ease), color 0.3s;
+  font-size: 0.72rem; color: var(--text-2);
 }
 .nav button[aria-current='page'] { color: var(--text); background: oklch(1 0 0 / 0.1); }
 .nav button[aria-current='page'] svg { color: var(--blossom); }
@@ -137,16 +147,18 @@ p { margin: 0; text-wrap: pretty; }
 
 /* ---------- buttons ---------- */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px;
-  border: 0; border-radius: 999px; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.01em;
-  transition: transform 0.25s var(--ease), background 0.25s, box-shadow 0.25s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px;
+  border: 0; border-radius: 12px; font-weight: 700; font-size: 1.02rem; letter-spacing: 0.02em;
 }
-.btn:active:not(:disabled) { transform: scale(0.97); }
-.btn-primary { background: var(--lantern); color: oklch(0.99 0.01 80); box-shadow: 0 6px 20px oklch(0.6 0.19 35 / 0.4), inset 0 1px 0 oklch(1 0 0 / 0.3); }
+/* Lacquer key: a flat vermilion face on a darker edge. Pressing pushes the face down onto the edge. */
+.btn-primary { background: var(--lantern); color: oklch(0.99 0.01 80); box-shadow: 0 4px 0 var(--lantern-edge); }
 .btn-primary:hover:not(:disabled) { background: var(--lantern-hi); }
-.btn-primary:disabled { background: oklch(0.5 0.03 300 / 0.5); box-shadow: none; color: var(--text-2); }
-.btn-ghost { background: oklch(1 0 0 / 0.08); box-shadow: inset 0 0 0 1px var(--line); }
-.btn-ghost:hover { background: oklch(1 0 0 / 0.14); }
+.btn-primary:not(:disabled):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--lantern-edge); }
+.btn-primary:disabled { background: oklch(0.45 0.02 300 / 0.5); color: var(--text-2); box-shadow: 0 4px 0 oklch(0.25 0.02 300 / 0.5); }
+.btn-ghost { background: oklch(1 0 0 / 0.06); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.2), 0 3px 0 oklch(0 0 0 / 0.25); }
+.btn-ghost:hover { background: oklch(1 0 0 / 0.12); }
+.btn-ghost:not(:disabled):active { transform: translateY(2px); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.2), 0 1px 0 oklch(0 0 0 / 0.25); }
+[data-theme='day'] .btn-ghost { background: oklch(1 0 0 / 0.5); box-shadow: inset 0 0 0 1px var(--line), 0 3px 0 oklch(0.4 0.04 300 / 0.2); }
 .btn-block { width: 100%; }
 .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 0; background: oklch(1 0 0 / 0.08); }
 .icon-btn:hover { background: oklch(1 0 0 / 0.15); }
@@ -230,7 +242,7 @@ p { margin: 0; text-wrap: pretty; }
 .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .opt {
   min-height: 64px; padding: 12px; border-radius: 18px; border: 1px solid var(--line); background: oklch(1 0 0 / 0.06);
-  font-size: 1.15rem; font-weight: 400; transition: transform 0.2s var(--ease), background 0.2s, border-color 0.2s;
+  font-size: 1.15rem; font-weight: 400; transition: transform 0.18s var(--ease), background 0.2s, border-color 0.2s;
 }
 .opt.jp { font-family: var(--display); font-size: 1.6rem; }
 .opt:hover:not(:disabled) { background: oklch(1 0 0 / 0.12); }
@@ -244,6 +256,7 @@ p { margin: 0; text-wrap: pretty; }
 .tiles { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .tile { font-family: var(--display); font-size: 1.35rem; padding: 8px 14px; border-radius: 14px; border: 1px solid var(--line); background: oklch(1 0 0 / 0.1); box-shadow: 0 3px 0 oklch(0 0 0 / 0.2); }
 .tile:disabled { opacity: 0.25; box-shadow: none; }
+.tile:not(:disabled):active { transform: translateY(2px); box-shadow: 0 1px 0 oklch(0 0 0 / 0.2); }
 .match { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .match .opt.done { opacity: 0.3; }
 .mic { justify-self: center; width: 108px; height: 108px; border-radius: 50%; border: 0; display: grid; place-items: center; background: var(--blossom); color: oklch(0.2 0.05 355); }
@@ -292,7 +305,7 @@ p { margin: 0; text-wrap: pretty; }
 .seg { display: inline-flex; padding: 3px; border-radius: 999px; background: oklch(0.1 0.02 290 / 0.35); }
 .seg button { border: 0; background: none; padding: 7px 12px; border-radius: 999px; font-size: 0.9rem; color: var(--text-2); }
 .seg button[aria-pressed='true'] { background: oklch(1 0 0 / 0.16); color: var(--text); font-weight: 700; }
-.switch { width: 54px; height: 32px; border-radius: 99px; border: 0; background: oklch(1 0 0 / 0.15); position: relative; flex: none; transition: background 0.25s; }
+.switch { width: 54px; height: 32px; border-radius: 99px; border: 0; background: oklch(1 0 0 / 0.15); position: relative; flex: none; }
 .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: white; transition: transform 0.3s var(--ease); }
 .switch[aria-checked='true'] { background: var(--matcha); }
 .switch[aria-checked='true']::after { transform: translateX(22px); }

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kana Path · Click sounds</title>
+<style>
+:root {
+  --sky-1: oklch(0.22 0.05 280); --sky-2: oklch(0.12 0.03 285);
+  --text: oklch(0.96 0.01 80); --text-2: oklch(0.82 0.025 300); --line: oklch(1 0 0 / 0.12);
+  --shu: oklch(0.62 0.19 33); --shu-edge: oklch(0.45 0.15 30); --blossom: oklch(0.74 0.13 355);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; color: var(--text); font: 16px/1.5 'Hiragino Sans', 'Yu Gothic', system-ui, sans-serif;
+  background: radial-gradient(120% 80% at 70% 0%, var(--sky-1), var(--sky-2)); padding: 32px 20px 64px; }
+main { max-width: 1040px; margin: 0 auto; display: grid; gap: 28px; }
+h1 { font: 700 2rem/1.2 'Hiragino Mincho ProN', 'Yu Mincho', serif; margin: 0; }
+h2 { font-size: 1.1rem; margin: 0 0 4px; }
+p { margin: 0; color: var(--text-2); }
+.cols { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); margin-top: 14px; }
+
+/* The new button feel, same as the app */
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px;
+  border: 0; border-radius: 12px; font-weight: 700; font-size: 1.02rem; letter-spacing: 0.02em;
+  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background-color 0.2s; }
+.btn-primary { background: var(--shu); color: oklch(0.99 0.01 80); box-shadow: 0 4px 0 var(--shu-edge); }
+.btn-primary:hover { background: oklch(0.66 0.19 35); }
+.btn-primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--shu-edge); transition-duration: 0.06s; }
+.btn-ghost { background: oklch(1 0 0 / 0.06); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.2), 0 3px 0 oklch(0 0 0 / 0.25); }
+.btn-ghost:active { transform: translateY(2px); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 0.2), 0 1px 0 oklch(0 0 0 / 0.25); transition-duration: 0.06s; }
+.btn[aria-disabled='true'] { background: oklch(0.4 0.02 300 / 0.5); color: var(--text-2); box-shadow: 0 4px 0 oklch(0.25 0.02 300 / 0.6); cursor: not-allowed; }
+.btn.shake { animation: shake 0.32s var(--ease); }
+@keyframes shake { 20% { transform: translateX(-5px) } 45% { transform: translateX(4px) } 70% { transform: translateX(-2px) } }
+
+.sample { min-height: 64px; justify-content: flex-start; text-align: left; padding: 10px 14px; gap: 12px; }
+.sample b { font: 700 1.25rem 'Hiragino Mincho ProN', 'Yu Mincho', serif; min-width: 2.2ch; }
+.sample span { font-weight: 400; font-size: 0.92rem; line-height: 1.25; }
+.sample.played { box-shadow: inset 0 0 0 2px var(--blossom), 0 3px 0 oklch(0 0 0 / 0.25); }
+.denied .sample b { color: oklch(0.78 0.12 25); }
+.demo { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 20px; border-radius: 16px; background: oklch(0.3 0.04 290 / 0.38); box-shadow: inset 0 1px 0 oklch(1 0 0 / 0.25); }
+@media (prefers-reduced-motion: reduce) { .btn, .btn:active { transition: none; transform: none; } .btn.shake { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Click sounds</h1>
+    <p>Tap a sample to hear it. Tell me one number from each column, for example <b>C7 and D2</b>. The sounds are generated live, with no audio files. Turn your volume up a little, because they are meant to be quiet.</p>
+  </header>
+
+  <section class="demo" aria-label="Button preview">
+    <button class="btn btn-primary" id="demo-ok">Check</button>
+    <button class="btn btn-ghost" id="demo-ghost">Hear it slowly</button>
+    <button class="btn btn-primary" id="demo-no" aria-disabled="true">Locked</button>
+    <p style="flex-basis:100%">Button preview: the first two play your current click choice, and the locked one plays your denied choice and shakes.</p>
+  </section>
+
+  <div class="cols">
+    <section>
+      <h2>Normal clicks</h2>
+      <p>Short and soft, so you can hear them all day.</p>
+      <div class="grid" id="clicks"></div>
+    </section>
+    <section class="denied">
+      <h2>Denied clicks</h2>
+      <p>For a locked lesson or a button you can't use yet. Gentle "not yet", never harsh.</p>
+      <div class="grid" id="denied"></div>
+    </section>
+  </div>
+</main>
+<script>
+let A = null
+const ac = () => (A ??= new AudioContext())
+
+// One oscillator voice: frequency (optionally sliding), fast attack, exponential decay, optional lowpass.
+function osc({ f, to, t = 0, d = 0.08, g = 0.2, type = 'sine', lp }) {
+  const c = ac(), now = c.currentTime + t
+  const o = c.createOscillator(), v = c.createGain()
+  o.type = type
+  o.frequency.setValueAtTime(f, now)
+  if (to) o.frequency.exponentialRampToValueAtTime(to, now + d)
+  v.gain.setValueAtTime(0, now)
+  v.gain.linearRampToValueAtTime(g, now + 0.003)
+  v.gain.exponentialRampToValueAtTime(0.0001, now + d)
+  let out = o.connect(v)
+  if (lp) { const fl = c.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.value = lp; out = out.connect(fl) }
+  out.connect(c.destination)
+  o.start(now); o.stop(now + d + 0.02)
+}
+
+// A burst of filtered noise: taps, clacks, paper.
+function noise({ t = 0, d = 0.03, g = 0.3, f = 2000, q = 1, type = 'bandpass' }) {
+  const c = ac(), now = c.currentTime + t
+  const buf = c.createBuffer(1, Math.ceil(c.sampleRate * d), c.sampleRate)
+  const data = buf.getChannelData(0)
+  for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length) ** 2
+  const s = c.createBufferSource(), fl = c.createBiquadFilter(), v = c.createGain()
+  s.buffer = buf; fl.type = type; fl.frequency.value = f; fl.Q.value = q; v.gain.value = g
+  s.connect(fl).connect(v).connect(c.destination)
+  s.start(now)
+}
+
+const CLICKS = [
+  ['Wood block', () => { osc({ f: 900, d: 0.06, g: 0.22 }); osc({ f: 1800, d: 0.025, g: 0.08, type: 'triangle' }); noise({ d: 0.012, f: 2500, q: 3, g: 0.2 }) }],
+  ['Bamboo tap', () => { osc({ f: 620, to: 560, d: 0.05, g: 0.2, type: 'triangle' }); noise({ d: 0.015, f: 1800, q: 4, g: 0.25 }) }],
+  ['Koto pluck', () => { osc({ f: 784, d: 0.18, g: 0.12, type: 'triangle' }); osc({ f: 1568, d: 0.08, g: 0.04 }) }],
+  ['Paper tick', () => noise({ d: 0.012, f: 4000, type: 'highpass', g: 0.35 })],
+  ['Soft pop', () => osc({ f: 400, to: 900, d: 0.04, g: 0.2 })],
+  ['Water drop', () => osc({ f: 600, to: 1600, d: 0.06, g: 0.16 })],
+  ['Tiny rin bell', () => { osc({ f: 2093, d: 0.3, g: 0.05 }); osc({ f: 5235, d: 0.12, g: 0.015 }) }],
+  ['Glass tap', () => { osc({ f: 2600, d: 0.08, g: 0.07 }); osc({ f: 3900, d: 0.05, g: 0.03 }) }],
+  ['Pebble', () => { noise({ d: 0.03, f: 1200, q: 8, g: 0.5 }); osc({ f: 300, d: 0.02, g: 0.1 }) }],
+  ['Felt key', () => { osc({ f: 220, d: 0.05, g: 0.25 }); noise({ d: 0.02, f: 800, type: 'lowpass', g: 0.3 }) }],
+  ['Shamisen pluck', () => osc({ f: 440, d: 0.14, g: 0.12, type: 'sawtooth', lp: 2200 })],
+  ['Little taiko', () => osc({ f: 160, to: 90, d: 0.09, g: 0.35 })],
+  ['Classic tick', () => osc({ f: 1500, d: 0.012, g: 0.06, type: 'square' })],
+  ['Mokugyo', () => { osc({ f: 700, to: 650, d: 0.09, g: 0.2 }); osc({ f: 1400, d: 0.04, g: 0.06 }) }],
+  ['Chopsticks', () => { noise({ d: 0.01, f: 3000, q: 6, g: 0.4 }); noise({ t: 0.025, d: 0.01, f: 3300, q: 6, g: 0.3 }) }],
+  ['Bubble', () => osc({ f: 300, to: 700, d: 0.05, g: 0.18 })],
+  ['Pentatonic tick', () => osc({ f: 1174.7, d: 0.06, g: 0.09 })],
+  ['Snap', () => { noise({ d: 0.02, f: 2200, q: 2, g: 0.35 }); osc({ f: 1800, d: 0.01, g: 0.05 }) }],
+  ['Hyoshigi clap', () => { noise({ d: 0.05, f: 1600, q: 12, g: 0.6 }); osc({ f: 1600, d: 0.03, g: 0.05, type: 'triangle' }) }],
+  ['Velvet', () => { osc({ f: 520, d: 0.035, g: 0.12 }); noise({ d: 0.01, f: 1500, type: 'lowpass', g: 0.2 }) }],
+]
+
+const DENIED = [
+  ['Low thud', () => osc({ f: 160, to: 110, d: 0.12, g: 0.35 })],
+  ['Double bonk', () => { osc({ f: 220, d: 0.07, g: 0.22 }); osc({ f: 196, t: 0.09, d: 0.09, g: 0.22 }) }],
+  ['Muted buzz', () => osc({ f: 110, d: 0.14, g: 0.18, type: 'square', lp: 600 })],
+  ['Falling pair', () => { osc({ f: 440, d: 0.08, g: 0.12, type: 'triangle' }); osc({ f: 330, t: 0.08, d: 0.12, g: 0.12, type: 'triangle' }) }],
+  ['Soft wobble', () => { osc({ f: 300, d: 0.18, g: 0.12 }); osc({ f: 308, d: 0.18, g: 0.12 }) }],
+  ['Closed door', () => { noise({ d: 0.1, f: 500, type: 'lowpass', g: 0.5 }); osc({ f: 90, d: 0.1, g: 0.3 }) }],
+  ['Taiko flam', () => { osc({ f: 140, to: 80, d: 0.08, g: 0.3 }); osc({ f: 140, to: 80, t: 0.05, d: 0.1, g: 0.3 }) }],
+  ['Koto bend down', () => osc({ f: 523, to: 440, d: 0.2, g: 0.12, type: 'triangle' })],
+  ['Wooden "no"', () => { osc({ f: 500, d: 0.06, g: 0.2 }); osc({ f: 420, t: 0.08, d: 0.07, g: 0.2 }) }],
+  ['Dull bell', () => { osc({ f: 330, d: 0.25, g: 0.1 }); osc({ f: 347, d: 0.25, g: 0.1 }) }],
+  ['Tsk tsk', () => { noise({ d: 0.03, f: 3000, type: 'highpass', g: 0.3 }); noise({ t: 0.08, d: 0.03, f: 3000, type: 'highpass', g: 0.3 }) }],
+  ['Rubber', () => osc({ f: 260, to: 180, d: 0.1, g: 0.22, type: 'triangle', lp: 900 })],
+  ['Minor second', () => { osc({ f: 392, d: 0.15, g: 0.09, type: 'triangle' }); osc({ f: 415.3, d: 0.15, g: 0.09, type: 'triangle' }) }],
+  ['Muted pluck', () => osc({ f: 196, d: 0.1, g: 0.2, type: 'sawtooth', lp: 400 })],
+  ['Three steps down', () => [659.3, 523.3, 440].forEach((f, i) => osc({ f, t: i * 0.06, d: 0.08, g: 0.09 }))],
+  ['Low hum', () => osc({ f: 150, d: 0.2, g: 0.25 })],
+  ['Nuh-uh', () => { osc({ f: 494, d: 0.07, g: 0.1, type: 'triangle' }); osc({ f: 415.3, t: 0.1, d: 0.12, g: 0.1, type: 'triangle' }) }],
+  ['Wood bonk', () => { osc({ f: 380, to: 300, d: 0.08, g: 0.22 }); noise({ d: 0.02, f: 900, q: 3, g: 0.25 }) }],
+  ['Soft error tone', () => osc({ f: 233, d: 0.18, g: 0.14, type: 'triangle' })],
+  ['Damp drum', () => { osc({ f: 120, to: 70, d: 0.14, g: 0.35 }); noise({ d: 0.04, f: 300, type: 'lowpass', g: 0.4 }) }],
+]
+
+let pick = { C: 0, D: 0 }
+function fill(id, list, prefix) {
+  const el = document.getElementById(id)
+  list.forEach(([name, play], i) => {
+    const b = document.createElement('button')
+    b.className = 'btn btn-ghost sample'
+    b.innerHTML = `<b>${prefix}${i + 1}</b><span>${name}</span>`
+    b.onclick = () => {
+      play()
+      pick[prefix] = i
+      el.querySelectorAll('.played').forEach((x) => x.classList.remove('played'))
+      b.classList.add('played')
+    }
+    el.append(b)
+  })
+}
+fill('clicks', CLICKS, 'C')
+fill('denied', DENIED, 'D')
+
+document.getElementById('demo-ok').onclick = () => CLICKS[pick.C][1]()
+document.getElementById('demo-ghost').onclick = () => CLICKS[pick.C][1]()
+const no = document.getElementById('demo-no')
+no.onclick = () => {
+  DENIED[pick.D][1]()
+  no.classList.remove('shake'); void no.offsetWidth; no.classList.add('shake')
+}
+</script>
+</body>
+</html>
