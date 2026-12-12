@@ -48,7 +48,7 @@ resource "aws_iam_role_policy" "lambda_table" {
     Version = "2012-10-17"
     Statement = [{
       Effect   = "Allow"
-      Action   = ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:DeleteItem", "dynamodb:Query"]
+      Action   = ["dynamodb:GetItem", "dynamodb:PutItem", "dynamodb:UpdateItem", "dynamodb:Query"]
       Resource = aws_dynamodb_table.main.arn
     }]
   })
@@ -97,6 +97,15 @@ resource "aws_apigatewayv2_route" "api" {
   target    = "integrations/${aws_apigatewayv2_integration.api.id}"
 }
 
+# Login and sign-up get their own routes with their own small budget, so a flood there
+# gets 429s on those routes only and can't use up the shared limit everyone else needs.
+resource "aws_apigatewayv2_route" "auth" {
+  for_each  = toset(["POST /api/auth/login", "POST /api/auth/register"])
+  api_id    = aws_apigatewayv2_api.api.id
+  route_key = each.value
+  target    = "integrations/${aws_apigatewayv2_integration.api.id}"
+}
+
 resource "aws_apigatewayv2_stage" "api" {
   api_id      = aws_apigatewayv2_api.api.id
   name        = "$default"
@@ -104,6 +113,14 @@ resource "aws_apigatewayv2_stage" "api" {
   default_route_settings {
     throttling_burst_limit = 50
     throttling_rate_limit  = 25
+  }
+  dynamic "route_settings" {
+    for_each = aws_apigatewayv2_route.auth
+    content {
+      route_key              = route_settings.value.route_key
+      throttling_burst_limit = 10
+      throttling_rate_limit  = 5
+    }
   }
 }
 

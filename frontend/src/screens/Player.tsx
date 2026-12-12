@@ -1,7 +1,8 @@
 import { CheckCircle2, Flame, Sparkles, Volume2, X, XCircle } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { api, localDay, type SessionResult } from '../api'
-import { navigate, PASS, type Ctx } from '../App'
+import { navigate, type Ctx } from '../App'
+import { PASS } from '../unlock'
 import { burst } from '../components/Sakura'
 import { CHAPTERS, ITEMS } from '../content'
 import { buildChapterTest, buildLesson, buildReview, display, exItems, romaji, type Ex, type Plan } from '../engine'
@@ -39,6 +40,7 @@ export default function Player({ ctx, route }: { ctx: Ctx; route: string }) {
   const itemResults = useRef(new Map<string, boolean>())
   const retried = useRef(new Set<Ex>())
   const started = useRef(Date.now())
+  const saveId = useRef(crypto.randomUUID()) // same id on retry, so the server counts the session once
 
   const finish = useCallback(async (s: { correct: number; total: number }) => {
     setPhase('result')
@@ -48,7 +50,7 @@ export default function Player({ ctx, route }: { ctx: Ctx; route: string }) {
       const r = await api<SessionResult>('/api/sessions', {
         method: 'POST',
         body: JSON.stringify({
-          lesson: plan!.lessonId, kind: plan!.kind, correct: s.correct, total: Math.max(1, s.total),
+          id: saveId.current, lesson: plan!.lessonId, kind: plan!.kind, correct: s.correct, total: Math.max(1, s.total),
           seconds: Math.round((Date.now() - started.current) / 1000), local_day: localDay(),
           items: [...itemResults.current].map(([id, correct]) => ({ id, correct })),
         }),

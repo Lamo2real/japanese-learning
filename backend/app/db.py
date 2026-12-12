@@ -4,7 +4,9 @@ USER#<id>      / PROFILE       -> profile + password hash + stats
 USER#<id>      / LESSON#<id>   -> best grade, attempts
 USER#<id>      / SRS#<item>    -> spaced-repetition state
 USER#<id>      / HIST#<iso ts> -> one finished session (for charts)
+USER#<id>      / DONE#<id>     -> saved session result, so a retried save counts once (TTL)
 REFRESH#<hash> / TOKEN         -> refresh token record (TTL attribute: ttl)
+LOGINFAIL#<email> / COUNT      -> wrong passwords in the current 15 min window (TTL)
 """
 import os
 from functools import lru_cache
@@ -26,6 +28,12 @@ def get(pk: str, sk: str):
 
 def put(item: dict, **kwargs):
     table().put_item(Item=item, **kwargs)
+
+
+def update(pk: str, sk: str, expr: str, values: dict, **kwargs) -> dict:
+    """Change only the named attributes, so concurrent writers don't erase each other's fields."""
+    return table().update_item(Key={"pk": pk, "sk": sk}, UpdateExpression=expr, ExpressionAttributeValues=values,
+                               ReturnValues="ALL_NEW", **kwargs)["Attributes"]
 
 
 def query_prefix(pk: str, prefix: str, newest: int | None = None) -> list[dict]:

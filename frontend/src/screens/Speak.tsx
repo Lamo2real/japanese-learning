@@ -1,7 +1,8 @@
 import { ArrowLeft, Lock, Mic, Volume2 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { api, localDay, type SessionResult } from '../api'
-import { chapterUnlocked, navigate, type Ctx } from '../App'
+import { navigate, type Ctx } from '../App'
+import { chapterUnlocked } from '../unlock'
 import { CHAPTERS, SCENARIOS, type Scenario } from '../content'
 import { display, romaji, speechMatches } from '../engine'
 import { canListen, chime, listen, say } from '../speech'
@@ -38,7 +39,9 @@ function RolePlay({ sc, ctx }: { sc: Scenario; ctx: Ctx }) {
   const [heard, setHeard] = useState('')
   const [results, setResults] = useState<boolean[]>([])
   const [final, setFinal] = useState<SessionResult | null>(null)
+  const [saveError, setSaveError] = useState('')
   const started = useRef(Date.now())
+  const saveId = useRef(crypto.randomUUID()) // same id on retry, so the server counts the scene once
   const stop = useRef<() => void>(() => {})
   const line = sc.lines[step]
   const done = step >= sc.lines.length
@@ -56,13 +59,18 @@ function RolePlay({ sc, ctx }: { sc: Scenario; ctx: Ctx }) {
 
   useEffect(() => () => stop.current(), [])
 
-  useEffect(() => {
-    if (!done || final) return
+  const save = () => {
+    setSaveError('')
     const correct = results.filter(Boolean).length
     api<SessionResult>('/api/sessions', {
       method: 'POST',
-      body: JSON.stringify({ lesson: sc.id, kind: 'speaking', correct, total: Math.max(1, results.length), seconds: Math.round((Date.now() - started.current) / 1000), local_day: localDay(), items: [] }),
-    }).then((r) => { setFinal(r); chime('finish'); if (r.grade >= 7) burst(innerWidth / 2, innerHeight / 3); ctx.reload() }).catch(() => {})
+      body: JSON.stringify({ id: saveId.current, lesson: sc.id, kind: 'speaking', correct, total: Math.max(1, results.length), seconds: Math.round((Date.now() - started.current) / 1000), local_day: localDay(), items: [] }),
+    }).then((r) => { setFinal(r); chime('finish'); if (r.grade >= 7) burst(innerWidth / 2, innerHeight / 3); ctx.reload().catch(() => {}) })
+      .catch((e) => setSaveError(e instanceof Error ? e.message : 'Could not save.'))
+  }
+
+  useEffect(() => {
+    if (done && !final) save()
   }, [done]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const advance = (ok: boolean) => {
@@ -119,8 +127,9 @@ function RolePlay({ sc, ctx }: { sc: Scenario; ctx: Ctx }) {
         <div className="result glass strong">
           <div className="grade-ring"><b className="num">{final?.grade ?? '·'}</b><span>out of 10</span></div>
           <h2>{results.filter(Boolean).length} of {results.length} lines spoken</h2>
+          {saveError && <p className="error" role="alert">{saveError} <button className="btn btn-ghost" onClick={save}>Try again</button></p>}
           <div className="row">
-            <button className="btn btn-ghost" onClick={() => { setStep(0); setResults([]); setFinal(null); started.current = Date.now() }}>Play again</button>
+            <button className="btn btn-ghost" onClick={() => { setStep(0); setResults([]); setFinal(null); setSaveError(''); started.current = Date.now(); saveId.current = crypto.randomUUID() }}>Play again</button>
             <button className="btn btn-primary" onClick={() => navigate('/speak')}>More scenes</button>
           </div>
         </div>

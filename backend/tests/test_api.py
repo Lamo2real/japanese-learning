@@ -46,13 +46,45 @@ def test_refresh_rotates_and_detects_reuse(client, monkeypatch):
     assert r.status_code == 200 and r.json()["access_token"]
     second = client.cookies.get("kp_refresh")
     assert second and second != first
-    # Old token reused long after rotation -> whole login family is revoked.
+    assert client.post("/api/auth/refresh").status_code == 200  # the successor gets used
+    third = client.cookies.get("kp_refresh")
+    # Old token reused long after its successor was used -> whole login family is revoked.
     real_time = auth.time.time
     monkeypatch.setattr(auth.time, "time", lambda: real_time() + 120)
     client.cookies.set("kp_refresh", first, path="/api/auth")
     assert client.post("/api/auth/refresh").status_code == 401
-    client.cookies.set("kp_refresh", second, path="/api/auth")
+    client.cookies.set("kp_refresh", third, path="/api/auth")
     assert client.post("/api/auth/refresh").status_code == 401
+
+
+def test_lost_refresh_reply_keeps_login(client, monkeypatch):
+    register(client)
+    first = client.cookies.get("kp_refresh")
+    assert client.post("/api/auth/refresh").status_code == 200
+    lost = client.cookies.get("kp_refresh")  # the phone never stored this one
+    real_time = auth.time.time
+    monkeypatch.setattr(auth.time, "time", lambda: real_time() + 3600)
+    client.cookies.set("kp_refresh", first, path="/api/auth")
+    r = client.post("/api/auth/refresh")
+    assert r.status_code == 200
+    fresh = r.cookies.get("kp_refresh")
+    client.cookies.clear()
+    client.cookies.set("kp_refresh", lost, path="/api/auth")
+    assert client.post("/api/auth/refresh").status_code == 401  # the lost successor is retired
+    client.cookies.set("kp_refresh", fresh, path="/api/auth")
+    assert client.post("/api/auth/refresh").status_code == 200  # the learner is still logged in
+
+
+def test_login_locks_after_repeated_wrong_passwords(client, monkeypatch):
+    register(client)
+    wrong = {"email": "a@b.co", "password": "wrongwrong"}
+    for _ in range(10):
+        assert client.post("/api/auth/login", json=wrong).status_code == 401
+    assert client.post("/api/auth/login", json={**wrong, "password": "hunter2hunter2"}).status_code == 429
+    import app.main as main
+    real_time = main.time.time
+    monkeypatch.setattr(main.time, "time", lambda: real_time() + 16 * 60)
+    assert client.post("/api/auth/login", json={**wrong, "password": "hunter2hunter2"}).status_code == 200
 
 
 def test_logout_revokes(client):
@@ -77,6 +109,10 @@ def test_session_updates_progress(client):
     body["local_day"] = "2026-12-13"
     assert client.post("/api/sessions", json=body, headers=h).json()["streak"] == 2
     assert client.post("/api/sessions", json={**body, "correct": 11}, headers=h).status_code == 422
+    # A retried save (same id) counts once.
+    once = client.post("/api/sessions", json={**body, "id": "3f2a-retry"}, headers=h).json()
+    assert client.post("/api/sessions", json={**body, "id": "3f2a-retry"}, headers=h).json() == once
+    assert client.get("/api/progress", headers=h).json()["lessons"]["c1.s1"]["attempts"] == 3
     assert client.put("/api/settings", json={"settings": {"theme": "night", "speed": 0.9}}, headers=h).status_code == 200
     assert client.get("/api/me", headers=h).json()["settings"]["speed"] == 0.9
 

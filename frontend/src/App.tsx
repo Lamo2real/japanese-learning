@@ -1,8 +1,7 @@
 import { BarChart3, BookOpen, Map, Mic, Settings as SettingsIcon } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
-import { api, DEFAULT_SETTINGS, refresh, type Me, type Progress, type Settings } from './api'
+import { api, ApiError, DEFAULT_SETTINGS, refresh, type Me, type Progress, type Settings } from './api'
 import Sakura from './components/Sakura'
-import { CHAPTERS, type Chapter } from './content'
 import { setRate, setSounds } from './speech'
 import Auth from './screens/Auth'
 import Home from './screens/Home'
@@ -28,27 +27,6 @@ function usePath() {
   return path
 }
 
-// ---------- unlock rules (docs/RESEARCH.md: mastery gate at 7 on the chapter test) ----------
-export const PASS = 7
-export const testId = (c: Chapter) => `${c.id}.test`
-export function chapterUnlocked(c: Chapter, p: Progress) {
-  if (c.n === 1) return true
-  const prev = CHAPTERS.find((x) => x.n === c.n - 1)!
-  return (p.lessons[testId(prev)]?.best ?? 0) >= PASS
-}
-export function lessonUnlocked(c: Chapter, i: number, p: Progress) {
-  return chapterUnlocked(c, p) && (i === 0 || !!p.lessons[c.sessions[i - 1].id])
-}
-export function nextUp(p: Progress): { chapter: Chapter; index: number } | null {
-  for (const c of CHAPTERS) {
-    if (!chapterUnlocked(c, p)) return null
-    if ((p.lessons[testId(c)]?.best ?? 0) >= PASS) continue
-    const i = c.sessions.findIndex((s) => !p.lessons[s.id])
-    return { chapter: c, index: i } // i === -1 means: all lessons done, take the chapter test
-  }
-  return null
-}
-
 export interface Ctx {
   me: Me
   progress: Progress
@@ -58,11 +36,12 @@ export interface Ctx {
   signOut: () => void
 }
 
+const PENDING = 'kp_settings_pending'
 const EMPTY: Progress = { lessons: {}, history: [], srs: {}, due: [] }
 
 export default function App() {
   const path = usePath()
-  const [state, setState] = useState<'loading' | 'out' | 'in'>('loading')
+  const [state, setState] = useState<'loading' | 'out' | 'in' | 'offline'>('loading')
   const [me, setMe] = useState<Me | null>(null)
   const [progress, setProgress] = useState<Progress>(EMPTY)
   const [settings, setSettings] = useState<Settings>(() => ({ ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem('kp_settings') ?? '{}') }))
@@ -76,12 +55,20 @@ export default function App() {
     setSounds(s.sounds)
   }
 
+  // A settings change that never reached the server wins over the server's older copy.
+  const pushSettings = (s: Settings) => {
+    localStorage.setItem(PENDING, '1')
+    api('/api/settings', { method: 'PUT', body: JSON.stringify({ settings: s }) })
+      .then(() => localStorage.removeItem(PENDING)).catch(() => {})
+  }
+
   const reload = useCallback(async () => {
     const [m, p] = await Promise.all([api<Me>('/api/me'), api<Progress>('/api/progress')])
     setMe(m)
     setProgress(p)
-    if (m.settings && Object.keys(m.settings).length) apply({ ...DEFAULT_SETTINGS, ...m.settings })
-  }, [])
+    if (localStorage.getItem(PENDING)) pushSettings({ ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem('kp_settings') ?? '{}') })
+    else if (m.settings && Object.keys(m.settings).length) apply({ ...DEFAULT_SETTINGS, ...m.settings })
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     const out = () => { setMe(null); setState('out') }
@@ -89,17 +76,23 @@ export default function App() {
     return () => removeEventListener('kp-signed-out', out)
   }, [])
 
+  // Only a real 401 means logged out. No signal or a server hiccup must not show the login screen.
+  const boot = async () => {
+    setState('loading')
+    const ok = await refresh()
+    if (ok === false) return setState('out')
+    if (ok === null) return setState('offline')
+    try {
+      await reload()
+      setState('in')
+    } catch (e) {
+      setState(e instanceof ApiError && e.status === 401 ? 'out' : 'offline')
+    }
+  }
+
   useEffect(() => {
     apply(settings)
-    refresh().then(async (ok) => {
-      if (!ok) return setState('out')
-      try {
-        await reload()
-        setState('in')
-      } catch {
-        setState('out')
-      }
-    })
+    boot()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -107,7 +100,7 @@ export default function App() {
     me, progress, settings, reload,
     saveSettings: (s) => {
       apply(s)
-      api('/api/settings', { method: 'PUT', body: JSON.stringify({ settings: s }) }).catch(() => {})
+      pushSettings(s)
     },
     signOut: () => {
       setMe(null)
@@ -119,6 +112,13 @@ export default function App() {
   const scene = <Sakura density={settings.petals} />
 
   if (state === 'loading') return <>{scene}<div className="center" style={{ position: 'relative', zIndex: 1 }}><p className="jp" style={{ fontSize: '2rem' }}>さくらみち</p></div></>
+  if (state === 'offline') {
+    return <>{scene}<div className="center" style={{ position: 'relative', zIndex: 1 }}><div className="panel glass stack" role="alert">
+      <p className="jp" style={{ fontSize: '2rem', margin: 0 }}>さくらみち</p>
+      <p>No connection right now. You're still logged in.</p>
+      <button className="btn btn-primary" onClick={boot}>Try again</button>
+    </div></div></>
+  }
   if (state === 'out' || !ctx) {
     return <>{scene}<Auth onDone={async () => { await reload(); setState('in'); navigate('/') }} /></>
   }
@@ -127,7 +127,7 @@ export default function App() {
   const learn = path.match(/^\/learn\/(c\d\d)\.s(\d\d)$/)
   const test = path.match(/^\/test\/(c\d\d)$/)
   if (learn || test || path === '/review') {
-    return <>{scene}<Player ctx={ctx} route={path} /></>
+    return <>{scene}<Player key={path} ctx={ctx} route={path} /></>
   }
 
   const tabs = [
