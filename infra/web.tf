@@ -32,14 +32,16 @@ data "aws_cloudfront_origin_request_policy" "api" {
   name = "Managed-AllViewerExceptHostHeader"
 }
 
-# Any path without a file extension is an app route: serve index.html.
+# Real files live in /assets/, /downloads/ or the root (/sw.js, /icon-192.png). Everything else is an
+# app route and gets index.html; routes can contain dots (/learn/c01.s01), so don't test for a dot.
 resource "aws_cloudfront_function" "spa" {
   name    = "${local.name}-spa"
   runtime = "cloudfront-js-2.0"
   code    = <<-JS
     function handler(event) {
       var r = event.request;
-      if (!r.uri.includes('.')) r.uri = '/index.html';
+      var file = r.uri.indexOf('/assets/') === 0 || r.uri.indexOf('/downloads/') === 0 || /^\/[\w.-]+\.\w+$/.test(r.uri);
+      if (!file) r.uri = '/index.html';
       return r;
     }
   JS
