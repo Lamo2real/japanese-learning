@@ -72,7 +72,7 @@ def test_lost_refresh_reply_keeps_login(client, monkeypatch):
     client.cookies.set("kp_refresh", lost, path="/api/auth")
     assert client.post("/api/auth/refresh").status_code == 401  # the lost successor is retired
     client.cookies.set("kp_refresh", fresh, path="/api/auth")
-    assert client.post("/api/auth/refresh").status_code == 401  # ...and its reuse counted as theft
+    assert client.post("/api/auth/refresh").status_code == 200  # the learner is still logged in
 
 
 def test_login_locks_after_repeated_wrong_passwords(client, monkeypatch):

@@ -2,7 +2,7 @@
 // renewed on every refresh), so the learner stays logged in as long as they open the app monthly.
 let access: string | null = null
 let expiresAt = 0
-let refreshing: Promise<boolean> | null = null
+let refreshing: Promise<boolean | null> | null = null
 
 export class ApiError extends Error {
   constructor(public status: number, message: string) {
@@ -25,20 +25,22 @@ function store(body: { access_token: string; expires_in: number }) {
   expiresAt = Date.now() + (body.expires_in - 60) * 1000 // refresh a minute early
 }
 
-/** Single-flight refresh, so parallel requests don't rotate the cookie twice. */
-export function refresh(): Promise<boolean> {
+/** Single-flight refresh, so parallel requests don't rotate the cookie twice.
+ * true = logged in, false = logged out (401), null = can't tell right now (offline or server error). */
+export function refresh(): Promise<boolean | null> {
   refreshing ??= fetch('/api/auth/refresh', { method: 'POST', credentials: 'same-origin' })
     .then(async (r) => {
-      if (!r.ok) {
+      if (r.status === 401) {
         // Was logged in, now the refresh cookie is gone or expired: send the learner to the login screen.
         if (access) dispatchEvent(new Event('kp-signed-out'))
         access = null
         return false
       }
+      if (!r.ok) return null
       store(await r.json())
       return true
     })
-    .catch(() => false)
+    .catch(() => null)
     .finally(() => { refreshing = null })
   return refreshing
 }

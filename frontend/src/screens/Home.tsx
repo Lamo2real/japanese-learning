@@ -1,6 +1,7 @@
 import { Check, ChevronDown, Flame, Lock, Play, RotateCcw, Sparkles, Trophy } from 'lucide-react'
 import { useState } from 'react'
-import { chapterUnlocked, lessonUnlocked, navigate, nextUp, PASS, testId, type Ctx } from '../App'
+import { navigate, type Ctx } from '../App'
+import { chapterUnlocked, lessonUnlocked, nextUp, PASS, testId } from '../unlock'
 import DownloadBanner from '../components/DownloadBanner'
 import { CHAPTERS, type Chapter } from '../content'
 
