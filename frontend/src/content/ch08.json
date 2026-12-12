@@ -1,0 +1,582 @@
+{
+  "id": "c08",
+  "n": 8,
+  "title": "Is it? Isn't it?",
+  "jpTitle": "これ は なん です か",
+  "summary": "Make です sentences, say what something is not, ask questions, point at things, and ask prices.",
+  "sessions": [
+    {
+      "id": "c08.s01",
+      "title": "Is and isn't",
+      "goal": "You'll be able to say what someone is, and what they are not.",
+      "teach": "To say \"is not\", swap です for じゃ ありません.\n\nわたし は いしゃ です。 I am a doctor.\nわたし は いしゃ じゃ ありません。 I am not a doctor.\n\nでは ありません means exactly the same, just a little more formal. Both are correct.\n\nAdd さん after other people's names (never your own): たなか さん.",
+      "items": [
+        {
+          "id": "w.san.honorific",
+          "jp": "さん",
+          "en": "Mr. / Ms. (after a name)",
+          "kind": "word",
+          "hint": "Never use it for yourself."
+        },
+        {
+          "id": "w.isha",
+          "jp": "いしゃ",
+          "en": "doctor",
+          "kind": "word",
+          "asr": [
+            "医者"
+          ]
+        },
+        {
+          "id": "w.kaishain",
+          "jp": "かいしゃいん",
+          "en": "office worker",
+          "kind": "word",
+          "asr": [
+            "会社員"
+          ]
+        },
+        {
+          "id": "s.c08.s01.1",
+          "jp": "わたし は いしゃ じゃ ありません。",
+          "en": "I am not a doctor.",
+          "kind": "sentence",
+          "alt": [
+            "わたし は いしゃ では ありません。"
+          ],
+          "asr": [
+            "私は医者じゃありません",
+            "私は医者ではありません"
+          ]
+        },
+        {
+          "id": "s.c08.s01.2",
+          "jp": "たなか さん は かいしゃいん です。",
+          "en": "Mr. Tanaka is an office worker.",
+          "kind": "sentence",
+          "asr": [
+            "田中さんは会社員です"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c08.s02",
+      "title": "Asking questions",
+      "goal": "You'll be able to turn any statement into a question.",
+      "teach": "Here's the easiest grammar in Japanese: to make a question, add か to the end. No word order changes!\n\nせんせい です。 He is a teacher.\nせんせい です か。 Is he a teacher?\n\nなん means \"what\": なん です か。 What is it?",
+      "items": [
+        {
+          "id": "w.nan",
+          "jp": "なん",
+          "en": "what",
+          "kind": "word",
+          "hint": "Becomes なに before を (later).",
+          "asr": [
+            "何"
+          ]
+        },
+        {
+          "id": "s.c08.s02.1",
+          "jp": "たなか さん は せんせい です か。",
+          "en": "Is Mr. Tanaka a teacher?",
+          "kind": "sentence",
+          "asr": [
+            "田中さんは先生ですか"
+          ]
+        },
+        {
+          "id": "s.c08.s02.2",
+          "jp": "いいえ、 せんせい じゃ ありません。",
+          "en": "No, he isn't a teacher.",
+          "kind": "sentence",
+          "alt": [
+            "いいえ、 せんせい では ありません。"
+          ],
+          "asr": [
+            "いいえ先生じゃありません",
+            "いいえ先生ではありません"
+          ]
+        },
+        {
+          "id": "s.c08.s02.3",
+          "jp": "なん です か。",
+          "en": "What is it?",
+          "kind": "sentence",
+          "asr": [
+            "何ですか"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c08.s03",
+      "title": "This, that, that over there",
+      "goal": "You'll be able to point at things and ask what they are.",
+      "teach": "Japanese has three \"this/that\" words, based on distance:\n\nこれ: this (near me)\nそれ: that (near you)\nあれ: that over there (far from both of us)\nどれ: which one?\n\nThe ko, so, a, do pattern will come back again and again.",
+      "items": [
+        {
+          "id": "w.kore",
+          "jp": "これ",
+          "en": "this (near me)",
+          "kind": "word",
+          "asr": [
+            "これ"
+          ]
+        },
+        {
+          "id": "w.sore",
+          "jp": "それ",
+          "en": "that (near you)",
+          "kind": "word",
+          "asr": [
+            "それ"
+          ]
+        },
+        {
+          "id": "w.are",
+          "jp": "あれ",
+          "en": "that over there",
+          "kind": "word",
+          "asr": [
+            "あれ"
+          ]
+        },
+        {
+          "id": "w.dore",
+          "jp": "どれ",
+          "en": "which one?",
+          "kind": "word",
+          "asr": [
+            "どれ"
+          ]
+        },
+        {
+          "id": "s.c08.s03.1",
+          "jp": "これ は ほん です。",
+          "en": "This is a book.",
+          "kind": "sentence",
+          "asr": [
+            "これは本です"
+          ]
+        },
+        {
+          "id": "s.c08.s03.2",
+          "jp": "それ は なん です か。",
+          "en": "What is that?",
+          "kind": "sentence",
+          "asr": [
+            "それは何ですか"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c08.s04",
+      "title": "Mine and yours",
+      "goal": "You'll be able to say who something belongs to with の.",
+      "teach": "の links two nouns, like \"'s\" in English.\n\nわたし の ほん: my book\nたなか さん の かさ: Mr. Tanaka's umbrella\n\nTo ask \"whose?\", use だれ の: だれ の かさ です か。 Whose umbrella is it?",
+      "items": [
+        {
+          "id": "w.dare",
+          "jp": "だれ",
+          "en": "who",
+          "kind": "word",
+          "asr": [
+            "誰"
+          ]
+        },
+        {
+          "id": "w.kaban",
+          "jp": "かばん",
+          "en": "bag",
+          "kind": "word",
+          "asr": [
+            "鞄",
+            "かばん"
+          ]
+        },
+        {
+          "id": "w.kasa",
+          "jp": "かさ",
+          "en": "umbrella",
+          "kind": "word",
+          "asr": [
+            "傘"
+          ]
+        },
+        {
+          "id": "s.c08.s04.1",
+          "jp": "これ は わたし の ほん です。",
+          "en": "This is my book.",
+          "kind": "sentence",
+          "asr": [
+            "これは私の本です"
+          ]
+        },
+        {
+          "id": "s.c08.s04.2",
+          "jp": "それ は だれ の かさ です か。",
+          "en": "Whose umbrella is that?",
+          "kind": "sentence",
+          "asr": [
+            "それは誰の傘ですか"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c08.s05",
+      "title": "Me too",
+      "goal": "You'll be able to say \"also\" with も.",
+      "teach": "も means \"also\" or \"too\". It replaces は (don't use both).\n\nアンナ さん は がくせい です。 Anna is a student.\nわたし も がくせい です。 I'm a student too.",
+      "items": [
+        {
+          "id": "w.tomodachi",
+          "jp": "ともだち",
+          "en": "friend",
+          "kind": "word",
+          "asr": [
+            "友達"
+          ]
+        },
+        {
+          "id": "s.c08.s05.1",
+          "jp": "わたし も がくせい です。",
+          "en": "I'm a student too.",
+          "kind": "sentence",
+          "asr": [
+            "私も学生です"
+          ]
+        },
+        {
+          "id": "s.c08.s05.2",
+          "jp": "これ も わたし の かばん です。",
+          "en": "This is my bag too.",
+          "kind": "sentence",
+          "asr": [
+            "これも私の鞄です"
+          ]
+        },
+        {
+          "id": "s.c08.s05.3",
+          "jp": "ともだち も にほんじん です。",
+          "en": "My friend is Japanese too.",
+          "kind": "sentence",
+          "asr": [
+            "友達も日本人です"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c08.s06",
+      "title": "Here and there",
+      "goal": "You'll be able to ask where something is.",
+      "teach": "Remember ko, so, a, do? It works for places too:\n\nここ: here\nそこ: there (near you)\nあそこ: over there\nどこ: where?\n\nトイレ は どこ です か。 Where is the restroom? A sentence worth knowing by heart!",
+      "items": [
+        {
+          "id": "w.koko",
+          "jp": "ここ",
+          "en": "here",
+          "kind": "word",
+          "asr": [
+            "ここ"
+          ]
+        },
+        {
+          "id": "w.soko",
+          "jp": "そこ",
+          "en": "there (near you)",
+          "kind": "word",
+          "asr": [
+            "そこ"
+          ]
+        },
+        {
+          "id": "w.asoko",
+          "jp": "あそこ",
+          "en": "over there",
+          "kind": "word",
+          "asr": [
+            "あそこ"
+          ]
+        },
+        {
+          "id": "w.doko",
+          "jp": "どこ",
+          "en": "where",
+          "kind": "word",
+          "asr": [
+            "どこ"
+          ]
+        },
+        {
+          "id": "w.toire",
+          "jp": "トイレ",
+          "en": "restroom, toilet",
+          "kind": "word",
+          "asr": [
+            "トイレ"
+          ]
+        },
+        {
+          "id": "s.c08.s06.1",
+          "jp": "トイレ は どこ です か。",
+          "en": "Where is the restroom?",
+          "kind": "sentence",
+          "asr": [
+            "トイレはどこですか"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c08.s07",
+      "title": "Numbers to 100",
+      "goal": "You'll be able to say any number from 11 to 100.",
+      "teach": "Big numbers are just building blocks.\n\n11 = じゅう + いち = じゅういち\n20 = に + じゅう = にじゅう\n25 = にじゅう + ご = にじゅうご\n\nFor 40, 70 and 90 use よんじゅう, ななじゅう and きゅうじゅう. 100 is ひゃく.",
+      "items": [
+        {
+          "id": "w.juuichi",
+          "jp": "じゅういち",
+          "en": "eleven",
+          "kind": "word",
+          "asr": [
+            "11",
+            "十一"
+          ]
+        },
+        {
+          "id": "w.nijuu",
+          "jp": "にじゅう",
+          "en": "twenty",
+          "kind": "word",
+          "asr": [
+            "20",
+            "二十"
+          ]
+        },
+        {
+          "id": "w.sanjuu",
+          "jp": "さんじゅう",
+          "en": "thirty",
+          "kind": "word",
+          "asr": [
+            "30",
+            "三十"
+          ]
+        },
+        {
+          "id": "w.yonjuu",
+          "jp": "よんじゅう",
+          "en": "forty",
+          "kind": "word",
+          "hint": "Not しじゅう in everyday speech.",
+          "asr": [
+            "40",
+            "四十"
+          ]
+        },
+        {
+          "id": "w.nijuugo",
+          "jp": "にじゅうご",
+          "en": "twenty-five",
+          "kind": "word",
+          "asr": [
+            "25",
+            "二十五"
+          ]
+        },
+        {
+          "id": "w.hyaku",
+          "jp": "ひゃく",
+          "en": "one hundred",
+          "kind": "word",
+          "asr": [
+            "100",
+            "百"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c08.s08",
+      "title": "How much?",
+      "goal": "You'll be able to ask and understand prices.",
+      "teach": "Shopping time! いくら means \"how much\", and prices end in えん (yen).\n\nこれ は いくら です か。 How much is this?\nひゃく えん です。 It's 100 yen.\n\nYou'll often hear \"en\" pronounced as one word with the number: ひゃくえん.",
+      "items": [
+        {
+          "id": "w.en",
+          "jp": "えん",
+          "en": "yen",
+          "kind": "word",
+          "asr": [
+            "円"
+          ]
+        },
+        {
+          "id": "w.ikura",
+          "jp": "いくら",
+          "en": "how much",
+          "kind": "word",
+          "asr": [
+            "いくら"
+          ]
+        },
+        {
+          "id": "s.c08.s08.1",
+          "jp": "これ は いくら です か。",
+          "en": "How much is this?",
+          "kind": "sentence",
+          "asr": [
+            "これはいくらですか"
+          ]
+        },
+        {
+          "id": "s.c08.s08.2",
+          "jp": "ひゃく えん です。",
+          "en": "It's 100 yen.",
+          "kind": "sentence",
+          "alt": [
+            "ひゃくえん です。"
+          ],
+          "asr": [
+            "100円です",
+            "百円です"
+          ]
+        },
+        {
+          "id": "s.c08.s08.3",
+          "jp": "それ は ごじゅう えん です。",
+          "en": "That one is 50 yen.",
+          "kind": "sentence",
+          "alt": [
+            "それ は ごじゅうえん です。"
+          ],
+          "asr": [
+            "それは50円です",
+            "それは五十円です"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c08.s09",
+      "title": "Whose car?",
+      "goal": "You'll be able to combine の, questions and prices.",
+      "items": [
+        {
+          "id": "w.kuruma",
+          "jp": "くるま",
+          "en": "car",
+          "kind": "word",
+          "asr": [
+            "車"
+          ]
+        },
+        {
+          "id": "s.c08.s09.1",
+          "jp": "あれ は だれ の くるま です か。",
+          "en": "Whose car is that over there?",
+          "kind": "sentence",
+          "asr": [
+            "あれは誰の車ですか"
+          ]
+        },
+        {
+          "id": "s.c08.s09.2",
+          "jp": "ちち の くるま です。",
+          "en": "It's my father's car.",
+          "kind": "sentence",
+          "asr": [
+            "父の車です"
+          ]
+        },
+        {
+          "id": "s.c08.s09.3",
+          "jp": "すみません、 コーヒー は いくら です か。",
+          "en": "Excuse me, how much is the coffee?",
+          "kind": "sentence",
+          "asr": [
+            "すみませんコーヒーはいくらですか"
+          ]
+        },
+        {
+          "id": "s.c08.s09.4",
+          "jp": "はちじゅう えん です。",
+          "en": "It's 80 yen.",
+          "kind": "sentence",
+          "alt": [
+            "はちじゅうえん です。"
+          ],
+          "asr": [
+            "80円です",
+            "八十円です"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c08.s10",
+      "title": "At the shop",
+      "goal": "You'll be able to find things, check ownership and ask prices in one exchange.",
+      "items": [
+        {
+          "id": "s.c08.s10.1",
+          "jp": "すみません。 トイレ は どこ です か。",
+          "en": "Excuse me. Where is the restroom?",
+          "kind": "sentence",
+          "asr": [
+            "すみませんトイレはどこですか"
+          ]
+        },
+        {
+          "id": "s.c08.s10.2",
+          "jp": "あそこ です。",
+          "en": "It's over there.",
+          "kind": "sentence",
+          "asr": [
+            "あそこです"
+          ]
+        },
+        {
+          "id": "s.c08.s10.3",
+          "jp": "これ は アンナ さん の かばん です か。",
+          "en": "Is this your bag, Anna?",
+          "kind": "sentence",
+          "hint": "Japanese often uses the name where English says \"you\".",
+          "asr": [
+            "これはアンナさんの鞄ですか"
+          ]
+        },
+        {
+          "id": "s.c08.s10.4",
+          "jp": "いいえ、 わたし の じゃ ありません。",
+          "en": "No, it's not mine.",
+          "kind": "sentence",
+          "alt": [
+            "いいえ、 わたし の では ありません。"
+          ],
+          "asr": [
+            "いいえ私のじゃありません",
+            "いいえ私のではありません"
+          ]
+        },
+        {
+          "id": "s.c08.s10.5",
+          "jp": "それ も ひゃく えん です か。",
+          "en": "Is that one 100 yen too?",
+          "kind": "sentence",
+          "alt": [
+            "それ も ひゃくえん です か。"
+          ],
+          "asr": [
+            "それも100円ですか",
+            "それも百円ですか"
+          ]
+        }
+      ]
+    }
+  ]
+}

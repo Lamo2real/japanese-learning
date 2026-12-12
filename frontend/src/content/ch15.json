@@ -1,0 +1,142 @@
+{
+  "id": "c15",
+  "n": 15,
+  "title": "Wants, Experience and Ability",
+  "jpTitle": "したい こと と できる こと",
+  "summary": "Say what you want to do and want to have, what you have done in your life, and what you can do.",
+  "sessions": [
+    {
+      "id": "c15.s01",
+      "title": "I want to...",
+      "goal": "You'll be able to say what you want to do with たい.",
+      "teach": "To say you want to DO something, take the ます form, drop ます, add たい:\nたべます → たべたい\nいきます → いきたい\n\nAdd です to be polite: たべたい です (I want to eat). Drop it with friends.\n\nThe object can take を or が: すし が たべたい です. が sounds a little more heartfelt.",
+      "items": [
+        { "id": "g.tabetai", "jp": "たべたい です", "en": "I want to eat.", "kind": "phrase", "alt": ["たべたい"], "asr": ["食べたいです", "食べたい"] },
+        { "id": "g.ikitai", "jp": "いきたい です", "en": "I want to go.", "kind": "phrase", "alt": ["いきたい"], "asr": ["行きたいです", "行きたい"] },
+        { "id": "g.nomitai", "jp": "のみたい です", "en": "I want to drink.", "kind": "phrase", "alt": ["のみたい"], "asr": ["飲みたいです", "飲みたい"] },
+        { "id": "s.c15.s01.1", "jp": "にほん に いきたい です。", "en": "I want to go to Japan.", "kind": "sentence", "alt": ["にほん に いきたい。", "にほん へ いきたい です。"], "asr": ["日本に行きたいです", "日本に行きたい"] },
+        { "id": "s.c15.s01.2", "jp": "すし が たべたい です。", "en": "I want to eat sushi.", "kind": "sentence", "alt": ["すし を たべたい です。", "すし が たべたい。"], "asr": ["寿司が食べたいです", "寿司を食べたいです", "すしが食べたい"] }
+      ]
+    },
+    {
+      "id": "c15.s02",
+      "title": "Didn't want to",
+      "goal": "You'll be able to say what you don't want to do, and what you wanted to do.",
+      "teach": "たい ends in い, so it conjugates exactly like an い-adjective from chapter 12:\n\nたべたい: want to eat\nたべたくない: don't want to eat\nたべたかった: wanted to eat\nたべたくなかった: didn't want to eat\n\nAdd です for politeness. Asking a boss なに が したい です か can sound a bit direct; with friends it's perfect.",
+      "items": [
+        { "id": "g.tabetakunai", "jp": "たべたくない です", "en": "I don't want to eat.", "kind": "phrase", "alt": ["たべたくない", "たべたく ありません"], "asr": ["食べたくないです", "食べたくない"] },
+        { "id": "g.mitakatta", "jp": "みたかった です", "en": "I wanted to see it.", "kind": "phrase", "alt": ["みたかった"], "asr": ["見たかったです", "見たかった"] },
+        { "id": "g.ikitakunakatta", "jp": "いきたくなかった です", "en": "I didn't want to go.", "kind": "phrase", "alt": ["いきたくなかった", "いきたく ありませんでした"], "asr": ["行きたくなかったです", "行きたくなかった"] },
+        { "id": "s.c15.s02.1", "jp": "なに が したい です か。", "en": "What do you want to do?", "kind": "sentence", "alt": ["なに を したい です か。", "なに が したい？", "なに したい？"], "asr": ["何がしたいですか", "何をしたいですか", "何したい"] },
+        { "id": "s.c15.s02.2", "jp": "きょう は はたらきたくない です。", "en": "I don't want to work today.", "kind": "sentence", "alt": ["きょう は はたらきたくない。"], "hint": "はたらく = to work", "asr": ["今日は働きたくないです", "今日は働きたくない"] }
+      ]
+    },
+    {
+      "id": "c15.s03",
+      "title": "I want a...",
+      "goal": "You'll be able to say what thing you want with ほしい.",
+      "teach": "For wanting a THING, not an action, use ほしい: thing が ほしい です.\n\nあたらしい くるま が ほしい です: I want a new car.\n\nKeep the split clear: an action uses たい (みず が のみたい, I want to drink water); a thing uses ほしい (みず が ほしい, I want water).\n\nほしい is an い-adjective too: ほしくない, ほしかった.",
+      "items": [
+        { "id": "w.hoshii", "jp": "ほしい", "en": "wanted; to want (a thing)", "kind": "word", "hint": "Thing が ほしい です.", "asr": ["欲しい"] },
+        { "id": "g.hoshikunai", "jp": "ほしくない です", "en": "I don't want it.", "kind": "phrase", "alt": ["ほしくない", "ほしく ありません"], "asr": ["欲しくないです", "欲しくない"] },
+        { "id": "g.hoshikatta", "jp": "ほしかった です", "en": "I wanted it.", "kind": "phrase", "alt": ["ほしかった"], "asr": ["欲しかったです", "欲しかった"] },
+        { "id": "w.c15.atarashii", "jp": "あたらしい", "en": "new", "kind": "word", "asr": ["新しい"] },
+        { "id": "s.c15.s03.1", "jp": "あたらしい くるま が ほしい です。", "en": "I want a new car.", "kind": "sentence", "alt": ["あたらしい くるま が ほしい。"], "asr": ["新しい車が欲しいです", "新しい車が欲しい"] },
+        { "id": "s.c15.s03.2", "jp": "みず が ほしい です。", "en": "I'd like some water.", "kind": "sentence", "alt": ["みず が ほしい。"], "asr": ["水が欲しいです", "水が欲しい"] }
+      ]
+    },
+    {
+      "id": "c15.s04",
+      "title": "The た-form",
+      "goal": "You'll be able to make the casual past (た-form) of verbs.",
+      "teach": "The た-form is the casual past. Good news: it's built exactly like the て-form, with た instead of て (and だ instead of で).\n\nたべて → たべた (ate)\nのんで → のんだ (drank)\nいって → いった (went)\nして → した (did)\nきて → きた (came)\n\nWith friends, きのう えいが を みた means 'I watched a movie yesterday.' It also builds the next pattern.",
+      "items": [
+        { "id": "g.tabeta", "jp": "たべた", "en": "ate", "kind": "word", "hint": "たべて → たべた", "asr": ["食べた"] },
+        { "id": "g.nonda", "jp": "のんだ", "en": "drank", "kind": "word", "hint": "のんで → のんだ", "asr": ["飲んだ"] },
+        { "id": "g.itta", "jp": "いった", "en": "went", "kind": "word", "hint": "いって → いった", "asr": ["行った"] },
+        { "id": "g.shita", "jp": "した", "en": "did", "kind": "word", "hint": "して → した", "asr": ["した"] },
+        { "id": "g.kita", "jp": "きた", "en": "came", "kind": "word", "hint": "きて → きた", "asr": ["来た"] },
+        { "id": "s.c15.s04.1", "jp": "きのう えいが を みた。", "en": "I watched a movie yesterday.", "kind": "sentence", "alt": ["きのう えいが を みました。"], "asr": ["昨日映画を見た", "昨日映画を見ました"] }
+      ]
+    },
+    {
+      "id": "c15.s05",
+      "title": "Have you ever?",
+      "goal": "You'll be able to talk about life experiences with たことが あります.",
+      "teach": "To talk about experience ('I have done it at some point'), use た-form + こと が あります.\n\nすし を たべた こと が あります: I have eaten sushi (before, in my life).\nきのう すし を たべました: I ate sushi (yesterday, one event).\n\nEnglish 'I have eaten' can mean either; Japanese splits them. If there's a specific time like 'yesterday', use ました.",
+      "items": [
+        { "id": "g.tabetakotogaarimasu", "jp": "たべた こと が あります", "en": "I have eaten it (before).", "kind": "phrase", "alt": ["たべた こと が ある"], "asr": ["食べたことがあります", "食べたことがある"] },
+        { "id": "s.c15.s05.1", "jp": "すし を たべた こと が あります。", "en": "I have eaten sushi before.", "kind": "sentence", "alt": ["すし を たべた こと が ある。"], "asr": ["寿司を食べたことがあります", "すしを食べたことがあります"] },
+        { "id": "s.c15.s05.2", "jp": "きのう すし を たべました。", "en": "I ate sushi yesterday.", "kind": "sentence", "alt": ["きのう すし を たべた。"], "hint": "A specific event, so ました, not こと.", "asr": ["昨日寿司を食べました", "昨日すしを食べました"] },
+        { "id": "s.c15.s05.3", "jp": "にほん に いった こと が あります か。", "en": "Have you ever been to Japan?", "kind": "sentence", "alt": ["にほん に いった こと ある？"], "asr": ["日本に行ったことがありますか", "日本に行ったことある"] }
+      ]
+    },
+    {
+      "id": "c15.s06",
+      "title": "Never, once, many times",
+      "goal": "You'll be able to say you've never done something, or how often you have.",
+      "teach": "Answer with the same pattern:\n\nはい あります: yes, I have.\nいいえ ありません: no, I haven't.\nいちど も ありません: never, not even once.\n\nいちど means 'once'. なんかい も means 'many times': なんかい も あります.",
+      "items": [
+        { "id": "p.c15.ichidomo", "jp": "いちど も ありません", "en": "Never, not even once.", "kind": "phrase", "alt": ["いちど も ない"], "asr": ["一度もありません", "一度もない"] },
+        { "id": "p.c15.nankaimo", "jp": "なんかい も あります", "en": "Many times.", "kind": "phrase", "asr": ["何回もあります"] },
+        { "id": "s.c15.s06.1", "jp": "なっとう を たべた こと が ありません。", "en": "I've never eaten natto.", "kind": "sentence", "alt": ["なっとう を たべた こと が ない。"], "hint": "なっとう: sticky fermented soybeans.", "asr": ["納豆を食べたことがありません", "納豆を食べたことがない"] },
+        { "id": "s.c15.s06.2", "jp": "ふじさん に のぼった こと が あります か。", "en": "Have you ever climbed Mount Fuji?", "kind": "sentence", "hint": "のぼる (to climb) → のぼった", "asr": ["富士山に登ったことがありますか"] },
+        { "id": "s.c15.s06.3", "jp": "はい いちど あります。", "en": "Yes, once.", "kind": "sentence", "asr": ["はい一度あります", "はい、一度あります"] }
+      ]
+    },
+    {
+      "id": "c15.s07",
+      "title": "I can eat it",
+      "goal": "You'll be able to say what you can and can't do with る-verbs.",
+      "teach": "The potential form says what you CAN do.\n\nる-verbs: drop る, add られます.\nたべる → たべられます (I can eat)\nおきる → おきられます (I can get up)\n\nThe thing you can do usually takes が: さかな が たべられます.\n\nNegative: たべられません (I can't eat). Super useful for allergies and dislikes!",
+      "items": [
+        { "id": "g.taberaremasu", "jp": "たべられます", "en": "I can eat.", "kind": "word", "alt": ["たべられる"], "asr": ["食べられます", "食べられる"] },
+        { "id": "g.taberaremasen", "jp": "たべられません", "en": "I can't eat.", "kind": "word", "alt": ["たべられない"], "asr": ["食べられません", "食べられない"] },
+        { "id": "g.miraremasu", "jp": "みられます", "en": "I can see, I can watch.", "kind": "word", "alt": ["みられる"], "hint": "Casual speech often says みれる.", "asr": ["見られます", "見られる"] },
+        { "id": "s.c15.s07.1", "jp": "さかな が たべられません。", "en": "I can't eat fish.", "kind": "sentence", "alt": ["さかな は たべられません。", "さかな が たべられない。"], "asr": ["魚が食べられません", "魚は食べられません"] },
+        { "id": "s.c15.s07.2", "jp": "あした はやく おきられます か。", "en": "Can you get up early tomorrow?", "kind": "sentence", "alt": ["あした はやく おきられる？"], "asr": ["明日早く起きられますか", "明日早く起きられる"] }
+      ]
+    },
+    {
+      "id": "c15.s08",
+      "title": "I can speak Japanese",
+      "goal": "You'll be able to say what you can do with う-verbs and する.",
+      "teach": "う-verbs: move the last sound from the u-row to the e-row, then add ます.\nのむ → のめます (can drink)\nはなす → はなせます (can speak)\nいく → いけます (can go)\n\nIrregular: する → できます, くる → こられます.\n\nSo にほんご が はなせます: I can speak Japanese. And テニス が できます: I can play tennis.",
+      "items": [
+        { "id": "g.nomemasu", "jp": "のめます", "en": "I can drink.", "kind": "word", "alt": ["のめる"], "asr": ["飲めます", "飲める"] },
+        { "id": "g.hanasemasu", "jp": "はなせます", "en": "I can speak.", "kind": "word", "alt": ["はなせる"], "asr": ["話せます", "話せる"] },
+        { "id": "g.ikemasu", "jp": "いけます", "en": "I can go.", "kind": "word", "alt": ["いける"], "asr": ["行けます", "行ける"] },
+        { "id": "g.dekimasu", "jp": "できます", "en": "I can do.", "kind": "word", "alt": ["できる"], "hint": "The potential of する.", "asr": ["できます", "出来ます", "できる"] },
+        { "id": "s.c15.s08.1", "jp": "にほんご が すこし はなせます。", "en": "I can speak a little Japanese.", "kind": "sentence", "alt": ["にほんご が すこし はなせる。"], "asr": ["日本語が少し話せます", "日本語が少し話せる"] },
+        { "id": "s.c15.s08.2", "jp": "おさけ が のめません。", "en": "I can't drink alcohol.", "kind": "sentence", "alt": ["おさけ は のめません。", "おさけ が のめない。"], "asr": ["お酒が飲めません", "お酒は飲めません"] }
+      ]
+    },
+    {
+      "id": "c15.s09",
+      "title": "What can you do?",
+      "goal": "You'll be able to talk about your skills and dreams.",
+      "teach": "Mix ability and wishes. More potential forms you can now build:\nよむ → よめます (can read)\nかく → かけます (can write)\n\nいつか means 'someday', perfect with たい: いつか にほん で はたらきたい です.",
+      "items": [
+        { "id": "s.c15.s09.1", "jp": "えいご が はなせます か。", "en": "Can you speak English?", "kind": "sentence", "alt": ["えいご はなせる？"], "asr": ["英語が話せますか", "英語話せる"] },
+        { "id": "s.c15.s09.2", "jp": "ひらがな が よめます。", "en": "I can read hiragana.", "kind": "sentence", "alt": ["ひらがな が よめる。"], "asr": ["ひらがなが読めます", "平仮名が読めます"] },
+        { "id": "s.c15.s09.3", "jp": "カタカナ も かけます。", "en": "I can write katakana too.", "kind": "sentence", "alt": ["カタカナ も かける。"], "asr": ["カタカナも書けます", "カタカナも書ける"] },
+        { "id": "s.c15.s09.4", "jp": "テニス が できます か。", "en": "Can you play tennis?", "kind": "sentence", "alt": ["テニス できる？"], "asr": ["テニスができますか", "テニスできる"] },
+        { "id": "s.c15.s09.5", "jp": "いつか にほん で はたらきたい です。", "en": "Someday I want to work in Japan.", "kind": "sentence", "alt": ["いつか にほん で はたらきたい。"], "asr": ["いつか日本で働きたいです", "いつか日本で働きたい"] }
+      ]
+    },
+    {
+      "id": "c15.s10",
+      "title": "Travel dreams",
+      "goal": "You'll be able to chat about trips you've taken and want to take.",
+      "teach": "A chat between two friends planning travel. Listen for experience (たことが あります), wants (たい, ほしい) and ability (いけます).\n\nひとり で means 'by yourself'. うみ means 'the sea'.",
+      "items": [
+        { "id": "s.c15.s10.1", "jp": "おきなわ に いった こと が あります か。", "en": "Have you ever been to Okinawa?", "kind": "sentence", "alt": ["おきなわ に いった こと ある？"], "asr": ["沖縄に行ったことがありますか", "沖縄に行ったことある"] },
+        { "id": "s.c15.s10.2", "jp": "いいえ でも いきたい です。", "en": "No, but I want to go.", "kind": "sentence", "alt": ["ううん でも いきたい。"], "asr": ["いいえでも行きたいです", "いいえ、でも行きたいです"] },
+        { "id": "s.c15.s10.3", "jp": "うみ で およいだ こと が あります。", "en": "I've swum in the sea before.", "kind": "sentence", "hint": "およぐ (to swim) → およいだ", "asr": ["海で泳いだことがあります"] },
+        { "id": "s.c15.s10.4", "jp": "なに が ほしい です か。", "en": "What do you want?", "kind": "sentence", "alt": ["なに が ほしい？"], "asr": ["何が欲しいですか", "何が欲しい"] },
+        { "id": "s.c15.s10.5", "jp": "あたらしい カメラ が ほしい です。", "en": "I want a new camera.", "kind": "sentence", "alt": ["あたらしい カメラ が ほしい。"], "asr": ["新しいカメラが欲しいです", "新しいカメラが欲しい"] },
+        { "id": "s.c15.s10.6", "jp": "ひとり で いけます か。", "en": "Can you go by yourself?", "kind": "sentence", "alt": ["ひとり で いける？"], "asr": ["一人で行けますか", "一人で行ける"] }
+      ]
+    }
+  ]
+}

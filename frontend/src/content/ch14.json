@@ -1,0 +1,143 @@
+{
+  "id": "c14",
+  "n": 14,
+  "title": "The て-Form",
+  "jpTitle": "て けい",
+  "summary": "Learn the て-form, one of the most useful verb forms: ask politely, say what you're doing right now, ask permission and link actions together.",
+  "sessions": [
+    {
+      "id": "c14.s01",
+      "title": "る-verbs: easy mode",
+      "goal": "You'll be able to make the て-form of る-verbs.",
+      "teach": "The て-form is the Swiss army knife of Japanese: it links actions, makes requests and more.\n\nStart with る-verbs (most end in -eru or -iru). Drop る, add て:\nたべる → たべて\nみる → みて\nねる → ねて\nおきる → おきて\n\nOn its own, たべて is a casual 'eat!' or 'eat, and...'. We'll add pieces to it soon.",
+      "items": [
+        { "id": "g.tabete", "jp": "たべて", "en": "eat (て-form)", "kind": "word", "hint": "たべる → たべて", "asr": ["食べて"] },
+        { "id": "g.mite", "jp": "みて", "en": "look, watch (て-form)", "kind": "word", "hint": "みる → みて", "asr": ["見て"] },
+        { "id": "g.nete", "jp": "ねて", "en": "sleep (て-form)", "kind": "word", "hint": "ねる → ねて", "asr": ["寝て"] },
+        { "id": "g.okite", "jp": "おきて", "en": "get up (て-form)", "kind": "word", "hint": "おきる → おきて", "asr": ["起きて"] },
+        { "id": "w.c14.oshieru", "jp": "おしえる", "en": "to teach, to tell", "kind": "word", "hint": "A る-verb: おしえて.", "asr": ["教える"] }
+      ]
+    },
+    {
+      "id": "c14.s02",
+      "title": "う-verbs: sound changes",
+      "goal": "You'll be able to make the て-form of common う-verbs.",
+      "teach": "う-verbs change by their last sound:\n\nう, つ, る → って: かう → かって, かえる → かえって\nむ, ぶ, ぬ → んで: よむ → よんで, のむ → のんで\nく → いて: かく → かいて, きく → きいて\nぐ → いで: およぐ → およいで\nす → して: はなす → はなして\n\nOne exception: いく → いって.\n\nDon't memorize it all at once. The patterns sink in with practice.",
+      "items": [
+        { "id": "g.katte", "jp": "かって", "en": "buy (て-form)", "kind": "word", "hint": "かう → かって", "asr": ["買って"] },
+        { "id": "g.yonde", "jp": "よんで", "en": "read (て-form)", "kind": "word", "hint": "よむ → よんで", "asr": ["読んで"] },
+        { "id": "g.nonde", "jp": "のんで", "en": "drink (て-form)", "kind": "word", "hint": "のむ → のんで", "asr": ["飲んで"] },
+        { "id": "g.kaite", "jp": "かいて", "en": "write (て-form)", "kind": "word", "hint": "かく → かいて", "asr": ["書いて"] },
+        { "id": "g.hanashite", "jp": "はなして", "en": "speak (て-form)", "kind": "word", "hint": "はなす → はなして", "asr": ["話して"] },
+        { "id": "g.itte", "jp": "いって", "en": "go (て-form)", "kind": "word", "hint": "いく → いって, the one exception.", "asr": ["行って"] }
+      ]
+    },
+    {
+      "id": "c14.s03",
+      "title": "Please do it",
+      "goal": "You'll be able to make polite requests with てください.",
+      "teach": "Only two irregular verbs: する → して, くる → きて.\n\nNow the payoff: て-form + ください makes a polite request.\nまって ください: please wait.\nきて ください: please come.\n\nYou know ください from shopping (これ を ください). After a て-form it means 'please do'.\n\nTricky one: いう (to say) also becomes いって, the same sound as いく. Context tells you which.",
+      "items": [
+        { "id": "g.shite", "jp": "して", "en": "do (て-form)", "kind": "word", "hint": "する → して", "asr": ["して"] },
+        { "id": "g.kite", "jp": "きて", "en": "come (て-form)", "kind": "word", "hint": "くる → きて", "asr": ["来て"] },
+        { "id": "w.c14.matsu", "jp": "まつ", "en": "to wait", "kind": "word", "hint": "て-form: まって", "asr": ["待つ"] },
+        { "id": "p.c14.mattekudasai", "jp": "まって ください", "en": "Please wait.", "kind": "phrase", "asr": ["待ってください"] },
+        { "id": "s.c14.s03.1", "jp": "もう いちど いって ください。", "en": "Please say that once more.", "kind": "sentence", "hint": "Here いって comes from いう (to say).", "asr": ["もう一度言ってください"] },
+        { "id": "s.c14.s03.2", "jp": "ここ に きて ください。", "en": "Please come here.", "kind": "sentence", "asr": ["ここに来てください"] }
+      ]
+    },
+    {
+      "id": "c14.s04",
+      "title": "Requests you'll really use",
+      "goal": "You'll be able to ask people to slow down, wait or write something.",
+      "teach": "A few requests that save the day for learners.\n\nゆっくり means 'slowly': ゆっくり はなして ください (please speak slowly).\n\nちょっと means 'a little' and softens anything: ちょっと まって ください (just a moment, please).\n\nWhen you can't catch a word, ask them to write it: かいて ください.",
+      "items": [
+        { "id": "w.c14.yukkuri", "jp": "ゆっくり", "en": "slowly", "kind": "word", "asr": ["ゆっくり"] },
+        { "id": "w.c14.chotto", "jp": "ちょっと", "en": "a little, a moment", "kind": "word", "asr": ["ちょっと", "一寸"] },
+        { "id": "s.c14.s04.1", "jp": "ゆっくり はなして ください。", "en": "Please speak slowly.", "kind": "sentence", "asr": ["ゆっくり話してください"] },
+        { "id": "s.c14.s04.2", "jp": "ちょっと まって ください。", "en": "Just a moment, please.", "kind": "sentence", "alt": ["ちょっと まって。"], "asr": ["ちょっと待ってください", "ちょっと待って"] },
+        { "id": "s.c14.s04.3", "jp": "なまえ を かいて ください。", "en": "Please write your name.", "kind": "sentence", "asr": ["名前を書いてください"] }
+      ]
+    },
+    {
+      "id": "c14.s05",
+      "title": "I'm doing it now",
+      "goal": "You'll be able to say what you're doing right now with ています.",
+      "teach": "て-form + います describes an action in progress, like English '-ing'.\n\nたべています: I'm eating.\nなに を しています か: what are you doing?\n\nCasual speech often drops the い: たべてる. You'll hear it constantly.\n\nNegative: たべていません (I'm not eating).",
+      "items": [
+        { "id": "g.tabeteimasu", "jp": "たべています", "en": "I'm eating.", "kind": "word", "alt": ["たべてる"], "asr": ["食べています", "食べてる"] },
+        { "id": "g.shiteimasu", "jp": "しています", "en": "I'm doing.", "kind": "word", "alt": ["してる"], "asr": ["しています", "してる"] },
+        { "id": "g.yondeimasu", "jp": "よんでいます", "en": "I'm reading.", "kind": "word", "alt": ["よんでる"], "asr": ["読んでいます", "読んでる"] },
+        { "id": "s.c14.s05.1", "jp": "いま なに を しています か。", "en": "What are you doing now?", "kind": "sentence", "alt": ["いま なに してる？"], "asr": ["今何をしていますか", "今何してる"] },
+        { "id": "s.c14.s05.2", "jp": "いま テレビ を みています。", "en": "I'm watching TV now.", "kind": "sentence", "alt": ["いま テレビ を みてる。"], "asr": ["今テレビを見ています", "今テレビを見てる"] },
+        { "id": "s.c14.s05.3", "jp": "あめ が ふっています。", "en": "It's raining.", "kind": "sentence", "alt": ["あめ が ふってる。"], "hint": "ふる = to fall (rain, snow).", "asr": ["雨が降っています", "雨が降ってる"] }
+      ]
+    },
+    {
+      "id": "c14.s06",
+      "title": "I live, I'm married",
+      "goal": "You'll be able to say where you live and whether you're married.",
+      "teach": "Some verbs with ています describe a lasting state, not an action in progress. Think 'it happened, and it's still true'.\n\nすむ means 'to move in and live'. So すんでいます is 'I live (there)'.\nけっこんする means 'to marry'. So けっこんしています is 'I'm married'.\n\nThe place where you live takes に: とうきょう に すんでいます. Never say すみます for 'I live'.",
+      "items": [
+        { "id": "w.c14.sumu", "jp": "すむ", "en": "to live (reside)", "kind": "word", "hint": "Use it as すんでいます.", "asr": ["住む"] },
+        { "id": "g.sundeimasu", "jp": "すんでいます", "en": "I live (somewhere)", "kind": "word", "alt": ["すんでる"], "asr": ["住んでいます", "住んでる"] },
+        { "id": "w.c14.kekkonsuru", "jp": "けっこんする", "en": "to get married", "kind": "word", "alt": ["けっこん する"], "asr": ["結婚する"] },
+        { "id": "g.kekkonshiteimasu", "jp": "けっこんしています", "en": "I'm married.", "kind": "word", "alt": ["けっこん しています", "けっこんしてる"], "asr": ["結婚しています", "結婚してる"] },
+        { "id": "s.c14.s06.1", "jp": "とうきょう に すんでいます。", "en": "I live in Tokyo.", "kind": "sentence", "alt": ["とうきょう に すんでる。"], "asr": ["東京に住んでいます", "東京に住んでる"] },
+        { "id": "s.c14.s06.2", "jp": "けっこんしています か。", "en": "Are you married?", "kind": "sentence", "alt": ["けっこん しています か。", "けっこんしてる？"], "asr": ["結婚していますか", "結婚してる"] }
+      ]
+    },
+    {
+      "id": "c14.s07",
+      "title": "May I?",
+      "goal": "You'll be able to ask permission politely.",
+      "teach": "To ask permission, use て-form + も いい です か, literally 'is it OK even if I...?'\n\nしゃしん を とって も いい です か: may I take a photo?\n\nAnswers: はい どうぞ (yes, go ahead), or すみません ちょっと... (sorry, that's a bit...). Japanese often says no softly by trailing off.\n\nCasual: drop です か and raise your voice: とって も いい？",
+      "items": [
+        { "id": "w.c14.toru", "jp": "とる", "en": "to take (a photo)", "kind": "word", "hint": "て-form: とって", "asr": ["撮る", "取る"] },
+        { "id": "w.c14.shashin", "jp": "しゃしん", "en": "photo", "kind": "word", "asr": ["写真"] },
+        { "id": "g.tottemoii", "jp": "とって も いい です か", "en": "May I take it?", "kind": "phrase", "alt": ["とっても いい です か", "とって も いい？"], "asr": ["撮ってもいいですか", "取ってもいいですか"] },
+        { "id": "p.c14.douzo", "jp": "どうぞ", "en": "Go ahead. / Here you are.", "kind": "phrase", "asr": ["どうぞ"] },
+        { "id": "s.c14.s07.1", "jp": "しゃしん を とって も いい です か。", "en": "May I take a photo?", "kind": "sentence", "alt": ["しゃしん を とっても いい です か。", "しゃしん とって も いい？"], "asr": ["写真を撮ってもいいですか", "写真撮ってもいい"] },
+        { "id": "s.c14.s07.2", "jp": "ここ に すわって も いい です か。", "en": "May I sit here?", "kind": "sentence", "alt": ["ここ に すわっても いい です か。"], "hint": "すわる (to sit) → すわって", "asr": ["ここに座ってもいいですか"] }
+      ]
+    },
+    {
+      "id": "c14.s08",
+      "title": "And then...",
+      "goal": "You'll be able to link several actions in one sentence.",
+      "teach": "Chain actions with the て-form. Every verb except the last goes into て-form, and the last verb sets the tense and politeness.\n\nあさ おきて コーヒー を のみます: I get up and drink coffee.\nデパート に いって くつ を かいました: I went to the department store and bought shoes.\n\nThe order is the real order of events, like 'and then'.",
+      "items": [
+        { "id": "w.c14.kutsu", "jp": "くつ", "en": "shoes", "kind": "word", "asr": ["靴"] },
+        { "id": "s.c14.s08.1", "jp": "あさ おきて コーヒー を のみます。", "en": "In the morning I get up and drink coffee.", "kind": "sentence", "asr": ["朝起きてコーヒーを飲みます"] },
+        { "id": "s.c14.s08.2", "jp": "うち に かえって ねました。", "en": "I went home and went to bed.", "kind": "sentence", "alt": ["うち に かえって ねた。"], "asr": ["家に帰って寝ました", "うちに帰って寝ました"] },
+        { "id": "s.c14.s08.3", "jp": "デパート に いって くつ を かいました。", "en": "I went to the department store and bought shoes.", "kind": "sentence", "asr": ["デパートに行って靴を買いました"] }
+      ]
+    },
+    {
+      "id": "c14.s09",
+      "title": "Putting て to work",
+      "goal": "You'll be able to mix requests, states, permission and sequences.",
+      "teach": "Every て pattern from this chapter in one place:\n\n～て ください: please do.\n～ています: doing now, or a lasting state.\n～て も いい です か: may I?\n～て ～: do this, and then that.\n\nNew helpers: まど (window), あける (to open, a る-verb: あけて).",
+      "items": [
+        { "id": "s.c14.s09.1", "jp": "どこ に すんでいます か。", "en": "Where do you live?", "kind": "sentence", "alt": ["どこ に すんでる？"], "asr": ["どこに住んでいますか", "どこに住んでる"] },
+        { "id": "s.c14.s09.2", "jp": "おおさか に すんでいます。", "en": "I live in Osaka.", "kind": "sentence", "alt": ["おおさか に すんでる。"], "asr": ["大阪に住んでいます"] },
+        { "id": "s.c14.s09.3", "jp": "まど を あけて も いい です か。", "en": "May I open the window?", "kind": "sentence", "alt": ["まど を あけても いい です か。"], "asr": ["窓を開けてもいいですか"] },
+        { "id": "s.c14.s09.4", "jp": "ばんごはん を たべて テレビ を みました。", "en": "I ate dinner and watched TV.", "kind": "sentence", "asr": ["晩御飯を食べてテレビを見ました", "晩ご飯を食べてテレビを見ました"] },
+        { "id": "s.c14.s09.5", "jp": "すみません ちょっと まって ください。", "en": "Excuse me, just a moment please.", "kind": "sentence", "asr": ["すみませんちょっと待ってください"] }
+      ]
+    },
+    {
+      "id": "c14.s10",
+      "title": "On the train",
+      "goal": "You'll be able to follow a short chat built on the て-form.",
+      "teach": "Two people chat on a train. One is reading, the other is curious.\n\nこの ことば means 'this word'. おしえて ください means 'please teach me' or 'please tell me', perfect for learners.",
+      "items": [
+        { "id": "s.c14.s10.1", "jp": "いま なに を よんでいます か。", "en": "What are you reading now?", "kind": "sentence", "alt": ["いま なに よんでる？"], "asr": ["今何を読んでいますか", "今何読んでる"] },
+        { "id": "s.c14.s10.2", "jp": "にほんご の ほん を よんでいます。", "en": "I'm reading a Japanese book.", "kind": "sentence", "alt": ["にほんご の ほん を よんでる。"], "asr": ["日本語の本を読んでいます"] },
+        { "id": "s.c14.s10.3", "jp": "ちょっと みて も いい です か。", "en": "Can I take a look?", "kind": "sentence", "alt": ["ちょっと みても いい です か。", "ちょっと みて も いい？"], "asr": ["ちょっと見てもいいですか", "ちょっと見てもいい"] },
+        { "id": "s.c14.s10.4", "jp": "はい どうぞ。", "en": "Sure, go ahead.", "kind": "sentence", "asr": ["はいどうぞ", "はい、どうぞ"] },
+        { "id": "s.c14.s10.5", "jp": "この ことば を おしえて ください。", "en": "Please teach me this word.", "kind": "sentence", "asr": ["この言葉を教えてください"] }
+      ]
+    }
+  ]
+}

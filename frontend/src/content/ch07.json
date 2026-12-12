@@ -1,0 +1,598 @@
+{
+  "id": "c07",
+  "n": 7,
+  "title": "First words and greetings",
+  "jpTitle": "あいさつ",
+  "summary": "Say hello, thank people, introduce yourself, count to ten and name your family.",
+  "sessions": [
+    {
+      "id": "c07.s01",
+      "title": "Hello!",
+      "goal": "You'll be able to greet people at any time of day.",
+      "teach": "You can read every kana now, so let's use them! Japanese greetings change with the time of day.\n\nOne surprise: in こんにちは and こんばんは the last は is read \"wa\", not \"ha\". That's because it was originally the particle は, and you'll meet it again very soon.",
+      "items": [
+        {
+          "id": "p.konnichiwa",
+          "jp": "こんにちは",
+          "en": "Hello / Good afternoon",
+          "kind": "phrase",
+          "hint": "The final は is read \"wa\".",
+          "asr": [
+            "こんにちは",
+            "今日は"
+          ]
+        },
+        {
+          "id": "p.ohayougozaimasu",
+          "jp": "おはよう ございます",
+          "en": "Good morning",
+          "kind": "phrase",
+          "hint": "With friends, just おはよう.",
+          "alt": [
+            "おはよう"
+          ],
+          "asr": [
+            "おはようございます",
+            "お早うございます"
+          ]
+        },
+        {
+          "id": "p.konbanwa",
+          "jp": "こんばんは",
+          "en": "Good evening",
+          "kind": "phrase",
+          "hint": "Again the last は is \"wa\".",
+          "asr": [
+            "こんばんは",
+            "今晩は"
+          ]
+        },
+        {
+          "id": "p.sayounara",
+          "jp": "さようなら",
+          "en": "Goodbye",
+          "kind": "phrase",
+          "hint": "Sounds a bit final; use it when you will not see someone for a while.",
+          "asr": [
+            "さようなら",
+            "さよなら"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c07.s02",
+      "title": "Thanks and sorry",
+      "goal": "You'll be able to thank people and apologize politely.",
+      "teach": "Two tiny phrases will carry you a long way in Japan.\n\nありがとう ございます is the polite \"thank you\". すみません is a multitool: \"excuse me\", \"sorry\", and even \"thanks for the trouble\". ごめんなさい is a more personal \"I'm sorry\", used with people you know.",
+      "items": [
+        {
+          "id": "p.arigatougozaimasu",
+          "jp": "ありがとう ございます",
+          "en": "Thank you (polite)",
+          "kind": "phrase",
+          "hint": "Just ありがとう is the casual version.",
+          "alt": [
+            "ありがとう"
+          ],
+          "asr": [
+            "ありがとうございます",
+            "有難うございます"
+          ]
+        },
+        {
+          "id": "p.sumimasen",
+          "jp": "すみません",
+          "en": "Excuse me / I'm sorry",
+          "kind": "phrase",
+          "hint": "Use it to get a waiter's attention too.",
+          "asr": [
+            "すみません",
+            "済みません"
+          ]
+        },
+        {
+          "id": "p.gomennasai",
+          "jp": "ごめんなさい",
+          "en": "I'm sorry",
+          "kind": "phrase",
+          "hint": "Personal apology, for friends and family.",
+          "asr": [
+            "ごめんなさい",
+            "御免なさい"
+          ]
+        },
+        {
+          "id": "p.douitashimashite",
+          "jp": "どういたしまして",
+          "en": "You're welcome",
+          "kind": "phrase",
+          "asr": [
+            "どういたしまして"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c07.s03",
+      "title": "Nice to meet you",
+      "goal": "You'll be able to open and close a first meeting.",
+      "teach": "When you meet someone new, start with はじめまして (\"nice to meet you\", literally \"for the first time\") and finish with よろしく おねがいします (roughly \"please treat me kindly\"). There's no perfect English match, and that's fine: it's simply what you say.\n\nわたし means \"I\". Men sometimes say ぼく in casual situations. あなた means \"you\", but Japanese people usually use the person's name instead.",
+      "items": [
+        {
+          "id": "p.hajimemashite",
+          "jp": "はじめまして",
+          "en": "Nice to meet you",
+          "kind": "phrase",
+          "hint": "Only for the very first meeting.",
+          "asr": [
+            "はじめまして",
+            "初めまして"
+          ]
+        },
+        {
+          "id": "p.yoroshikuonegaishimasu",
+          "jp": "よろしく おねがいします",
+          "en": "Pleased to meet you (please treat me well)",
+          "kind": "phrase",
+          "hint": "Casual: just よろしく.",
+          "alt": [
+            "よろしく"
+          ],
+          "asr": [
+            "よろしくお願いします"
+          ]
+        },
+        {
+          "id": "w.watashi",
+          "jp": "わたし",
+          "en": "I, me",
+          "kind": "word",
+          "hint": "ぼく is a casual male alternative.",
+          "alt": [
+            "ぼく"
+          ],
+          "asr": [
+            "私",
+            "わたし",
+            "僕"
+          ]
+        },
+        {
+          "id": "w.anata",
+          "jp": "あなた",
+          "en": "you",
+          "kind": "word",
+          "hint": "Use sparingly: names sound friendlier.",
+          "asr": [
+            "あなた",
+            "貴方"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c07.s04",
+      "title": "About me",
+      "goal": "You'll be able to say who you are with は and です.",
+      "teach": "Your first sentence pattern: X は Y です means \"X is Y\".\n\nわたし は がくせい です。 I am a student.\n\nThe particle は (read \"wa\") marks the topic: \"as for me\". です at the end makes it polite, like \"is / am / are\". Japanese doesn't need \"a\" or \"the\", so there's less to worry about.",
+      "items": [
+        {
+          "id": "w.gakusei",
+          "jp": "がくせい",
+          "en": "student",
+          "kind": "word",
+          "asr": [
+            "学生"
+          ]
+        },
+        {
+          "id": "w.sensei",
+          "jp": "せんせい",
+          "en": "teacher",
+          "kind": "word",
+          "hint": "Also used as a title for doctors.",
+          "asr": [
+            "先生"
+          ]
+        },
+        {
+          "id": "w.nihonjin",
+          "jp": "にほんじん",
+          "en": "Japanese person",
+          "kind": "word",
+          "hint": "にほん (Japan) + じん (person).",
+          "asr": [
+            "日本人"
+          ]
+        },
+        {
+          "id": "s.c07.s04.1",
+          "jp": "わたし は がくせい です。",
+          "en": "I am a student.",
+          "kind": "sentence",
+          "alt": [
+            "ぼく は がくせい です。"
+          ],
+          "asr": [
+            "私は学生です"
+          ]
+        },
+        {
+          "id": "s.c07.s04.2",
+          "jp": "はじめまして。 わたし は アンナ です。",
+          "en": "Nice to meet you. I'm Anna.",
+          "kind": "sentence",
+          "asr": [
+            "初めまして私はアンナです"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c07.s05",
+      "title": "Yes and no",
+      "goal": "You'll be able to answer simple questions with yes or no.",
+      "teach": "はい means \"yes\" and いいえ means \"no\". A very natural way to agree is はい、 そう です (\"yes, that's right\").\n\nTip: Japanese often drops the topic when it's obvious. Instead of わたし は アメリカじん です you can simply say アメリカじん です.",
+      "items": [
+        {
+          "id": "w.hai",
+          "jp": "はい",
+          "en": "yes",
+          "kind": "word",
+          "asr": [
+            "はい"
+          ]
+        },
+        {
+          "id": "w.iie",
+          "jp": "いいえ",
+          "en": "no",
+          "kind": "word",
+          "hint": "Don't confuse with いえ (house).",
+          "asr": [
+            "いいえ"
+          ]
+        },
+        {
+          "id": "p.soudesu",
+          "jp": "そう です",
+          "en": "That's right",
+          "kind": "phrase",
+          "asr": [
+            "そうです"
+          ]
+        },
+        {
+          "id": "w.amerikajin",
+          "jp": "アメリカじん",
+          "en": "American (person)",
+          "kind": "word",
+          "hint": "Country + じん = person from that country.",
+          "asr": [
+            "アメリカ人"
+          ]
+        },
+        {
+          "id": "s.c07.s05.1",
+          "jp": "はい、 そう です。",
+          "en": "Yes, that's right.",
+          "kind": "sentence",
+          "asr": [
+            "はいそうです"
+          ]
+        },
+        {
+          "id": "s.c07.s05.2",
+          "jp": "いいえ、 アメリカじん です。",
+          "en": "No, I'm American.",
+          "kind": "sentence",
+          "asr": [
+            "いいえアメリカ人です"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c07.s06",
+      "title": "Counting 1 to 5",
+      "goal": "You'll be able to count from one to five.",
+      "teach": "Japanese numbers are wonderfully regular once you know one to ten. Let's start with five.\n\nFour has two readings: よん and し. よん is the safer everyday choice, because し sounds like the word for death.",
+      "items": [
+        {
+          "id": "w.ichi",
+          "jp": "いち",
+          "en": "one",
+          "kind": "word",
+          "asr": [
+            "1",
+            "一"
+          ]
+        },
+        {
+          "id": "w.ni",
+          "jp": "に",
+          "en": "two",
+          "kind": "word",
+          "hint": "Same sound as the particle に you'll meet later."
+        },
+        {
+          "id": "w.san",
+          "jp": "さん",
+          "en": "three",
+          "kind": "word",
+          "asr": [
+            "3",
+            "三"
+          ]
+        },
+        {
+          "id": "w.yon",
+          "jp": "よん",
+          "en": "four",
+          "kind": "word",
+          "hint": "し is also four, but よん is more common.",
+          "alt": [
+            "し"
+          ],
+          "asr": [
+            "4",
+            "四"
+          ]
+        },
+        {
+          "id": "w.go",
+          "jp": "ご",
+          "en": "five",
+          "kind": "word"
+        }
+      ]
+    },
+    {
+      "id": "c07.s07",
+      "title": "Counting 6 to 10",
+      "goal": "You'll be able to count all the way to ten.",
+      "teach": "Seven and nine also have two readings each: なな or しち, and きゅう or く. In everyday counting, なな and きゅう are the most common.\n\nTry counting out loud: いち、 に、 さん、 よん、 ご、 ろく、 なな、 はち、 きゅう、 じゅう!",
+      "items": [
+        {
+          "id": "w.roku",
+          "jp": "ろく",
+          "en": "six",
+          "kind": "word",
+          "asr": [
+            "6",
+            "六"
+          ]
+        },
+        {
+          "id": "w.nana",
+          "jp": "なな",
+          "en": "seven",
+          "kind": "word",
+          "alt": [
+            "しち"
+          ],
+          "asr": [
+            "7",
+            "七"
+          ]
+        },
+        {
+          "id": "w.hachi",
+          "jp": "はち",
+          "en": "eight",
+          "kind": "word",
+          "hint": "Also the word for bee!",
+          "asr": [
+            "8",
+            "八"
+          ]
+        },
+        {
+          "id": "w.kyuu",
+          "jp": "きゅう",
+          "en": "nine",
+          "kind": "word",
+          "alt": [
+            "く"
+          ],
+          "asr": [
+            "9",
+            "九"
+          ]
+        },
+        {
+          "id": "w.juu",
+          "jp": "じゅう",
+          "en": "ten",
+          "kind": "word",
+          "asr": [
+            "10",
+            "十"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c07.s08",
+      "title": "My family",
+      "goal": "You'll be able to talk about your parents.",
+      "teach": "Japanese has two sets of family words. When you talk about your own mother or father to others, use the humble はは and ちち. When you talk about someone else's parents, or call out to your own, use the polite おかあさん and おとうさん.\n\nはは は せんせい です。 My mother is a teacher.",
+      "items": [
+        {
+          "id": "w.okaasan",
+          "jp": "おかあさん",
+          "en": "mother (polite, someone else's)",
+          "kind": "word",
+          "asr": [
+            "お母さん"
+          ]
+        },
+        {
+          "id": "w.otousan",
+          "jp": "おとうさん",
+          "en": "father (polite, someone else's)",
+          "kind": "word",
+          "asr": [
+            "お父さん"
+          ]
+        },
+        {
+          "id": "w.haha",
+          "jp": "はは",
+          "en": "my mother",
+          "kind": "word",
+          "hint": "Humble: your own mother, when talking to others.",
+          "asr": [
+            "母"
+          ]
+        },
+        {
+          "id": "w.chichi",
+          "jp": "ちち",
+          "en": "my father",
+          "kind": "word",
+          "hint": "Humble: your own father, when talking to others.",
+          "asr": [
+            "父"
+          ]
+        },
+        {
+          "id": "w.kazoku",
+          "jp": "かぞく",
+          "en": "family",
+          "kind": "word",
+          "asr": [
+            "家族"
+          ]
+        },
+        {
+          "id": "s.c07.s08.1",
+          "jp": "はは は せんせい です。",
+          "en": "My mother is a teacher.",
+          "kind": "sentence",
+          "asr": [
+            "母は先生です"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c07.s09",
+      "title": "Everyday things",
+      "goal": "You'll be able to name a few everyday things.",
+      "teach": "Many everyday words are borrowed from English and written in katakana. Read them slowly and they often reveal themselves: コーヒー is coffee, テレビ is TV.\n\nパン (bread) comes from Portuguese, not English!",
+      "items": [
+        {
+          "id": "w.mizu",
+          "jp": "みず",
+          "en": "water",
+          "kind": "word",
+          "asr": [
+            "水"
+          ]
+        },
+        {
+          "id": "w.hon",
+          "jp": "ほん",
+          "en": "book",
+          "kind": "word",
+          "asr": [
+            "本"
+          ]
+        },
+        {
+          "id": "w.koohii",
+          "jp": "コーヒー",
+          "en": "coffee",
+          "kind": "word",
+          "asr": [
+            "コーヒー",
+            "珈琲"
+          ]
+        },
+        {
+          "id": "w.terebi",
+          "jp": "テレビ",
+          "en": "TV",
+          "kind": "word",
+          "asr": [
+            "テレビ"
+          ]
+        },
+        {
+          "id": "w.pan",
+          "jp": "パン",
+          "en": "bread",
+          "kind": "word",
+          "hint": "From Portuguese \"pão\".",
+          "asr": [
+            "パン"
+          ]
+        },
+        {
+          "id": "s.c07.s09.1",
+          "jp": "はい、 コーヒー です。",
+          "en": "Yes, it's coffee.",
+          "kind": "sentence",
+          "asr": [
+            "はいコーヒーです"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c07.s10",
+      "title": "Meeting someone new",
+      "goal": "You'll be able to handle a short first meeting from start to finish.",
+      "teach": "Let's put it all together. Picture meeting a new classmate: greet them, introduce yourself, share one fact, and say goodbye politely.",
+      "items": [
+        {
+          "id": "s.c07.s10.1",
+          "jp": "こんにちは。 はじめまして。",
+          "en": "Hello. Nice to meet you.",
+          "kind": "sentence",
+          "asr": [
+            "こんにちは初めまして"
+          ]
+        },
+        {
+          "id": "s.c07.s10.2",
+          "jp": "わたし は アンナ です。 よろしく おねがいします。",
+          "en": "I'm Anna. Pleased to meet you.",
+          "kind": "sentence",
+          "asr": [
+            "私はアンナですよろしくお願いします"
+          ]
+        },
+        {
+          "id": "s.c07.s10.3",
+          "jp": "ちち は アメリカじん です。",
+          "en": "My father is American.",
+          "kind": "sentence",
+          "asr": [
+            "父はアメリカ人です"
+          ]
+        },
+        {
+          "id": "s.c07.s10.4",
+          "jp": "はい、 わたし は せんせい です。",
+          "en": "Yes, I'm a teacher.",
+          "kind": "sentence",
+          "asr": [
+            "はい私は先生です"
+          ]
+        },
+        {
+          "id": "s.c07.s10.5",
+          "jp": "ありがとう ございます。 さようなら。",
+          "en": "Thank you. Goodbye.",
+          "kind": "sentence",
+          "asr": [
+            "ありがとうございますさようなら"
+          ]
+        }
+      ]
+    }
+  ]
+}
