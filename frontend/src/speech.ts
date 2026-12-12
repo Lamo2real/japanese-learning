@@ -70,30 +70,12 @@ function tone(freq: number, at: number, dur: number, gain = 0.08, type: Oscillat
   o.stop(t + dur + 0.02)
 }
 
-/** A short burst of filtered noise, for the woody attack of a tap. */
-function noise(dur: number, freq: number, q: number, gain: number) {
-  ctx ??= new AudioContext()
-  const buf = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * dur), ctx.sampleRate)
-  const data = buf.getChannelData(0)
-  for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length) ** 2
-  const src = ctx.createBufferSource()
-  const f = ctx.createBiquadFilter()
-  const g = ctx.createGain()
-  src.buffer = buf
-  f.type = 'bandpass'
-  f.frequency.value = freq
-  f.Q.value = q
-  g.gain.value = gain
-  src.connect(f).connect(g).connect(ctx.destination)
-  src.start()
-}
-
-/** Button sounds. Samples to choose from: docs/sounds/index.html (now C1 wood block, D9 wooden "no"). */
+/** Button sounds, picked from docs/sounds/index.html: C5 soft pop, D4 falling pair. */
 export function tap(kind: 'click' | 'denied') {
   if (!soundsOn) return
   try {
-    if (kind === 'click') { tone(900, 0, 0.06, 0.22); tone(1800, 0, 0.025, 0.08, 'triangle'); noise(0.012, 2500, 3, 0.2) }
-    else { tone(500, 0, 0.06, 0.2); tone(420, 0.08, 0.07, 0.2) }
+    if (kind === 'click') tone(400, 0, 0.04, 0.2, 'sine', 900)
+    else { tone(440, 0, 0.08, 0.12, 'triangle'); tone(330, 0.08, 0.12, 0.12, 'triangle') }
   } catch { /* audio not allowed yet */ }
 }
 
