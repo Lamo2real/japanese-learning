@@ -30,16 +30,32 @@ const MAIN: Record<number, Focus> = {
 
 export const chapterFocus = (c: Chapter): Focus => c.focus ?? MAIN[c.n] ?? 'mix'
 
-/** Session focus: the chapter's main skill on sessions 1, 4 and 7, other skills in between, mixed review last. */
+const plans = new WeakMap<Chapter, Focus[]>()
+
+/** Session focus: the chapter's main skill about every third session, other skills in between, mixed review last. */
 export function sessionFocus(c: Chapter, index: number): Focus {
-  const s = c.sessions[index]
-  if (s.focus) return s.focus
-  if (index === c.sessions.length - 1) return 'mix'
+  if (!plans.has(c)) plans.set(c, planChapter(c))
+  return c.sessions[index].focus ?? plans.get(c)![index]
+}
+
+function planChapter(c: Chapter): Focus[] {
   const main = chapterFocus(c)
   const others = (['see', 'hear', 'write', 'build', 'speak'] as Focus[]).filter((f) => f !== main)
-  const slot = [main, others[0], others[1], main, others[2], others[3], main, others[0], others[1]][index % 9]
-  const sentences = s.items.some((i) => i.kind === 'sentence' && i.jp.includes(' '))
-  if (slot === 'build' && !sentences) return 'write' // nothing to build: spell and type instead
-  if (slot === 'speak' && c.n < 4) return 'hear' // speaking starts once there are words to say
-  return slot
+  const pattern = [main, others[0], others[1], main, others[2], others[3], main, others[0], others[1]]
+  // A session can only build sentences if it has some, and speaking starts once there are words to say (chapter 4).
+  const fits = (i: number, f: Focus) => (f !== 'build' || c.sessions[i].items.some((it) => it.kind === 'sentence' && it.jp.includes(' ')))
+    && (f !== 'speak' || c.n >= 4)
+  const plan: Focus[] = []
+  c.sessions.forEach((_, i) => {
+    const f = pattern[i % 9]
+    const next = pattern[(i + 1) % 9]
+    // A skill that doesn't fit gives way to one that does and differs from both neighbours.
+    const swap = (['write', 'hear', 'see'] as Focus[]).find((g) => g !== plan[i - 1] && g !== next && fits(i, g)) ?? 'see'
+    plan.push(i === c.sessions.length - 1 ? 'mix' : fits(i, f) ? f : swap)
+  })
+  // Keep the main skill at three sessions or more, moving it to sessions that suit it, never two in a row.
+  for (let i = 1; i < plan.length - 1 && plan.filter((f) => f === main).length < 3; i++) {
+    if (plan[i] !== main && fits(i, main) && plan[i - 1] !== main && plan[i + 1] !== main) plan[i] = main
+  }
+  return plan
 }

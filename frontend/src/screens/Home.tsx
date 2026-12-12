@@ -4,6 +4,8 @@ import { navigate, type Ctx } from '../App'
 import { chapterUnlocked, lessonUnlocked, nextUp, PASS, testId } from '../unlock'
 import DownloadBanner from '../components/DownloadBanner'
 import { CHAPTERS, type Chapter } from '../content'
+import FocusChip from '../components/FocusChip'
+import { chapterFocus, sessionFocus } from '../focus'
 
 const lessonPath = (c: Chapter, i: number) => `/learn/${c.sessions[i].id}`
 
@@ -71,6 +73,7 @@ export default function Home({ ctx }: { ctx: Ctx }) {
                 <span>
                   <h3>{c.title}</h3>
                   <p>{unlocked ? c.summary : `Pass chapter ${c.n - 1}'s test to open this.`}</p>
+                  <FocusChip focus={chapterFocus(c)} prefix="Main skill: " />
                 </span>
                 <span className="chapter-grade num">{testBest ? `${testBest}/10` : unlocked ? <ChevronDown size={20} /> : <Lock size={18} />}</span>
               </button>
@@ -84,7 +87,7 @@ export default function Home({ ctx }: { ctx: Ctx }) {
                       <li key={s.id}>
                         <button className={`lesson ${rec ? 'done' : isNext ? 'next' : ''}`} disabled={!ok} onClick={() => navigate(lessonPath(c, i))}>
                           <span className="dot num">{rec ? <Check size={16} /> : ok ? i + 1 : <Lock size={14} />}</span>
-                          <span><b>{s.title}</b><br /><span className="small muted">{s.goal}</span></span>
+                          <span><b>{s.title}</b> <FocusChip focus={sessionFocus(c, i)} /><br /><span className="small muted">{s.goal}</span></span>
                           {rec && <span className="grade num" aria-label={`Best grade ${rec.best} of 10`}>{rec.best}/10</span>}
                         </button>
                       </li>

@@ -1,3 +1,5 @@
+import type { Focus } from '../focus'
+
 // Curriculum schema. All Japanese text is kana only (hiragana/katakana), never kanji.
 export type ItemKind = 'kana' | 'word' | 'phrase' | 'sentence'
 
@@ -17,6 +19,7 @@ export interface Session {
   goal: string // one sentence: "You'll be able to ..."
   teach?: string // optional short explanation shown before practice. Plain text, paragraphs separated by \n\n, max ~120 words
   items: Item[] // 3 to 6 new items
+  focus?: Focus // optional override; normally sessionFocus() picks it
 }
 
 export interface Chapter {
@@ -26,6 +29,7 @@ export interface Chapter {
   jpTitle: string // kana only
   summary: string
   sessions: Session[] // exactly 10
+  focus?: Focus // optional override of the chapter's main skill
 }
 
 export interface Line {
