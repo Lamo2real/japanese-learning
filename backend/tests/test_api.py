@@ -1,0 +1,105 @@
+import os
+from datetime import datetime, timedelta, timezone
+
+import pytest
+
+os.environ.update(JWT_SECRET="x" * 40, TABLE_NAME="kp-test", AWS_DEFAULT_REGION="eu-north-1",
+                  AWS_ACCESS_KEY_ID="test", AWS_SECRET_ACCESS_KEY="test")
+
+from moto import mock_aws  # noqa: E402
+from fastapi.testclient import TestClient  # noqa: E402
+
+from app import auth, db, learning  # noqa: E402
+from app.main import app  # noqa: E402
+
+
+@pytest.fixture
+def client():
+    with mock_aws():
+        db.table.cache_clear()
+        db.create_table_if_missing()
+        # TestClient talks http://testserver; the cookie is Secure, so use https base.
+        yield TestClient(app, base_url="https://testserver")
+
+
+def register(c, email="a@b.co"):
+    r = c.post("/api/auth/register", json={"email": email, "password": "hunter2hunter2", "name": "Ann"})
+    assert r.status_code == 200, r.text
+    return {"Authorization": f"Bearer {r.json()['access_token']}"}
+
+
+def test_register_login_me(client):
+    h = register(client)
+    assert client.get("/api/me", headers=h).json()["name"] == "Ann"
+    assert client.post("/api/auth/register", json={"email": "A@B.co", "password": "hunter2hunter2", "name": "x"}).status_code == 409
+    assert client.post("/api/auth/login", json={"email": "a@b.co", "password": "wrongwrong"}).status_code == 401
+    assert client.post("/api/auth/login", json={"email": "nobody@b.co", "password": "wrongwrong"}).status_code == 401
+    assert client.post("/api/auth/login", json={"email": "a@b.co", "password": "hunter2hunter2"}).status_code == 200
+    assert client.get("/api/me").status_code == 401
+    assert client.get("/api/me", headers={"Authorization": "Bearer junk"}).status_code == 401
+
+
+def test_refresh_rotates_and_detects_reuse(client, monkeypatch):
+    register(client)
+    first = client.cookies.get("kp_refresh")
+    r = client.post("/api/auth/refresh")
+    assert r.status_code == 200 and r.json()["access_token"]
+    second = client.cookies.get("kp_refresh")
+    assert second and second != first
+    # Old token reused long after rotation -> whole login family is revoked.
+    real_time = auth.time.time
+    monkeypatch.setattr(auth.time, "time", lambda: real_time() + 120)
+    client.cookies.set("kp_refresh", first, path="/api/auth")
+    assert client.post("/api/auth/refresh").status_code == 401
+    client.cookies.set("kp_refresh", second, path="/api/auth")
+    assert client.post("/api/auth/refresh").status_code == 401
+
+
+def test_logout_revokes(client):
+    register(client)
+    token = client.cookies.get("kp_refresh")
+    client.post("/api/auth/logout")
+    client.cookies.set("kp_refresh", token, path="/api/auth")
+    assert client.post("/api/auth/refresh").status_code == 401
+
+
+def test_session_updates_progress(client):
+    h = register(client)
+    body = {"lesson": "c1.s1", "kind": "lesson", "correct": 9, "total": 10, "seconds": 280,
+            "local_day": "2026-12-12", "items": [{"id": "k.a", "correct": True}, {"id": "k.i", "correct": False}]}
+    r = client.post("/api/sessions", json=body, headers=h).json()
+    assert r["grade"] == 8 and r["streak"] == 1 and r["xp"] == 80
+    p = client.get("/api/progress", headers=h).json()
+    assert p["lessons"]["c1.s1"]["best"] == 8
+    assert "k.i" in p["srs"] and len(p["history"]) == 1
+    user_pk = "USER#" + auth.read_access(h["Authorization"][7:])
+    assert db.query_prefix(user_pk, "HIST#", newest=1)[0]["lesson"] == "c1.s1"
+    body["local_day"] = "2026-12-13"
+    assert client.post("/api/sessions", json=body, headers=h).json()["streak"] == 2
+    assert client.post("/api/sessions", json={**body, "correct": 11}, headers=h).status_code == 422
+    assert client.put("/api/settings", json={"settings": {"theme": "night", "speed": 0.9}}, headers=h).status_code == 200
+    assert client.get("/api/me", headers=h).json()["settings"]["speed"] == 0.9
+
+
+def test_grade_rubric():
+    assert [learning.grade(c, 100) for c in (100, 96, 90, 80, 75, 10)] == [10, 9, 8, 7, 6, 1]
+    assert learning.grade(0, 0) == 1
+
+
+def test_fsrs_grows_on_success_and_shrinks_on_lapse():
+    now = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    s = learning.srs_update(None, True, now)
+    assert s["due"].startswith("2026-01-05")  # first Good -> stability 3.7 -> 4 days
+    later = now + timedelta(days=3)
+    s2 = learning.srs_update(s, True, later)
+    assert s2["stability"] > s["stability"]
+    s3 = learning.srs_update(s2, False, later + timedelta(days=10))
+    assert s3["stability"] < s2["stability"] and s3["lapses"] == 1
+
+
+def test_streak():
+    assert learning.streak_update(None, 0, "2026-01-01") == 1
+    assert learning.streak_update("2026-01-01", 1, "2026-01-01") == 1
+    assert learning.streak_update("2026-01-01", 1, "2026-01-02") == 2
+    assert learning.streak_update("2026-01-01", 5, "2026-01-03") == 6  # one missed day forgiven
+    assert learning.streak_update("2026-01-01", 5, "2026-01-05") == 1
