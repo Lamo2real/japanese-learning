@@ -1,0 +1,6 @@
+-r requirements.txt
+boto3
+pytest
+httpx
+moto[dynamodb]>=5
+uvicorn
