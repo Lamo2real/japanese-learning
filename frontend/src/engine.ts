@@ -1,13 +1,19 @@
 // Builds lessons, tests and reviews out of content items, and checks answers.
 // Structure follows docs/RESEARCH.md: introduce, recognise, then produce; mix in earlier items;
 // missed items come back later in the same lesson; the graded test has no hints.
-import { isKatakana, toRomaji } from 'wanakana'
+import { isHiragana, isKatakana, toHiragana, toRomaji } from 'wanakana'
 import { CHAPTERS, ITEMS, itemsUpTo, type Chapter, type Item } from './content'
+import { sessionFocus, type Focus } from './focus'
 
 export type Ex =
   | { t: 'intro'; item: Item }
-  | { t: 'choose'; item: Item; mode: 'read' | 'pick' | 'listen'; options: string[]; answer: string }
+  | { t: 'choose'; item: Item; mode: 'read' | 'pick' | 'listen' | 'meaning'; options: string[]; answer: string }
   | { t: 'type'; item: Item }
+  | { t: 'dictate'; item: Item } // hear it, type the kana
+  | { t: 'reading'; item: Item } // see kana, type how it is read in romaji
+  | { t: 'spell'; item: Item; tiles: string[] } // build a word from its kana
+  | { t: 'cloze'; item: Item; before: string; after: string; answer: string; options: string[] } // fill the gap
+  | { t: 'samediff'; item: Item; shown: string } // hear it: is this what you heard?
   | { t: 'tiles'; item: Item; tiles: string[] }
   | { t: 'match'; items: Item[] }
   | { t: 'speak'; item: Item }
@@ -16,6 +22,7 @@ export interface Plan {
   kind: 'lesson' | 'chapter_test' | 'review'
   lessonId: string
   title: string
+  focus?: Focus
   practice: Ex[]
   test: Ex[]
 }
@@ -46,6 +53,16 @@ export function normalize(s: string): string {
 export function isCorrect(given: string, item: Item): boolean {
   const g = normalize(given)
   return g.length > 0 && [item.jp, ...(item.alt ?? [])].some((a) => normalize(a) === g)
+}
+
+// Reading answers are romaji. Compare by sound, so koohii and kouhii both read コーヒー, and wo/o both read を.
+const soundKey = (s: string) => toHiragana(s.toLowerCase()).replace(/を/g, 'お').replace(/ぢ/g, 'じ').replace(/づ/g, 'ず')
+  .replace(/([おこそとのほもよろごぞどぼぽょ])う/g, '$1お')
+
+export function readingCorrect(given: string, item: Item): boolean {
+  const g = normalize(given).toLowerCase()
+  const target = normalize(display(item.jp))
+  return g.length > 0 && (soundKey(g) === soundKey(target) || g === toRomaji(target))
 }
 
 /** Lenient check for speech recognition: kana or kanji, punctuation ignored, ~70% character overlap. */
@@ -89,8 +106,8 @@ function distractors(item: Item, pool: Item[], n: number, field: 'jp' | 'en'): s
   return out
 }
 
-function choose(item: Item, pool: Item[], mode: 'read' | 'pick' | 'listen'): Ex {
-  const field = mode === 'read' ? 'en' : 'jp'
+function choose(item: Item, pool: Item[], mode: 'read' | 'pick' | 'listen' | 'meaning'): Ex {
+  const field = mode === 'read' || mode === 'meaning' ? 'en' : 'jp'
   const answer = item[field]
   return { t: 'choose', item, mode, answer, options: shuffle([answer, ...distractors(item, pool, 3, field)]) }
 }
@@ -115,44 +132,113 @@ function recognise(item: Item, pool: Item[]): Ex {
   return choose(item, pool, rand() < 0.5 ? 'read' : 'pick')
 }
 
+const chars = (jp: string) => [...display(jp).replace(/[。、？！?!]/g, '')]
+
+function spell(item: Item, pool: Item[]): Ex | null {
+  const mine = chars(item.jp)
+  if (!['word', 'phrase'].includes(item.kind) || item.jp.includes(' ') || mine.length < 2 || mine.length > 8) return null
+  // Decoys come from the scripts the word uses, or a stray katakana tile would give a hiragana word away.
+  const hira = mine.some((c) => c !== 'ー' && isHiragana(c)), kata = mine.some((c) => isKatakana(c)) // wanakana counts ー as both
+  const script = (c: string) => c !== 'ー' && ((hira && isHiragana(c)) || (kata && isKatakana(c)))
+  const extra = shuffle(pool.filter((p) => p.id !== item.id).flatMap((p) => chars(p.jp)))
+    .filter((c, i, a) => script(c) && !mine.includes(c) && !'ーっッゃゅょャュョ'.includes(c) && a.indexOf(c) === i).slice(0, 2)
+  return { t: 'spell', item, tiles: shuffle([...mine, ...extra]) }
+}
+
+function cloze(item: Item, pool: Item[]): Ex | null {
+  const ws = words(item.jp)
+  if (item.kind !== 'sentence' || ws.length < 3) return null
+  const at = rand() < 0.5 ? ws.length - 1 : Math.floor(rand() * ws.length) // the last word often carries the tense
+  const answer = ws[at]
+  const others = shuffle(pool.filter((p) => p.kind === 'sentence' && p.id !== item.id).flatMap((p) => words(p.jp)))
+    .filter((w, i, a) => !ws.includes(w) && a.indexOf(w) === i).slice(0, 3)
+  if (!others.length) return null
+  return { t: 'cloze', item, before: ws.slice(0, at).join(''), after: ws.slice(at + 1).join(''), answer, options: shuffle([answer, ...others]) }
+}
+
+function samediff(item: Item, pool: Item[]): Ex | null {
+  const other = distractors(item, pool, 1, 'jp')[0]
+  if (!other || item.kind === 'sentence') return null
+  return { t: 'samediff', item, shown: rand() < 0.5 ? item.jp : other }
+}
+
+// Every way of practising an item. Each returns null when it doesn't suit the item.
+type Drill = (item: Item, pool: Item[]) => Ex | null
+const D = {
+  read: (i, p) => choose(i, p, 'read'),
+  pick: (i, p) => choose(i, p, 'pick'),
+  listen: (i, p) => choose(i, p, 'listen'),
+  meaning: (i, p) => (i.kind === 'kana' ? null : choose(i, p, 'meaning')),
+  reading: (i) => (i.kind === 'kana' || i.kind === 'word' ? { t: 'reading', item: i } : null),
+  samediff,
+  dictate: (i) => (i.kind !== 'sentence' || words(i.jp).length <= 3 ? { t: 'dictate', item: i } : null),
+  spell,
+  type: (i) => ({ t: 'type', item: i }),
+  tiles: (i, p) => (i.kind === 'sentence' && i.jp.includes(' ') ? tiles(i, p) : null),
+  cloze,
+  produce,
+  speak: (i) => (i.kind === 'kana' ? null : { t: 'speak', item: i }),
+} satisfies Record<string, Drill>
+type DrillName = keyof typeof D
+
+// Per focus, ordered from recognising to producing.
+export const FOCUS_DRILLS: Record<Focus, DrillName[]> = {
+  see: ['read', 'pick', 'reading'],
+  hear: ['listen', 'samediff', 'meaning', 'dictate'],
+  write: ['spell', 'type', 'dictate'],
+  build: ['cloze', 'tiles', 'spell', 'type'],
+  speak: ['meaning', 'speak', 'listen'],
+  mix: ['read', 'listen', 'cloze', 'spell', 'meaning', 'reading', 'tiles', 'dictate', 'samediff', 'type', 'speak'],
+}
+
+/** The first drill from `list` (starting at `start`, wrapping) that suits the item; else a plain recognition. */
+function drill(item: Item, pool: Item[], list: DrillName[], start: number): Ex {
+  for (let k = 0; k < list.length; k++) {
+    const ex = D[list[(start + k) % list.length]](item, pool)
+    if (ex) return ex
+  }
+  return recognise(item, pool)
+}
+
 export function chapterOf(lessonId: string): Chapter {
   return CHAPTERS.find((c) => lessonId.startsWith(c.id))!
 }
 
-export function buildLesson(chapter: Chapter, index: number, due: Item[] = [], speaking = true): Plan {
+export function buildLesson(chapter: Chapter, index: number, due: Item[] = [], speaking = true, focusOverride?: Focus): Plan {
   const session = chapter.sessions[index]
+  const focus = focusOverride ?? sessionFocus(chapter, index)
   const pool = itemsUpTo(chapter.n)
   const fresh = session.items
   const earlier = chapter.sessions.slice(0, index).flatMap((s) => s.items)
   const prior = [...pickN(earlier, 3), ...due.slice(0, 2)].filter((p) => !fresh.includes(p))
+  // Speaking needs words to say (chapter 4 on) and the learner's permission; it only runs in speak and mix sessions.
+  const list = FOCUS_DRILLS[focus].filter((d) => d !== 'speak' || (speaking && chapter.n >= 4))
+  const second = (k: number) => (list.length > 1 ? 1 + (k % (list.length - 1)) : 0) // never the same drill twice for one item
 
   const practice: Ex[] = []
-  for (const item of fresh) practice.push({ t: 'intro', item }, recognise(item, pool))
-  const mixed: Ex[] = [
-    ...fresh.map((i) => (i.kind === 'kana' ? choose(i, pool, 'listen') : produce(i, pool))),
-    ...prior.map((i) => recognise(i, pool)),
-  ]
-  practice.push(...shuffle(mixed))
+  for (const item of fresh) practice.push({ t: 'intro', item }, drill(item, pool, list, 0))
+  practice.push(...shuffle([
+    ...fresh.map((i, k) => drill(i, pool, list, second(k))),
+    ...prior.map((i, k) => drill(i, pool, list, k)),
+  ]))
   if (fresh.length + prior.length >= 4) practice.push({ t: 'match', items: pickN([...fresh, ...prior], 4) })
-  const sayable = fresh.filter((i) => i.kind !== 'kana')
-  if (speaking && sayable.length && chapter.n >= 4) practice.push({ t: 'speak', item: sayable[sayable.length - 1] })
 
-  // Each new item is tested twice (produce it, and recognise it by ear or eye), plus a couple of older ones.
+  // The test leans on the session's focus (about 5 of 8), the rest is plain recall of new and older items.
+  const safe = list.filter((d) => d !== 'speak')
+  const focused = Array.from({ length: Math.min(5, fresh.length * safe.length) }, (_, r) => drill(fresh[r % fresh.length], pool, safe, r))
   const older = pickN(earlier.filter((e) => !fresh.includes(e)), 2)
-  const test = shuffle([
-    ...fresh.map((i) => produce(i, pool)),
-    ...fresh.map((i) => choose(i, pool, i.kind === 'sentence' ? 'read' : 'listen')),
-    ...older.map((i) => produce(i, pool)),
-  ]).slice(0, 8)
-  return { kind: 'lesson', lessonId: session.id, title: session.title, practice, test }
+  const general = shuffle([...fresh.map((i) => produce(i, pool)), ...older.map((i) => produce(i, pool))]).slice(0, 8 - focused.length)
+  const test = shuffle([...focused, ...general])
+  return { kind: 'lesson', lessonId: session.id, title: session.title, focus, practice, test }
 }
+
+const rotate = (items: Item[], pool: Item[], list: DrillName[]) => items.map((i, k) => drill(i, pool, list, k % list.length))
 
 export function buildChapterTest(chapter: Chapter): Plan {
   const all = chapter.sessions.flatMap((s) => s.items)
   const pool = itemsUpTo(chapter.n)
-  const items = pickN(all, Math.min(20, all.length))
-  const test = items.map((i, k) => (k % 5 < 3 ? produce(i, pool) : k % 5 === 3 ? choose(i, pool, 'listen') : choose(i, pool, 'read')))
-  return { kind: 'chapter_test', lessonId: `${chapter.id}.test`, title: `${chapter.title}: chapter test`, practice: [], test }
+  const test = rotate(pickN(all, Math.min(20, all.length)), pool, ['produce', 'listen', 'cloze', 'meaning', 'reading', 'spell', 'dictate', 'read'])
+  return { kind: 'chapter_test', lessonId: `${chapter.id}.test`, title: `${chapter.title}: chapter test`, focus: 'mix', practice: [], test }
 }
 
 export function buildReview(dueIds: string[]): Plan | null {
@@ -160,7 +246,7 @@ export function buildReview(dueIds: string[]): Plan | null {
   if (!items.length) return null
   const maxN = Math.max(...items.map((i) => chapterOf(sessionIdOf(i.id) ?? 'c01').n))
   const pool = itemsUpTo(maxN)
-  return { kind: 'review', lessonId: 'review', title: 'Review', practice: [], test: shuffle(items.map((i) => produce(i, pool))) }
+  return { kind: 'review', lessonId: 'review', title: 'Review', focus: 'mix', practice: [], test: shuffle(rotate(items, pool, ['produce', 'dictate', 'cloze', 'reading'])) }
 }
 
 const ITEM_SESSION = new Map<string, string>()

@@ -8,6 +8,8 @@ import { CHAPTERS, ITEMS } from '../content'
 import { buildChapterTest, buildLesson, buildReview, display, exItems, romaji, type Ex, type Plan } from '../engine'
 import { chime, say } from '../speech'
 import { ExerciseView } from './Exercises'
+import FocusChip from '../components/FocusChip'
+import { FOCUS } from '../focus'
 
 type Feedback = { ok: boolean; ex: Ex; skip?: boolean }
 
@@ -109,7 +111,8 @@ export default function Player({ ctx, route }: { ctx: Ctx; route: string }) {
         <Top progress={progress} />
         <div className="result glass strong">
           <h2>{plan.kind === 'chapter_test' ? 'Chapter test' : plan.kind === 'review' ? 'Review' : 'Quick test'}</h2>
-          <p className="muted">{plan.test.length} questions, no hints. Your score becomes a grade from 1 to 10.
+          {plan.kind === 'lesson' && plan.focus && <FocusChip focus={plan.focus} prefix="Focus: " />}
+          <p className="muted">{plan.test.length} questions, no hints{plan.kind === 'lesson' && plan.focus && plan.focus !== 'mix' ? `, mostly ${plan.focus === 'speak' ? 'listening' /* tests never need the microphone */ : FOCUS[plan.focus].label.toLowerCase()}` : ''}. Your score becomes a grade from 1 to 10.
             {plan.kind === 'chapter_test' && ` Get ${PASS} or more to open the next chapter.`}</p>
         </div>
         <div className="footer">
@@ -125,7 +128,7 @@ export default function Player({ ctx, route }: { ctx: Ctx; route: string }) {
 
   return (
     <div className="player">
-      <Top progress={progress} label={graded ? 'Test' : undefined} />
+      <Top progress={progress} label={graded ? 'Test' : plan.focus && plan.kind === 'lesson' ? FOCUS[plan.focus].label : undefined} />
       <ExerciseView key={`${phase}-${pos}`} ex={current} onAnswer={answer} settings={ctx.settings} graded={graded} />
       {feedback && <Sheet fb={feedback} onNext={next} />}
     </div>
