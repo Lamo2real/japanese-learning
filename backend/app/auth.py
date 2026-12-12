@@ -78,14 +78,19 @@ def rotate_refresh(token: str) -> tuple[str, str] | None:
         return None
     rotated_at = rec.get("rotated_at")
     if rotated_at and now - int(rotated_at) > REUSE_GRACE:
-        # An old token came back long after rotation: likely stolen. Kill the whole login.
-        revoke_family(rec["family"])
-        return None
-    if not rotated_at:
-        rec["rotated_at"] = now
-        rec["ttl"] = now + 86400
-        db.put(rec)
-    return rec["user_id"], issue_refresh(rec["user_id"], rec["family"])
+        child = rec.get("next") and db.get(f"REFRESH#{rec['next']}", "TOKEN")
+        if not child or child.get("rotated_at"):
+            # An old token came back after its successor was used: likely stolen. Kill the whole login.
+            revoke_family(rec["family"])
+            return None
+        # The successor was never used, so the reply carrying it was lost (app suspended mid-request).
+        # Retire the unused successor and hand out a fresh one instead of logging the learner out.
+        child["expires"] = 0
+        db.put(child)
+    new = issue_refresh(rec["user_id"], rec["family"])
+    rec.update(rotated_at=now, next=_h(new))
+    db.put(rec)
+    return rec["user_id"], new
 
 
 def revoke_family(family: str):

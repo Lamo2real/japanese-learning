@@ -17,6 +17,7 @@ COOKIE = "kp_refresh"
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ID_RE = r"^[a-z0-9][a-z0-9._:-]{0,63}$"
+MAX_FAILS, FAIL_WINDOW = 10, 15 * 60  # wrong passwords allowed per email per window
 
 
 def dec(v):
@@ -66,6 +67,11 @@ def _login_response(response: Response, user_id: str, refresh: str) -> dict:
 @app.post("/api/auth/register")
 def register(body: Register, response: Response):
     user_id = uuid.uuid4().hex
+    # Profile first, email link last: if the link write fails, the email stays free to retry.
+    # A profile nobody links to is harmless.
+    db.put({"pk": f"USER#{user_id}", "sk": "PROFILE", "email": body.email, "name": body.name.strip(),
+            "password": auth.hash_password(body.password), "created": int(time.time()),
+            "xp": 0, "streak": 0, "best_streak": 0, "settings": {}})
     try:
         db.put({"pk": f"EMAIL#{body.email}", "sk": "USER", "user_id": user_id},
                ConditionExpression="attribute_not_exists(pk)")
@@ -73,19 +79,26 @@ def register(body: Register, response: Response):
         if e.response["Error"]["Code"] == "ConditionalCheckFailedException":
             raise HTTPException(409, "That email already has an account. Try logging in.")
         raise
-    db.put({"pk": f"USER#{user_id}", "sk": "PROFILE", "email": body.email, "name": body.name.strip(),
-            "password": auth.hash_password(body.password), "created": int(time.time()),
-            "xp": 0, "streak": 0, "best_streak": 0, "settings": {}})
     return _login_response(response, user_id, auth.issue_refresh(user_id))
 
 
 @app.post("/api/auth/login")
 def login(body: Credentials, response: Response):
+    now = int(time.time())
+    fail_pk = f"LOGINFAIL#{body.email}"
+    fails = db.get(fail_pk, "COUNT")
+    active = fails and fails["until"] > now  # TTL deletion can lag for hours, so check the window here
+    if active and fails["n"] >= MAX_FAILS:
+        raise HTTPException(429, "Too many wrong passwords. Wait 15 minutes, then try again.")
     link = db.get(f"EMAIL#{body.email}", "USER")
     user = link and db.get(f"USER#{link['user_id']}", "PROFILE")
     # Same message either way so the endpoint doesn't reveal which emails exist.
     # Hash even for unknown emails so response time doesn't leak which accounts exist.
     if not auth.verify_password(body.password, user["password"] if user else "scrypt$00$00"):
+        if active:
+            db.update(fail_pk, "COUNT", "ADD n :one", {":one": 1})
+        else:
+            db.put({"pk": fail_pk, "sk": "COUNT", "n": 1, "until": now + FAIL_WINDOW, "ttl": now + FAIL_WINDOW})
         raise HTTPException(401, "Email or password is wrong.")
     return _login_response(response, link["user_id"], auth.issue_refresh(link["user_id"]))
 
@@ -157,7 +170,8 @@ class SessionResult(BaseModel):
     total: int = Field(ge=1, le=500)
     seconds: int = Field(ge=0, le=7200)
     local_day: str
-    items: list[ItemResult] = Field(default_factory=list, max_length=500)
+    items: list[ItemResult] = Field(default_factory=list, max_length=50)  # real sessions send 20 or fewer
+    id: str | None = Field(default=None, pattern=ID_RE)  # set by the app, so a retried save counts once
 
     @field_validator("local_day")
     @classmethod
@@ -173,6 +187,8 @@ def finish_session(body: SessionResult, user_id: str = Depends(current_user)):
     if body.correct > body.total:
         raise HTTPException(422, "correct cannot exceed total")
     pk = f"USER#{user_id}"
+    if body.id and (done := db.get(pk, f"DONE#{body.id}")):
+        return plain(done["result"])
     g = learning.grade(body.correct, body.total)
     now = datetime.now(timezone.utc)
 
@@ -191,11 +207,13 @@ def finish_session(body: SessionResult, user_id: str = Depends(current_user)):
     p = _profile(user_id)
     streak = learning.streak_update(p.get("last_day"), int(p.get("streak", 0)), body.local_day)
     xp = learning.xp_for(g, body.kind)
-    p.update(streak=streak, best_streak=max(streak, int(p.get("best_streak", 0))), last_day=body.local_day,
-             xp=int(p.get("xp", 0)) + xp)
-    db.put(p)
-    return {"grade": g, "xp": xp, "total_xp": p["xp"], "streak": streak, "best": rec["best"],
-            "passed": g >= learning.PASS_GRADE}
+    p = db.update(pk, "PROFILE", "SET streak = :s, best_streak = :b, last_day = :d ADD xp :x",
+                  {":s": streak, ":b": max(streak, int(p.get("best_streak", 0))), ":d": body.local_day, ":x": xp})
+    result = {"grade": g, "xp": xp, "total_xp": int(p["xp"]), "streak": streak, "best": rec["best"],
+              "passed": g >= learning.PASS_GRADE}
+    if body.id:
+        db.put({"pk": pk, "sk": f"DONE#{body.id}", "result": result, "ttl": int(now.timestamp()) + 86400})
+    return result
 
 
 class Settings(BaseModel):
@@ -204,9 +222,8 @@ class Settings(BaseModel):
 
 @app.put("/api/settings")
 def save_settings(body: Settings, user_id: str = Depends(current_user)):
-    p = _profile(user_id)
-    p["settings"] = dec(body.settings)
-    db.put(p)
+    _profile(user_id)
+    db.update(f"USER#{user_id}", "PROFILE", "SET settings = :s", {":s": dec(body.settings)})
     return {"ok": True}
 
 
