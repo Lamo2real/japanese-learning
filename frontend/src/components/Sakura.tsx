@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import Landscape from './Landscape'
 
 type Petal = { x: number; y: number; z: number; vx: number; vy: number; rot: number; vr: number; flip: number; vf: number; hue: number; life?: number }
 
@@ -100,38 +101,8 @@ export default function Sakura({ density }: { density: 'many' | 'few' | 'off' })
 
   return (
     <div className="scene" aria-hidden="true">
-      <div className="moon" />
-      <Branch className="branch branch-left" />
-      <Branch className="branch branch-right" />
+      <Landscape />
       <canvas ref={ref} className="petals" />
     </div>
-  )
-}
-
-// A blossoming branch: dark limbs with clusters of glowing flowers. Deterministic, so it never jumps.
-function Branch({ className }: { className: string }) {
-  const blossoms: [number, number, number][] = []
-  let s = 7
-  const r = () => (s = (s * 9301 + 49297) % 233280) / 233280
-  const limbs = [[0, 40, 180, 120, 340, 110], [120, 100, 200, 190, 300, 230], [0, 200, 90, 250, 210, 320], [200, 110, 260, 60, 330, 40]]
-  for (const [x0, y0, , , x2, y2] of limbs) for (let i = 0; i < 14; i++) {
-    const k = r()
-    blossoms.push([x0 + (x2 - x0) * k + (r() - 0.5) * 50, y0 + (y2 - y0) * k + (r() - 0.5) * 50, 6 + r() * 10])
-  }
-  return (
-    <svg className={className} viewBox="0 0 360 340" preserveAspectRatio="xMinYMin meet">
-      <defs>
-        <radialGradient id="bl" cx="50%" cy="45%" r="55%">
-          <stop offset="0%" stopColor="oklch(0.95 0.04 355)" />
-          <stop offset="60%" stopColor="oklch(0.82 0.09 355)" />
-          <stop offset="100%" stopColor="oklch(0.70 0.12 355)" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      {limbs.map(([x0, y0, cx, cy, x2, y2], i) => (
-        <path key={i} d={`M${x0} ${y0} Q${cx} ${cy} ${x2} ${y2}`} stroke="oklch(0.16 0.02 300)" strokeWidth={i === 0 ? 14 : 7}
-          strokeLinecap="round" fill="none" />
-      ))}
-      {blossoms.map(([x, y, rad], i) => <circle key={i} cx={x} cy={y} r={rad} fill="url(#bl)" opacity={0.55 + (i % 5) * 0.09} />)}
-    </svg>
   )
 }
