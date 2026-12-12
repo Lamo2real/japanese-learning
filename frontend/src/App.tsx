@@ -50,7 +50,7 @@ export default function App() {
     setSettings(s)
     localStorage.setItem('kp_settings', JSON.stringify(s))
     document.documentElement.dataset.theme = s.theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', s.theme === 'day' ? '#e9eefc' : '#15142a')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', s.theme === 'day' ? '#e98bb4' : '#5a2350')
     setRate(s.voiceRate)
     setSounds(s.sounds)
   }

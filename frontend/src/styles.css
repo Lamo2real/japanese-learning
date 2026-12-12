@@ -3,8 +3,8 @@
 @import '@fontsource/zen-kaku-gothic-new/700.css';
 
 :root {
-  --sky-1: oklch(0.22 0.05 280);
-  --sky-2: oklch(0.12 0.03 285);
+  /* Dusk: deep magenta overhead, warm pink at the horizon behind Fuji. */
+  --sky: linear-gradient(180deg, oklch(0.36 0.11 330) 0%, oklch(0.5 0.15 345) 42%, oklch(0.64 0.14 350) 68%, oklch(0.6 0.09 315) 100%);
   --petal: oklch(0.86 0.07 355);
   --blossom: oklch(0.74 0.13 355);
   --lantern: oklch(0.66 0.19 35);
@@ -16,8 +16,8 @@
   --text: oklch(0.96 0.01 80);
   --text-2: oklch(0.82 0.025 300);
   --text-3: oklch(0.70 0.03 300);
-  --glass-bg: oklch(0.30 0.04 290 / 0.38);
-  --glass-strong: oklch(0.24 0.04 290 / 0.62);
+  --glass-bg: oklch(0.26 0.06 320 / 0.42);
+  --glass-strong: oklch(0.22 0.05 310 / 0.66);
   --glass-edge: oklch(1 0 0 / 0.5);
   --line: oklch(1 0 0 / 0.12);
   --shadow: 0 10px 36px oklch(0.05 0.03 290 / 0.45);
@@ -33,8 +33,8 @@
 }
 
 [data-theme='day'] {
-  --sky-1: oklch(0.93 0.04 250);
-  --sky-2: oklch(0.88 0.05 340);
+  /* Day: the bright pink of the reference picture. */
+  --sky: linear-gradient(180deg, oklch(0.7 0.16 350) 0%, oklch(0.8 0.12 352) 45%, oklch(0.87 0.07 340) 70%, oklch(0.84 0.05 300) 100%);
   --text: oklch(0.22 0.03 290);
   --text-2: oklch(0.36 0.04 300);
   --text-3: oklch(0.45 0.04 300);
@@ -48,6 +48,8 @@
   --lantern: oklch(0.58 0.19 33);
   --lantern-hi: oklch(0.63 0.19 36);
   --lantern-edge: oklch(0.42 0.15 30);
+  --petal: oklch(0.48 0.17 355); /* pink text and icons need depth on a pink sky */
+  --blossom: oklch(0.52 0.18 355);
   color-scheme: light;
 }
 
@@ -58,7 +60,7 @@ body {
   font-size: var(--fs-0);
   line-height: 1.55;
   color: var(--text);
-  background: linear-gradient(170deg, var(--sky-1), var(--sky-2) 70%);
+  background: var(--sky);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
@@ -68,14 +70,16 @@ body {
 :focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 12px; }
 * { scrollbar-width: thin; scrollbar-color: oklch(0.74 0.13 355 / 0.5) transparent; }
 input, textarea { caret-color: var(--blossom); }
+/* The plain arrow everywhere: no hand on hover, no "not allowed" sign, no text cursor. */
+*, *::before, *::after { cursor: default !important; }
 button {
-  font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  font: inherit; color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
   transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), background-color 0.2s, color 0.2s;
 }
 /* Every press sinks a little and springs back; the press itself is quick, the release is soft. */
 button:not(:disabled):active { transform: scale(0.96); transition-duration: 0.06s; }
 /* Disabled buttons let the tap fall through, so main.tsx can answer it with the "not yet" sound and a shake. */
-button:disabled { cursor: not-allowed; pointer-events: none; }
+button:disabled { pointer-events: none; }
 button.shake { animation: shake 0.32s var(--ease); }
 @keyframes shake { 20% { translate: -5px 0; } 45% { translate: 4px 0; } 70% { translate: -2px 0; } }
 h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.2; margin: 0; text-wrap: balance; letter-spacing: 0.01em; }
@@ -87,16 +91,42 @@ p { margin: 0; text-wrap: pretty; }
 /* ---------- scene ---------- */
 .scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .petals { position: absolute; inset: 0; width: 100%; height: 100%; }
-.moon {
-  position: absolute; top: 34vh; right: 6vw; width: clamp(70px, 9vw, 150px); aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle at 40% 38%, oklch(0.97 0.03 90), oklch(0.88 0.05 80) 60%, oklch(0.8 0.06 70));
-  box-shadow: 0 0 80px 20px oklch(0.85 0.08 80 / 0.25);
-}
-[data-theme='day'] .moon { background: radial-gradient(circle, oklch(0.99 0.03 95), oklch(0.95 0.07 85)); box-shadow: 0 0 120px 40px oklch(0.97 0.08 90 / 0.5); }
-.branch { position: absolute; width: clamp(260px, 38vw, 620px); opacity: 0.9; }
-.branch-left { top: -2vh; left: -3vw; }
-.branch-right { bottom: -4vh; right: -4vw; transform: rotate(180deg); }
-[data-theme='day'] .branch path { stroke: oklch(0.35 0.04 30); }
+.land { position: absolute; left: 50%; bottom: 0; translate: -50% 0; height: max(52vh, 56.25vw); aspect-ratio: 16 / 9; }
+.land .sun { fill: oklch(0.95 0.03 30); }
+.land .cloud { fill: none; stroke: oklch(0.97 0.02 350 / 0.55); stroke-linecap: round; }
+.land .far { fill: oklch(0.55 0.08 300); }
+.land .st-fuji-top { stop-color: oklch(0.42 0.1 285); }
+.land .st-fuji-base { stop-color: oklch(0.56 0.08 305); }
+.land .shade { fill: oklch(0.2 0.06 285 / 0.28); }
+.land .snow { fill: oklch(0.97 0.01 280); }
+.land .snow-shade { fill: oklch(0.83 0.04 285); }
+.land .mid { fill: oklch(0.34 0.07 290); }
+.land .town { fill: oklch(0.29 0.05 290); }
+.land .town-lights { fill: oklch(0.88 0.12 80); }
+.land .st-lake-top { stop-color: oklch(0.58 0.09 315); }
+.land .st-lake-bottom { stop-color: oklch(0.32 0.07 290); }
+.land .reflect { opacity: 0.16; }
+.land .shore { stroke: oklch(0.85 0.05 330 / 0.5); stroke-width: 2; }
+.land .st-glow { stop-color: oklch(0.86 0.13 75); }
+.land .pagoda { fill: oklch(0.19 0.04 290); stroke: oklch(0.19 0.04 290); }
+.land .pagoda rect, .land .pagoda path:not(.rail) { stroke: none; }
+.land .window { fill: oklch(0.86 0.13 78); }
+.land .mullion { fill: oklch(0.42 0.08 50); }
+.land .glint { fill: oklch(0.97 0.03 330 / 0.75); }
+.land .trunk { fill: none; stroke: oklch(0.2 0.04 320); stroke-linecap: round; }
+.land .bl-deep { fill: oklch(0.6 0.17 355); }
+.land .bl-mid { fill: oklch(0.74 0.14 355); }
+.land .bl-light { fill: oklch(0.88 0.07 355); }
+.land .rock { fill: oklch(0.22 0.04 290); }
+.land .rock-top { fill: oklch(0.34 0.05 295); }
+[data-theme='day'] .land .far { fill: oklch(0.68 0.07 300); }
+[data-theme='day'] .land .st-fuji-top { stop-color: oklch(0.52 0.1 280); }
+[data-theme='day'] .land .st-fuji-base { stop-color: oklch(0.68 0.08 300); }
+[data-theme='day'] .land .mid { fill: oklch(0.45 0.08 290); }
+[data-theme='day'] .land .st-lake-top { stop-color: oklch(0.78 0.07 320); }
+[data-theme='day'] .land .st-lake-bottom { stop-color: oklch(0.5 0.08 295); }
+[data-theme='day'] .land .rock { fill: oklch(0.3 0.05 290); }
+[data-theme='day'] .land .rock-top { fill: oklch(0.42 0.06 295); }
 
 /* ---------- glass (refractive; Safari/Firefox fall back to blur) ---------- */
 .glass {

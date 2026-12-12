@@ -9,7 +9,7 @@ const origin = new URL(APP_URL).origin
 function createWindow() {
   const win = new BrowserWindow({
     width: 1280, height: 860, minWidth: 420, minHeight: 640,
-    backgroundColor: '#15142a',
+    backgroundColor: '#5a2350',
     title: 'Kana Path',
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
     webPreferences: { contextIsolation: true, sandbox: true },
@@ -21,7 +21,7 @@ function createWindow() {
   win.webContents.on('did-fail-load', (_e, code) => {
     if (code === -3) return // aborted by a redirect, not a real failure
     win.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(
-      '<body style="background:#15142a;color:#f3efe8;font:18px system-ui;display:grid;place-items:center;height:100vh;margin:0">' +
+      '<body style="background:#5a2350;color:#f3efe8;font:18px system-ui;display:grid;place-items:center;height:100vh;margin:0">' +
       '<div style="text-align:center"><p style="font-size:40px;margin:0">さくらみち</p><p>No connection right now.</p>' +
       `<button onclick="location.href='${APP_URL}'" style="font:inherit;padding:12px 24px;border-radius:99px;border:0;background:#e2552d;color:white">Try again</button></div></body>`))
   })
