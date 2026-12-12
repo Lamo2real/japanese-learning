@@ -1,0 +1,56 @@
+import { useState } from 'react'
+import { authenticate } from '../api'
+
+export default function Auth({ onDone }: { onDone: () => void }) {
+  const [mode, setMode] = useState<'register' | 'login'>(localStorage.getItem('kp_has_account') ? 'login' : 'register')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const form = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>
+    setBusy(true)
+    setError('')
+    try {
+      await authenticate(mode, form)
+      localStorage.setItem('kp_has_account', '1')
+      onDone()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Could not reach the server. Check your connection.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="auth">
+      <form className="auth-card glass strong" onSubmit={submit}>
+        <h1 className="auth-title">さくらみち<small>Learn to read, write and speak Japanese, five minutes at a time.</small></h1>
+        <div className="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected={mode === 'register'} onClick={() => setMode('register')}>New here</button>
+          <button type="button" role="tab" aria-selected={mode === 'login'} onClick={() => setMode('login')}>I have an account</button>
+        </div>
+        {mode === 'register' && (
+          <div className="field">
+            <label htmlFor="name">Your first name</label>
+            <input className="input" id="name" name="name" autoComplete="given-name" required maxLength={40} />
+          </div>
+        )}
+        <div className="field">
+          <label htmlFor="email">Email</label>
+          <input className="input" id="email" name="email" type="email" autoComplete="email" inputMode="email" required />
+        </div>
+        <div className="field">
+          <label htmlFor="password">Password</label>
+          <input className="input" id="password" name="password" type="password" minLength={8} maxLength={128} required
+            autoComplete={mode === 'register' ? 'new-password' : 'current-password'} />
+          {mode === 'register' && <span className="small muted">At least 8 characters. You'll stay logged in on this device.</span>}
+        </div>
+        {error && <p className="error" role="alert">{error}</p>}
+        <button className="btn btn-primary btn-block" disabled={busy}>
+          {busy ? 'One moment…' : mode === 'register' ? 'Create my account' : 'Log in'}
+        </button>
+      </form>
+    </div>
+  )
+}

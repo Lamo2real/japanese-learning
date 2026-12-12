@@ -1,0 +1,146 @@
+{
+  "id": "c16",
+  "n": 16,
+  "title": "Real Conversations",
+  "jpTitle": "ほんとう の かいわ",
+  "summary": "Speak casually with friends using plain forms, know when to stay polite, and handle real scenes: restaurants, shops, directions, trains, hotels and making friends.",
+  "sessions": [
+    {
+      "id": "c16.s01",
+      "title": "Casual \"don't\"",
+      "goal": "You'll be able to say what you don't do in casual speech.",
+      "teach": "Casual (plain) present is just the dictionary form: たべる (I eat), いく (I go).\n\nPlain negative uses ない:\nる-verbs: drop る, add ない. たべる → たべない.\nう-verbs: change the u-sound to an a-sound, add ない. のむ → のまない, いく → いかない. A final う becomes わ: かう → かわない.\nIrregular: する → しない, くる → こない.\n\nBonus: ある (there is) → ない!",
+      "items": [
+        { "id": "g.tabenai", "jp": "たべない", "en": "I don't eat.", "kind": "word", "hint": "たべる → たべない", "asr": ["食べない"] },
+        { "id": "g.nomanai", "jp": "のまない", "en": "I don't drink.", "kind": "word", "hint": "のむ → のまない", "asr": ["飲まない"] },
+        { "id": "g.ikanai", "jp": "いかない", "en": "I don't go.", "kind": "word", "hint": "いく → いかない", "asr": ["行かない"] },
+        { "id": "g.shinai", "jp": "しない", "en": "I don't do.", "kind": "word", "hint": "する → しない", "asr": ["しない"] },
+        { "id": "g.konai", "jp": "こない", "en": "doesn't come", "kind": "word", "hint": "くる → こない", "asr": ["来ない"] },
+        { "id": "s.c16.s01.1", "jp": "きょう は いかない。", "en": "I'm not going today.", "kind": "sentence", "alt": ["きょう は いきません。"], "asr": ["今日は行かない", "今日は行きません"] }
+      ]
+    },
+    {
+      "id": "c16.s02",
+      "title": "Casual \"didn't\"",
+      "goal": "You'll be able to say what you did and didn't do in casual speech.",
+      "teach": "Plain past is the た-form from chapter 15: たべた (ate), いった (went).\n\nPlain past negative: turn ない into なかった, just like an い-adjective. たべない → たべなかった (didn't eat), いかない → いかなかった.\n\nThe full set for たべる:\nたべる / たべない / たべた / たべなかった.\n\nなにも + negative means 'nothing': なにも しなかった (I didn't do anything).",
+      "items": [
+        { "id": "g.tabenakatta", "jp": "たべなかった", "en": "I didn't eat.", "kind": "word", "alt": ["たべませんでした"], "asr": ["食べなかった", "食べませんでした"] },
+        { "id": "g.ikanakatta", "jp": "いかなかった", "en": "I didn't go.", "kind": "word", "alt": ["いきませんでした"], "asr": ["行かなかった", "行きませんでした"] },
+        { "id": "g.shinakatta", "jp": "しなかった", "en": "I didn't do it.", "kind": "word", "alt": ["しませんでした"], "asr": ["しなかった", "しませんでした"] },
+        { "id": "s.c16.s02.1", "jp": "きのう なに した？", "en": "What did you do yesterday?", "kind": "sentence", "alt": ["きのう なに を した？", "きのう なに を しました か。"], "asr": ["昨日何した", "昨日何をした", "昨日何をしましたか"] },
+        { "id": "s.c16.s02.2", "jp": "なにも しなかった。", "en": "I didn't do anything.", "kind": "sentence", "alt": ["なに も しなかった。", "なにも しませんでした。"], "asr": ["何もしなかった", "何もしませんでした"] }
+      ]
+    },
+    {
+      "id": "c16.s03",
+      "title": "Casual or polite?",
+      "goal": "You'll be able to choose casual or polite speech and greet a friend casually.",
+      "teach": "Stay polite (です, ます) with strangers, shop staff, coworkers and anyone older or senior. Go casual with close friends, family, kids and, often, people your age once you've clicked.\n\nWhen unsure, stay polite. It's never rude, and people will invite you to relax.\n\nCasual questions drop か and rise in tone: ひま？ (free?). Instead of です, use だ or nothing. はい becomes うん; いいえ becomes ううん.",
+      "items": [
+        { "id": "w.c16.un", "jp": "うん", "en": "yeah (casual yes)", "kind": "word", "asr": ["うん"] },
+        { "id": "w.c16.uun", "jp": "ううん", "en": "nope (casual no)", "kind": "word", "hint": "Falling-rising tone, two beats.", "asr": ["ううん"] },
+        { "id": "w.c16.hima", "jp": "ひま", "en": "free (not busy)", "kind": "word", "asr": ["暇"] },
+        { "id": "p.c16.genki", "jp": "げんき？", "en": "How are you? (casual)", "kind": "phrase", "alt": ["げんき だった？"], "asr": ["元気", "元気だった"] },
+        { "id": "s.c16.s03.1", "jp": "いま ひま？", "en": "Are you free now?", "kind": "sentence", "alt": ["いま ひま です か。"], "asr": ["今暇", "今暇ですか"] },
+        { "id": "s.c16.s03.2", "jp": "うん ひま だ よ。", "en": "Yeah, I'm free.", "kind": "sentence", "alt": ["うん ひま。", "うん ひま だよ。"], "asr": ["うん暇だよ", "うん、暇だよ"] }
+      ]
+    },
+    {
+      "id": "c16.s04",
+      "title": "At a restaurant",
+      "goal": "You'll be able to get a table and order food.",
+      "teach": "Staff greet you with いらっしゃいませ (welcome) and ask なんめいさま です か (how many people?). Answer with the people counter: ふたり です.\n\nTo order: X を おねがいします (X, please), with a counter if you like: ラーメン を ふたつ おねがいします.\n\nWith your friend at the table, go casual: なに に する？ (what are you getting?). X に する means 'I'll go with X'.",
+      "items": [
+        { "id": "p.c16.irasshaimase", "jp": "いらっしゃいませ", "en": "Welcome! (to customers)", "kind": "phrase", "hint": "You don't reply; a nod is enough.", "asr": ["いらっしゃいませ"] },
+        { "id": "s.c16.s04.1", "jp": "なんめいさま です か。", "en": "How many people?", "kind": "sentence", "asr": ["何名様ですか"] },
+        { "id": "s.c16.s04.2", "jp": "ふたり です。", "en": "Two people.", "kind": "sentence", "asr": ["二人です"] },
+        { "id": "s.c16.s04.3", "jp": "ラーメン を ふたつ おねがいします。", "en": "Two ramen, please.", "kind": "sentence", "alt": ["ラーメン を ふたつ ください。"], "asr": ["ラーメンを二つお願いします", "ラーメンを二つください"] },
+        { "id": "s.c16.s04.4", "jp": "なに に する？", "en": "What are you getting?", "kind": "sentence", "alt": ["なに に します か。"], "asr": ["何にする", "何にしますか"] },
+        { "id": "s.c16.s04.5", "jp": "ぼく は カレー に する。", "en": "I'll get the curry.", "kind": "sentence", "alt": ["わたし は カレー に する。", "カレー に する。", "わたし は カレー に します。"], "asr": ["僕はカレーにする", "私はカレーにする", "カレーにする"] }
+      ]
+    },
+    {
+      "id": "c16.s05",
+      "title": "Shopping",
+      "goal": "You'll be able to ask prices, ask for other colors and pay.",
+      "teach": "Shopping mixes what you know. いくら です か (how much?) and これ に します (I'll take this one).\n\nほか の いろ は あります か: do you have other colors? Remember, あります for things!\n\nPaying by card: カード で いい です か (is card OK?).\n\nTo a friend, gush casually: これ かわいい！ (this is cute!).",
+      "items": [
+        { "id": "s.c16.s05.1", "jp": "これ は いくら です か。", "en": "How much is this?", "kind": "sentence", "alt": ["これ いくら？"], "asr": ["これはいくらですか", "これいくら"] },
+        { "id": "s.c16.s05.2", "jp": "ほか の いろ は あります か。", "en": "Do you have other colors?", "kind": "sentence", "asr": ["他の色はありますか", "ほかの色はありますか"] },
+        { "id": "s.c16.s05.3", "jp": "じゃあ これ に します。", "en": "Then I'll take this one.", "kind": "sentence", "alt": ["じゃ これ に します。"], "asr": ["じゃあこれにします", "じゃこれにします"] },
+        { "id": "s.c16.s05.4", "jp": "カード で いい です か。", "en": "Is card OK?", "kind": "sentence", "alt": ["カード で も いい です か。"], "asr": ["カードでいいですか", "カードでもいいですか"] },
+        { "id": "s.c16.s05.5", "jp": "これ かわいい！", "en": "This is so cute!", "kind": "sentence", "alt": ["これ かわいい ね。"], "asr": ["これかわいい", "これ可愛い"] }
+      ]
+    },
+    {
+      "id": "c16.s06",
+      "title": "Asking directions",
+      "goal": "You'll be able to ask the way and understand simple directions.",
+      "teach": "Start with すみません to get attention, then: えき は どこ です か (where is the station?).\n\nCommon answers:\nまっすぐ いって ください: go straight.\nみぎ に まがって ください: turn right.\nひだり に まがって ください: turn left.\n\nThese are て-form requests from chapter 14! かど is a street corner. あるいて means 'on foot'.",
+      "items": [
+        { "id": "w.c16.massugu", "jp": "まっすぐ", "en": "straight ahead", "kind": "word", "asr": ["まっすぐ", "真っ直ぐ"] },
+        { "id": "w.c16.migi", "jp": "みぎ", "en": "right", "kind": "word", "asr": ["右"] },
+        { "id": "w.c16.hidari", "jp": "ひだり", "en": "left", "kind": "word", "asr": ["左"] },
+        { "id": "s.c16.s06.1", "jp": "すみません えき は どこ です か。", "en": "Excuse me, where is the station?", "kind": "sentence", "asr": ["すみません駅はどこですか", "すみません、駅はどこですか"] },
+        { "id": "s.c16.s06.2", "jp": "つぎ の かど を みぎ に まがって ください。", "en": "Please turn right at the next corner.", "kind": "sentence", "asr": ["次の角を右に曲がってください"] },
+        { "id": "s.c16.s06.3", "jp": "あるいて なんぷん です か。", "en": "How many minutes on foot?", "kind": "sentence", "asr": ["歩いて何分ですか"] }
+      ]
+    },
+    {
+      "id": "c16.s07",
+      "title": "At the train station",
+      "goal": "You'll be able to check your train, platform and transfer.",
+      "teach": "Station basics: きっぷ (ticket), なんばんせん (which platform?), のりかえ (transfer).\n\nAsk staff: この でんしゃ は しんじゅく に いきます か (does this train go to Shinjuku?).\n\nどこ で のりかえます か: where do I change trains?\n\nWith a friend on board: つぎ で おりる よ (we're getting off at the next one).",
+      "items": [
+        { "id": "w.c16.kippu", "jp": "きっぷ", "en": "ticket", "kind": "word", "asr": ["切符"] },
+        { "id": "w.c16.norikae", "jp": "のりかえ", "en": "transfer (between trains)", "kind": "word", "asr": ["乗り換え"] },
+        { "id": "s.c16.s07.1", "jp": "この でんしゃ は しんじゅく に いきます か。", "en": "Does this train go to Shinjuku?", "kind": "sentence", "alt": ["この でんしゃ は しんじゅく へ いきます か。"], "asr": ["この電車は新宿に行きますか", "この電車は新宿へ行きますか"] },
+        { "id": "s.c16.s07.2", "jp": "なんばんせん です か。", "en": "Which platform is it?", "kind": "sentence", "asr": ["何番線ですか"] },
+        { "id": "s.c16.s07.3", "jp": "どこ で のりかえます か。", "en": "Where do I transfer?", "kind": "sentence", "asr": ["どこで乗り換えますか"] },
+        { "id": "s.c16.s07.4", "jp": "つぎ で おりる よ。", "en": "We're getting off at the next one.", "kind": "sentence", "alt": ["つぎ で おります よ。"], "asr": ["次で降りるよ", "次で降りますよ"] }
+      ]
+    },
+    {
+      "id": "c16.s08",
+      "title": "Hotel check-in",
+      "goal": "You'll be able to check in and ask about breakfast and luggage.",
+      "teach": "Hotels are polite all the way. Start with チェックイン を おねがいします.\n\nSay you've booked: よやく を しています (I have a reservation). That's the ています 'state' from chapter 14.\n\nUseful questions:\nちょうしょく は なんじ から です か: what time does breakfast start?\nにもつ を あずけて も いい です か: may I leave my luggage?",
+      "items": [
+        { "id": "p.c16.checkin", "jp": "チェックイン を おねがいします", "en": "Check-in, please.", "kind": "phrase", "asr": ["チェックインをお願いします"] },
+        { "id": "s.c16.s08.1", "jp": "よやく を しています。", "en": "I have a reservation.", "kind": "sentence", "alt": ["よやく しています。", "よやく が あります。"], "asr": ["予約をしています", "予約しています", "予約があります"] },
+        { "id": "s.c16.s08.2", "jp": "ちょうしょく は なんじ から です か。", "en": "What time does breakfast start?", "kind": "sentence", "asr": ["朝食は何時からですか"] },
+        { "id": "s.c16.s08.3", "jp": "にもつ を あずけて も いい です か。", "en": "May I leave my luggage?", "kind": "sentence", "alt": ["にもつ を あずけても いい です か。"], "asr": ["荷物を預けてもいいですか"] },
+        { "id": "s.c16.s08.4", "jp": "ワイファイ の パスワード は なん です か。", "en": "What's the Wi-Fi password?", "kind": "sentence", "asr": ["Wi-Fiのパスワードは何ですか", "ワイファイのパスワードは何ですか"] }
+      ]
+    },
+    {
+      "id": "c16.s09",
+      "title": "Making friends",
+      "goal": "You'll be able to get to know someone in casual speech and make plans.",
+      "teach": "Once you're friends, plain speech feels warm.\n\nどこ に すんでる？: where do you live? (すんでいる with the い dropped)\nしゅみ は なに？: what are your hobbies?\n\nいこう is the casual form of いきましょう (let's go): こんど いっしょ に のみ に いこう (let's go for a drink sometime).\n\nAnd to swap contacts: ライン やってる？ (are you on LINE?).",
+      "items": [
+        { "id": "s.c16.s09.1", "jp": "どこ に すんでる？", "en": "Where do you live?", "kind": "sentence", "alt": ["どこ に すんでいる？", "どこ に すんでいます か。"], "asr": ["どこに住んでる", "どこに住んでいますか"] },
+        { "id": "s.c16.s09.2", "jp": "しゅみ は なに？", "en": "What are your hobbies?", "kind": "sentence", "alt": ["しゅみ は なん です か。"], "asr": ["趣味は何", "趣味は何ですか"] },
+        { "id": "s.c16.s09.3", "jp": "おんがく が すき。", "en": "I like music.", "kind": "sentence", "alt": ["おんがく が すき だ よ。", "おんがく が すき です。"], "asr": ["音楽が好き", "音楽が好きです"] },
+        { "id": "s.c16.s09.4", "jp": "こんど いっしょ に のみ に いこう。", "en": "Let's go for a drink sometime.", "kind": "sentence", "alt": ["こんど いっしょ に のみ に いきましょう。"], "asr": ["今度一緒に飲みに行こう", "今度一緒に飲みに行きましょう"] },
+        { "id": "s.c16.s09.5", "jp": "うん いこう！", "en": "Yeah, let's go!", "kind": "sentence", "asr": ["うん行こう", "うん、行こう"] },
+        { "id": "s.c16.s09.6", "jp": "ライン やってる？", "en": "Are you on LINE?", "kind": "sentence", "hint": "LINE is Japan's main messaging app.", "asr": ["LINEやってる", "ラインやってる"] }
+      ]
+    },
+    {
+      "id": "c16.s10",
+      "title": "Catching up with a friend",
+      "goal": "You'll be able to follow and join a natural casual chat about your weekend.",
+      "teach": "Two friends catch up. Everything is plain speech: no です, no ます.\n\nしてた is casual for していた (was doing). なにか means 'something, anything'. なにも + negative means 'nothing'.\n\nNotice よ for sharing news and the casual いこう for suggestions.",
+      "items": [
+        { "id": "s.c16.s10.1", "jp": "きのう なに してた？", "en": "What were you up to yesterday?", "kind": "sentence", "alt": ["きのう なに を してた？", "きのう なに を していました か。"], "asr": ["昨日何してた", "昨日何をしてた"] },
+        { "id": "s.c16.s10.2", "jp": "ともだち と しぶや に いった。", "en": "I went to Shibuya with a friend.", "kind": "sentence", "alt": ["ともだち と しぶや へ いった。", "ともだち と しぶや に いきました。"], "asr": ["友達と渋谷に行った", "友達と渋谷に行きました"] },
+        { "id": "s.c16.s10.3", "jp": "なにか かった？", "en": "Did you buy anything?", "kind": "sentence", "alt": ["なに か かった？", "なにか かいました か。"], "asr": ["何か買った", "何か買いましたか"] },
+        { "id": "s.c16.s10.4", "jp": "ううん なにも かわなかった。", "en": "Nope, I didn't buy anything.", "kind": "sentence", "alt": ["ううん なに も かわなかった。"], "asr": ["ううん何も買わなかった", "ううん、何も買わなかった"] },
+        { "id": "s.c16.s10.5", "jp": "でも ラーメン は おいしかった よ。", "en": "But the ramen was delicious.", "kind": "sentence", "alt": ["でも ラーメン は おいしかった。"], "asr": ["でもラーメンは美味しかったよ", "でもラーメンはおいしかったよ"] },
+        { "id": "s.c16.s10.6", "jp": "つぎ は いっしょ に いこう よ。", "en": "Let's go together next time.", "kind": "sentence", "alt": ["つぎ は いっしょ に いこう。"], "asr": ["次は一緒に行こうよ", "次は一緒に行こう"] }
+      ]
+    }
+  ]
+}

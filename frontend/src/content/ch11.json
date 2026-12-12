@@ -1,0 +1,607 @@
+{
+  "id": "c11",
+  "n": 11,
+  "title": "Plans and the future",
+  "jpTitle": "あした の よてい",
+  "summary": "Talk about the future, your intentions and fixed plans, and invite people along.",
+  "sessions": [
+    {
+      "id": "c11.s01",
+      "title": "Tomorrow",
+      "goal": "You'll be able to talk about the future with the verbs you know.",
+      "teach": "Relief: Japanese has no separate future tense. The ます form you already know covers both \"I go\" and \"I will go\".\n\nまいにち がっこう に いきます。 I go to school every day.\nあした がっこう に いきます。 I will go to school tomorrow.\n\nThe time word does the work.",
+      "items": [
+        {
+          "id": "w.ashita",
+          "jp": "あした",
+          "en": "tomorrow",
+          "kind": "word",
+          "asr": [
+            "明日"
+          ]
+        },
+        {
+          "id": "s.c11.s01.1",
+          "jp": "あした がっこう に いきます。",
+          "en": "I will go to school tomorrow.",
+          "kind": "sentence",
+          "alt": [
+            "あした がっこう へ いきます。"
+          ],
+          "asr": [
+            "明日学校に行きます",
+            "明日学校へ行きます"
+          ]
+        },
+        {
+          "id": "s.c11.s01.2",
+          "jp": "まいにち がっこう に いきます。",
+          "en": "I go to school every day.",
+          "kind": "sentence",
+          "alt": [
+            "まいにち がっこう へ いきます。"
+          ],
+          "asr": [
+            "毎日学校に行きます",
+            "毎日学校へ行きます"
+          ]
+        },
+        {
+          "id": "s.c11.s01.3",
+          "jp": "あした なに を します か。",
+          "en": "What will you do tomorrow?",
+          "kind": "sentence",
+          "asr": [
+            "明日何をしますか"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c11.s02",
+      "title": "Next week, next year",
+      "goal": "You'll be able to talk about further in the future.",
+      "teach": "Notice the pattern: せんしゅう is last week and らいしゅう is next week. らいねん is next year.\n\nらいしゅう にほん に いきます。 I'll go to Japan next week.",
+      "items": [
+        {
+          "id": "w.raishuu",
+          "jp": "らいしゅう",
+          "en": "next week",
+          "kind": "word",
+          "asr": [
+            "来週"
+          ]
+        },
+        {
+          "id": "w.rainen",
+          "jp": "らいねん",
+          "en": "next year",
+          "kind": "word",
+          "asr": [
+            "来年"
+          ]
+        },
+        {
+          "id": "s.c11.s02.1",
+          "jp": "らいしゅう にほん に いきます。",
+          "en": "I'll go to Japan next week.",
+          "kind": "sentence",
+          "alt": [
+            "らいしゅう にほん へ いきます。"
+          ],
+          "asr": [
+            "来週日本に行きます",
+            "来週日本へ行きます"
+          ]
+        },
+        {
+          "id": "s.c11.s02.2",
+          "jp": "らいねん にほんご を べんきょう します。",
+          "en": "I'll study Japanese next year.",
+          "kind": "sentence",
+          "alt": [
+            "らいねん にほんご を べんきょうします。"
+          ],
+          "asr": [
+            "来年日本語を勉強します"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c11.s03",
+      "title": "Dictionary form, part 1",
+      "goal": "You'll be able to find the plain form of る-verbs and the two irregulars.",
+      "teach": "Every verb has a plain \"dictionary form\". You need it for plans like \"I'm going to...\".\n\nThe easy group: drop ます, add る.\nたべます → たべる, みます → みる, ねます → ねる, おきます → おきる\n\nThe only two irregulars:\nします → する, きます → くる",
+      "items": [
+        {
+          "id": "w.taberu",
+          "jp": "たべる",
+          "en": "eat (dictionary form)",
+          "kind": "word",
+          "hint": "たべます → たべる",
+          "asr": [
+            "食べる"
+          ]
+        },
+        {
+          "id": "w.miru",
+          "jp": "みる",
+          "en": "watch, see (dictionary form)",
+          "kind": "word",
+          "hint": "みます → みる",
+          "asr": [
+            "見る"
+          ]
+        },
+        {
+          "id": "w.neru",
+          "jp": "ねる",
+          "en": "sleep (dictionary form)",
+          "kind": "word",
+          "hint": "ねます → ねる",
+          "asr": [
+            "寝る"
+          ]
+        },
+        {
+          "id": "w.okiru",
+          "jp": "おきる",
+          "en": "get up (dictionary form)",
+          "kind": "word",
+          "hint": "おきます → おきる",
+          "asr": [
+            "起きる"
+          ]
+        },
+        {
+          "id": "w.suru",
+          "jp": "する",
+          "en": "do (dictionary form)",
+          "kind": "word",
+          "hint": "Irregular: します → する",
+          "asr": [
+            "する"
+          ]
+        },
+        {
+          "id": "w.kuru",
+          "jp": "くる",
+          "en": "come (dictionary form)",
+          "kind": "word",
+          "hint": "Irregular: きます → くる",
+          "asr": [
+            "来る"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c11.s04",
+      "title": "Dictionary form, part 2",
+      "goal": "You'll be able to find the plain form of the other verbs.",
+      "teach": "The other big group shifts the sound before ます from the \"i\" row to the \"u\" row:\n\nのみます → のむ (mi → mu)\nいきます → いく (ki → ku)\nかえります → かえる (ri → ru)\nよみます → よむ, かいます → かう, はなします → はなす\n\nかえる looks like the easy group, but it follows this pattern. Just learn it as is.",
+      "items": [
+        {
+          "id": "w.nomu",
+          "jp": "のむ",
+          "en": "drink (dictionary form)",
+          "kind": "word",
+          "hint": "のみます → のむ",
+          "asr": [
+            "飲む"
+          ]
+        },
+        {
+          "id": "w.iku",
+          "jp": "いく",
+          "en": "go (dictionary form)",
+          "kind": "word",
+          "hint": "いきます → いく",
+          "asr": [
+            "行く"
+          ]
+        },
+        {
+          "id": "w.kaeru",
+          "jp": "かえる",
+          "en": "go home (dictionary form)",
+          "kind": "word",
+          "hint": "かえります → かえる (also the word for frog!)",
+          "asr": [
+            "帰る"
+          ]
+        },
+        {
+          "id": "w.yomu",
+          "jp": "よむ",
+          "en": "read (dictionary form)",
+          "kind": "word",
+          "hint": "よみます → よむ",
+          "asr": [
+            "読む"
+          ]
+        },
+        {
+          "id": "w.kau",
+          "jp": "かう",
+          "en": "buy (dictionary form)",
+          "kind": "word",
+          "hint": "かいます → かう",
+          "asr": [
+            "買う"
+          ]
+        },
+        {
+          "id": "w.hanasu",
+          "jp": "はなす",
+          "en": "speak (dictionary form)",
+          "kind": "word",
+          "hint": "はなします → はなす",
+          "asr": [
+            "話す"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c11.s05",
+      "title": "I'm going to...",
+      "goal": "You'll be able to say what you intend to do with つもり です.",
+      "teach": "\"I'm going to\" (I intend to) is dictionary form + つもり です.\n\nたべます: I eat / I will eat.\nたべる つもり です: I'm going to eat (that's my intention).\n\nあした えいが を みる つもり です。 I'm going to see a movie tomorrow.",
+      "items": [
+        {
+          "id": "w.tsumori",
+          "jp": "つもり",
+          "en": "intention, plan",
+          "kind": "word",
+          "asr": [
+            "つもり",
+            "積もり"
+          ]
+        },
+        {
+          "id": "w.konban",
+          "jp": "こんばん",
+          "en": "tonight",
+          "kind": "word",
+          "hint": "Like こんばんは (good evening).",
+          "asr": [
+            "今晩"
+          ]
+        },
+        {
+          "id": "s.c11.s05.1",
+          "jp": "あした えいが を みる つもり です。",
+          "en": "I'm going to see a movie tomorrow.",
+          "kind": "sentence",
+          "asr": [
+            "明日映画を見るつもりです"
+          ]
+        },
+        {
+          "id": "s.c11.s05.2",
+          "jp": "らいねん にほん へ いく つもり です。",
+          "en": "I'm going to go to Japan next year.",
+          "kind": "sentence",
+          "alt": [
+            "らいねん にほん に いく つもり です。"
+          ],
+          "asr": [
+            "来年日本へ行くつもりです",
+            "来年日本に行くつもりです"
+          ]
+        },
+        {
+          "id": "s.c11.s05.3",
+          "jp": "こんばん はやく ねる つもり です。",
+          "en": "I'm going to go to bed early tonight.",
+          "kind": "sentence",
+          "asr": [
+            "今晩早く寝るつもりです"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c11.s06",
+      "title": "It's planned",
+      "goal": "You'll be able to talk about fixed plans with よてい です.",
+      "teach": "つもり is your personal intention. よてい is a fixed plan or schedule, something already arranged.\n\nいく つもり です: I intend to go.\nいく よてい です: I'm scheduled to go (it's booked).\n\nBoth follow the dictionary form.",
+      "items": [
+        {
+          "id": "w.yotei",
+          "jp": "よてい",
+          "en": "plan, schedule",
+          "kind": "word",
+          "asr": [
+            "予定"
+          ]
+        },
+        {
+          "id": "w.ryokou",
+          "jp": "りょこう",
+          "en": "trip, travel",
+          "kind": "word",
+          "asr": [
+            "旅行"
+          ]
+        },
+        {
+          "id": "s.c11.s06.1",
+          "jp": "らいしゅう りょこう に いく よてい です。",
+          "en": "I'm scheduled to go on a trip next week.",
+          "kind": "sentence",
+          "alt": [
+            "らいしゅう りょこう へ いく よてい です。"
+          ],
+          "asr": [
+            "来週旅行に行く予定です",
+            "来週旅行へ行く予定です"
+          ]
+        },
+        {
+          "id": "s.c11.s06.2",
+          "jp": "あした は ともだち と かいもの に いく よてい です。",
+          "en": "Tomorrow I'm going shopping with a friend (it's planned).",
+          "kind": "sentence",
+          "asr": [
+            "明日は友達と買い物に行く予定です"
+          ]
+        },
+        {
+          "id": "s.c11.s06.3",
+          "jp": "こんばん レストラン で たべる よてい です。",
+          "en": "I have plans to eat at a restaurant tonight.",
+          "kind": "sentence",
+          "asr": [
+            "今晩レストランで食べる予定です"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c11.s07",
+      "title": "Let's!",
+      "goal": "You'll be able to invite people and make suggestions.",
+      "teach": "Two friendly ways to invite:\n\nましょう: Let's! (change ます to ましょう)\nいきましょう。 Let's go!\n\nませんか: Won't you...? (a gentle invitation)\nいきませんか。 Would you like to go?\n\nいっしょ に means \"together\".",
+      "items": [
+        {
+          "id": "p.isshoni",
+          "jp": "いっしょ に",
+          "en": "together",
+          "kind": "phrase",
+          "alt": [
+            "いっしょに"
+          ],
+          "asr": [
+            "一緒に"
+          ]
+        },
+        {
+          "id": "p.iidesune",
+          "jp": "いい です ね",
+          "en": "That sounds good",
+          "kind": "phrase",
+          "alt": [
+            "いいですね"
+          ],
+          "asr": [
+            "いいですね"
+          ]
+        },
+        {
+          "id": "s.c11.s07.1",
+          "jp": "いっしょ に たべましょう。",
+          "en": "Let's eat together.",
+          "kind": "sentence",
+          "alt": [
+            "いっしょに たべましょう。"
+          ],
+          "asr": [
+            "一緒に食べましょう"
+          ]
+        },
+        {
+          "id": "s.c11.s07.2",
+          "jp": "いっしょ に えいが を みませんか。",
+          "en": "Would you like to watch a movie together?",
+          "kind": "sentence",
+          "alt": [
+            "いっしょに えいが を みませんか。"
+          ],
+          "asr": [
+            "一緒に映画を見ませんか"
+          ]
+        },
+        {
+          "id": "s.c11.s07.3",
+          "jp": "いい です ね。 いきましょう。",
+          "en": "Sounds good. Let's go.",
+          "kind": "sentence",
+          "asr": [
+            "いいですね行きましょう"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c11.s08",
+      "title": "I have, I will have",
+      "goal": "You'll be able to say you have (or will have) time, tests and plans.",
+      "teach": "For having things or events, use あります. Mark the thing with が.\n\nI have / I will have: あした テスト が あります。 Same form for both!\nI don't have / I won't have: じかん が ありません。\nI'm going to have (I intend to): use つもり, like くるま を もつ つもり です (I plan to own a car).\n\nあります is for things and events, not people or animals.",
+      "items": [
+        {
+          "id": "w.arimasu",
+          "jp": "あります",
+          "en": "have, there is (things, events)",
+          "kind": "word",
+          "asr": [
+            "あります",
+            "有ります"
+          ]
+        },
+        {
+          "id": "w.tesuto",
+          "jp": "テスト",
+          "en": "test",
+          "kind": "word",
+          "asr": [
+            "テスト"
+          ]
+        },
+        {
+          "id": "w.jikan",
+          "jp": "じかん",
+          "en": "time",
+          "kind": "word",
+          "asr": [
+            "時間"
+          ]
+        },
+        {
+          "id": "s.c11.s08.1",
+          "jp": "あした テスト が あります。",
+          "en": "I have a test tomorrow. / I'll have a test tomorrow.",
+          "kind": "sentence",
+          "asr": [
+            "明日テストがあります"
+          ]
+        },
+        {
+          "id": "s.c11.s08.2",
+          "jp": "あした は じかん が あります。",
+          "en": "I'll have time tomorrow.",
+          "kind": "sentence",
+          "asr": [
+            "明日は時間があります"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c11.s09",
+      "title": "Hold, carry, own",
+      "goal": "You'll be able to offer help and talk about having things with もちます.",
+      "teach": "もちます means hold or carry. With the future meaning it's a kind offer:\n\nわたし が もちます。 I'll carry it.\nかばん を もちましょう か。 Shall I carry your bag?\n\nIts dictionary form is もつ, which can also mean own: くるま を もつ つもり です (I'm going to have a car).\n\n\"I have it (right now, in my hand)\" needs a form you'll learn later: もって います.",
+      "items": [
+        {
+          "id": "w.mochimasu",
+          "jp": "もちます",
+          "en": "hold, carry",
+          "kind": "word",
+          "hint": "Dictionary form: もつ.",
+          "asr": [
+            "持ちます"
+          ]
+        },
+        {
+          "id": "s.c11.s09.1",
+          "jp": "わたし が もちます。",
+          "en": "I'll carry it.",
+          "kind": "sentence",
+          "hint": "が here stresses \"I (will be the one)\".",
+          "asr": [
+            "私が持ちます"
+          ]
+        },
+        {
+          "id": "s.c11.s09.2",
+          "jp": "かばん を もちましょう か。",
+          "en": "Shall I carry your bag?",
+          "kind": "sentence",
+          "asr": [
+            "鞄を持ちましょうか",
+            "かばんを持ちましょうか"
+          ]
+        },
+        {
+          "id": "s.c11.s09.3",
+          "jp": "らいねん くるま を もつ つもり です。",
+          "en": "I'm going to have (own) a car next year.",
+          "kind": "sentence",
+          "asr": [
+            "来年車を持つつもりです"
+          ]
+        },
+        {
+          "id": "s.c11.s09.4",
+          "jp": "らいしゅう は じかん が ありません。",
+          "en": "I won't have time next week.",
+          "kind": "sentence",
+          "asr": [
+            "来週は時間がありません"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c11.s10",
+      "title": "Making plans together",
+      "goal": "You'll be able to discuss plans and invite a friend.",
+      "items": [
+        {
+          "id": "s.c11.s10.1",
+          "jp": "あした なに を する つもり です か。",
+          "en": "What are you going to do tomorrow?",
+          "kind": "sentence",
+          "asr": [
+            "明日何をするつもりですか"
+          ]
+        },
+        {
+          "id": "s.c11.s10.2",
+          "jp": "ともだち と えいが を みる よてい です。",
+          "en": "I'm seeing a movie with a friend (it's planned).",
+          "kind": "sentence",
+          "asr": [
+            "友達と映画を見る予定です"
+          ]
+        },
+        {
+          "id": "s.c11.s10.3",
+          "jp": "いい です ね。",
+          "en": "That sounds nice.",
+          "kind": "sentence",
+          "asr": [
+            "いいですね"
+          ]
+        },
+        {
+          "id": "s.c11.s10.4",
+          "jp": "らいしゅう いっしょ に かいもの に いきませんか。",
+          "en": "Would you like to go shopping together next week?",
+          "kind": "sentence",
+          "alt": [
+            "らいしゅう いっしょに かいもの に いきませんか。"
+          ],
+          "asr": [
+            "来週一緒に買い物に行きませんか"
+          ]
+        },
+        {
+          "id": "s.c11.s10.5",
+          "jp": "すみません、 らいしゅう は じかん が ありません。",
+          "en": "Sorry, I won't have time next week.",
+          "kind": "sentence",
+          "asr": [
+            "すみません来週は時間がありません"
+          ]
+        },
+        {
+          "id": "s.c11.s10.6",
+          "jp": "じゃあ、 こんばん いっしょ に たべましょう。",
+          "en": "Well then, let's eat together tonight.",
+          "kind": "sentence",
+          "hint": "じゃあ = \"well then\".",
+          "alt": [
+            "じゃあ、 こんばん いっしょに たべましょう。"
+          ],
+          "asr": [
+            "じゃあ今晩一緒に食べましょう"
+          ]
+        }
+      ]
+    }
+  ]
+}

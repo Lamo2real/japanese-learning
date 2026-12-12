@@ -1,0 +1,618 @@
+{
+  "id": "c09",
+  "n": 9,
+  "title": "Things I do",
+  "jpTitle": "まいにち の こと",
+  "summary": "Use polite ます verbs with the particles を, に, へ, で and と to talk about your routine.",
+  "sessions": [
+    {
+      "id": "c09.s01",
+      "title": "Eat and drink",
+      "goal": "You'll be able to say what you eat and drink.",
+      "teach": "Verbs go at the very end of a Japanese sentence. The polite ending is ます.\n\nGood news: the ます form covers both \"I eat\" (a habit) and \"I will eat\" (the future). たべます can mean either; context decides.\n\nThe particle を (read \"o\") marks what you eat, drink, read and so on:\n\nごはん を たべます。 I eat rice. / I'll eat rice.",
+      "items": [
+        {
+          "id": "w.tabemasu",
+          "jp": "たべます",
+          "en": "eat, will eat",
+          "kind": "word",
+          "asr": [
+            "食べます"
+          ]
+        },
+        {
+          "id": "w.nomimasu",
+          "jp": "のみます",
+          "en": "drink, will drink",
+          "kind": "word",
+          "asr": [
+            "飲みます"
+          ]
+        },
+        {
+          "id": "w.gohan",
+          "jp": "ごはん",
+          "en": "rice, a meal",
+          "kind": "word",
+          "asr": [
+            "ご飯",
+            "ごはん"
+          ]
+        },
+        {
+          "id": "s.c09.s01.1",
+          "jp": "ごはん を たべます。",
+          "en": "I eat rice. / I'll have a meal.",
+          "kind": "sentence",
+          "asr": [
+            "ご飯を食べます"
+          ]
+        },
+        {
+          "id": "s.c09.s01.2",
+          "jp": "みず を のみます。",
+          "en": "I drink water. / I'll drink water.",
+          "kind": "sentence",
+          "asr": [
+            "水を飲みます"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c09.s02",
+      "title": "Going and coming",
+      "goal": "You'll be able to say where you go and come back to.",
+      "teach": "For movement, mark the destination with に or へ. Both mean \"to\" and both are correct here.\n\nがっこう に いきます。 I go to school.\nがっこう へ いきます。 Same meaning.\n\nへ is read \"e\" when it's a particle. いきます is go, きます is come, かえります is go back home.",
+      "items": [
+        {
+          "id": "w.ikimasu",
+          "jp": "いきます",
+          "en": "go, will go",
+          "kind": "word",
+          "asr": [
+            "行きます"
+          ]
+        },
+        {
+          "id": "w.kimasu",
+          "jp": "きます",
+          "en": "come, will come",
+          "kind": "word",
+          "asr": [
+            "来ます"
+          ]
+        },
+        {
+          "id": "w.kaerimasu",
+          "jp": "かえります",
+          "en": "go home, return",
+          "kind": "word",
+          "asr": [
+            "帰ります"
+          ]
+        },
+        {
+          "id": "w.gakkou",
+          "jp": "がっこう",
+          "en": "school",
+          "kind": "word",
+          "asr": [
+            "学校"
+          ]
+        },
+        {
+          "id": "w.uchi",
+          "jp": "うち",
+          "en": "home, my house",
+          "kind": "word",
+          "asr": [
+            "家",
+            "うち"
+          ]
+        },
+        {
+          "id": "s.c09.s02.1",
+          "jp": "がっこう に いきます。",
+          "en": "I go to school.",
+          "kind": "sentence",
+          "alt": [
+            "がっこう へ いきます。"
+          ],
+          "asr": [
+            "学校に行きます",
+            "学校へ行きます"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c09.s03",
+      "title": "Watch and listen",
+      "goal": "You'll be able to talk about watching and listening.",
+      "teach": "Two more verbs that take を:\n\nテレビ を みます。 I watch TV.\nおんがく を ききます。 I listen to music.\n\nみます also means \"see\" and \"look at\". Careful: きます (come) and ききます (listen) look alike!",
+      "items": [
+        {
+          "id": "w.mimasu",
+          "jp": "みます",
+          "en": "watch, see, look",
+          "kind": "word",
+          "asr": [
+            "見ます"
+          ]
+        },
+        {
+          "id": "w.kikimasu",
+          "jp": "ききます",
+          "en": "listen, hear, ask",
+          "kind": "word",
+          "asr": [
+            "聞きます"
+          ]
+        },
+        {
+          "id": "w.yomimasu",
+          "jp": "よみます",
+          "en": "read",
+          "kind": "word",
+          "asr": [
+            "読みます"
+          ]
+        },
+        {
+          "id": "w.ongaku",
+          "jp": "おんがく",
+          "en": "music",
+          "kind": "word",
+          "asr": [
+            "音楽"
+          ]
+        },
+        {
+          "id": "s.c09.s03.1",
+          "jp": "テレビ を みます。",
+          "en": "I watch TV.",
+          "kind": "sentence",
+          "asr": [
+            "テレビを見ます"
+          ]
+        },
+        {
+          "id": "s.c09.s03.2",
+          "jp": "おんがく を ききます。",
+          "en": "I listen to music.",
+          "kind": "sentence",
+          "asr": [
+            "音楽を聞きます"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c09.s04",
+      "title": "Write, buy, do",
+      "goal": "You'll be able to say you write, buy and do things.",
+      "teach": "かきます (write) and かいます (buy) differ by just one kana, so read carefully.\n\nします means \"do\". It's a super verb: put a noun in front and you get a new verb, like べんきょう します (study), which you'll see soon.",
+      "items": [
+        {
+          "id": "w.kakimasu",
+          "jp": "かきます",
+          "en": "write",
+          "kind": "word",
+          "asr": [
+            "書きます"
+          ]
+        },
+        {
+          "id": "w.kaimasu",
+          "jp": "かいます",
+          "en": "buy",
+          "kind": "word",
+          "asr": [
+            "買います"
+          ]
+        },
+        {
+          "id": "w.shimasu",
+          "jp": "します",
+          "en": "do",
+          "kind": "word",
+          "asr": [
+            "します"
+          ]
+        },
+        {
+          "id": "w.tegami",
+          "jp": "てがみ",
+          "en": "letter",
+          "kind": "word",
+          "asr": [
+            "手紙"
+          ]
+        },
+        {
+          "id": "s.c09.s04.1",
+          "jp": "てがみ を かきます。",
+          "en": "I write a letter.",
+          "kind": "sentence",
+          "asr": [
+            "手紙を書きます"
+          ]
+        },
+        {
+          "id": "s.c09.s04.2",
+          "jp": "パン を かいます。",
+          "en": "I buy bread. / I'll buy bread.",
+          "kind": "sentence",
+          "asr": [
+            "パンを買います"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c09.s05",
+      "title": "Speak, get up, sleep",
+      "goal": "You'll be able to talk about speaking, waking up and going to bed.",
+      "teach": "Three verbs for your day:\n\nはなします: speak\nおきます: get up, wake up\nねます: go to bed, sleep\n\nにほんご を はなします。 I speak Japanese.",
+      "items": [
+        {
+          "id": "w.hanashimasu",
+          "jp": "はなします",
+          "en": "speak, talk",
+          "kind": "word",
+          "asr": [
+            "話します"
+          ]
+        },
+        {
+          "id": "w.okimasu",
+          "jp": "おきます",
+          "en": "get up, wake up",
+          "kind": "word",
+          "asr": [
+            "起きます"
+          ]
+        },
+        {
+          "id": "w.nemasu",
+          "jp": "ねます",
+          "en": "go to bed, sleep",
+          "kind": "word",
+          "asr": [
+            "寝ます"
+          ]
+        },
+        {
+          "id": "w.nihongo",
+          "jp": "にほんご",
+          "en": "Japanese (language)",
+          "kind": "word",
+          "hint": "にほん + ご (language).",
+          "asr": [
+            "日本語"
+          ]
+        },
+        {
+          "id": "s.c09.s05.1",
+          "jp": "にほんご を はなします。",
+          "en": "I speak Japanese.",
+          "kind": "sentence",
+          "asr": [
+            "日本語を話します"
+          ]
+        },
+        {
+          "id": "s.c09.s05.2",
+          "jp": "ほん を よみます。",
+          "en": "I read a book.",
+          "kind": "sentence",
+          "asr": [
+            "本を読みます"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c09.s06",
+      "title": "Where and with whom",
+      "goal": "You'll be able to say where you do something and who with.",
+      "teach": "Two new particles:\n\nで marks where an action happens: レストラン で たべます。 I eat at a restaurant.\n\nと means \"with\" (a person): ともだち と いきます。 I go with a friend.\n\nCompare: に/へ is where you're heading, で is where the action takes place.",
+      "items": [
+        {
+          "id": "w.resutoran",
+          "jp": "レストラン",
+          "en": "restaurant",
+          "kind": "word",
+          "asr": [
+            "レストラン"
+          ]
+        },
+        {
+          "id": "w.benkyou",
+          "jp": "べんきょう",
+          "en": "study",
+          "kind": "word",
+          "hint": "べんきょう します = to study.",
+          "asr": [
+            "勉強"
+          ]
+        },
+        {
+          "id": "s.c09.s06.1",
+          "jp": "レストラン で たべます。",
+          "en": "I eat at a restaurant.",
+          "kind": "sentence",
+          "asr": [
+            "レストランで食べます"
+          ]
+        },
+        {
+          "id": "s.c09.s06.2",
+          "jp": "ともだち と いきます。",
+          "en": "I go with a friend.",
+          "kind": "sentence",
+          "asr": [
+            "友達と行きます"
+          ]
+        },
+        {
+          "id": "s.c09.s06.3",
+          "jp": "がっこう で にほんご を べんきょう します。",
+          "en": "I study Japanese at school.",
+          "kind": "sentence",
+          "alt": [
+            "がっこう で にほんご を べんきょうします。"
+          ],
+          "asr": [
+            "学校で日本語を勉強します"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c09.s07",
+      "title": "How often?",
+      "goal": "You'll be able to say how often you do things.",
+      "teach": "Frequency words need no particle. Put them near the start of the sentence:\n\nまいにち: every day\nいつも: always\nよく: often\nときどき: sometimes\n\nまいにち コーヒー を のみます。 I drink coffee every day.",
+      "items": [
+        {
+          "id": "w.mainichi",
+          "jp": "まいにち",
+          "en": "every day",
+          "kind": "word",
+          "asr": [
+            "毎日"
+          ]
+        },
+        {
+          "id": "w.itsumo",
+          "jp": "いつも",
+          "en": "always, usually",
+          "kind": "word",
+          "asr": [
+            "いつも"
+          ]
+        },
+        {
+          "id": "w.yoku",
+          "jp": "よく",
+          "en": "often",
+          "kind": "word",
+          "asr": [
+            "よく"
+          ]
+        },
+        {
+          "id": "w.tokidoki",
+          "jp": "ときどき",
+          "en": "sometimes",
+          "kind": "word",
+          "asr": [
+            "時々",
+            "ときどき"
+          ]
+        },
+        {
+          "id": "s.c09.s07.1",
+          "jp": "まいにち コーヒー を のみます。",
+          "en": "I drink coffee every day.",
+          "kind": "sentence",
+          "asr": [
+            "毎日コーヒーを飲みます"
+          ]
+        },
+        {
+          "id": "s.c09.s07.2",
+          "jp": "ときどき テレビ を みます。",
+          "en": "I sometimes watch TV.",
+          "kind": "sentence",
+          "asr": [
+            "時々テレビを見ます"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c09.s08",
+      "title": "My routine",
+      "goal": "You'll be able to describe your routine in full sentences.",
+      "teach": "Japanese word order is flexible as long as the verb stays at the end. A common order is: time word, who with, where, what, verb.",
+      "items": [
+        {
+          "id": "w.eiga",
+          "jp": "えいが",
+          "en": "movie",
+          "kind": "word",
+          "asr": [
+            "映画"
+          ]
+        },
+        {
+          "id": "w.asagohan",
+          "jp": "あさごはん",
+          "en": "breakfast",
+          "kind": "word",
+          "hint": "あさ (morning) + ごはん (meal).",
+          "asr": [
+            "朝ご飯",
+            "朝ごはん"
+          ]
+        },
+        {
+          "id": "s.c09.s08.1",
+          "jp": "いつも あさごはん を たべます。",
+          "en": "I always eat breakfast.",
+          "kind": "sentence",
+          "asr": [
+            "いつも朝ご飯を食べます"
+          ]
+        },
+        {
+          "id": "s.c09.s08.2",
+          "jp": "ときどき ともだち と えいが を みます。",
+          "en": "I sometimes watch movies with friends.",
+          "kind": "sentence",
+          "asr": [
+            "時々友達と映画を見ます"
+          ]
+        },
+        {
+          "id": "s.c09.s08.3",
+          "jp": "よく おんがく を ききます。",
+          "en": "I often listen to music.",
+          "kind": "sentence",
+          "asr": [
+            "よく音楽を聞きます"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c09.s09",
+      "title": "Asking about plans",
+      "goal": "You'll be able to ask and answer questions with verbs.",
+      "teach": "Questions work the same way as before: add か. なに means \"what\" before を.\n\nなに を たべます か。 What will you eat? / What do you eat?\n\nTo answer \"yes\", just repeat the verb: はい、 のみます。",
+      "items": [
+        {
+          "id": "w.nani",
+          "jp": "なに",
+          "en": "what",
+          "kind": "word",
+          "hint": "なに before を, なん before です.",
+          "asr": [
+            "何"
+          ]
+        },
+        {
+          "id": "s.c09.s09.1",
+          "jp": "なに を たべます か。",
+          "en": "What will you eat?",
+          "kind": "sentence",
+          "asr": [
+            "何を食べますか"
+          ]
+        },
+        {
+          "id": "s.c09.s09.2",
+          "jp": "どこ へ いきます か。",
+          "en": "Where are you going?",
+          "kind": "sentence",
+          "alt": [
+            "どこ に いきます か。"
+          ],
+          "asr": [
+            "どこへ行きますか",
+            "どこに行きますか"
+          ]
+        },
+        {
+          "id": "s.c09.s09.3",
+          "jp": "コーヒー を のみます か。",
+          "en": "Do you drink coffee?",
+          "kind": "sentence",
+          "asr": [
+            "コーヒーを飲みますか"
+          ]
+        },
+        {
+          "id": "s.c09.s09.4",
+          "jp": "はい、 まいにち のみます。",
+          "en": "Yes, I drink it every day.",
+          "kind": "sentence",
+          "asr": [
+            "はい毎日飲みます"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c09.s10",
+      "title": "Chatting about your week",
+      "goal": "You'll be able to have a short chat about everyday habits.",
+      "items": [
+        {
+          "id": "s.c09.s10.1",
+          "jp": "いつも どこ で べんきょう します か。",
+          "en": "Where do you usually study?",
+          "kind": "sentence",
+          "alt": [
+            "いつも どこ で べんきょうします か。"
+          ],
+          "asr": [
+            "いつもどこで勉強しますか"
+          ]
+        },
+        {
+          "id": "s.c09.s10.2",
+          "jp": "うち で べんきょう します。",
+          "en": "I study at home.",
+          "kind": "sentence",
+          "alt": [
+            "うち で べんきょうします。"
+          ],
+          "asr": [
+            "家で勉強します",
+            "うちで勉強します"
+          ]
+        },
+        {
+          "id": "s.c09.s10.3",
+          "jp": "だれ と えいが を みます か。",
+          "en": "Who do you watch movies with?",
+          "kind": "sentence",
+          "asr": [
+            "誰と映画を見ますか"
+          ]
+        },
+        {
+          "id": "s.c09.s10.4",
+          "jp": "ともだち と みます。",
+          "en": "I watch them with friends.",
+          "kind": "sentence",
+          "asr": [
+            "友達と見ます"
+          ]
+        },
+        {
+          "id": "s.c09.s10.5",
+          "jp": "たなか さん も きます か。",
+          "en": "Is Mr. Tanaka coming too?",
+          "kind": "sentence",
+          "asr": [
+            "田中さんも来ますか"
+          ]
+        },
+        {
+          "id": "s.c09.s10.6",
+          "jp": "はい、 きます。",
+          "en": "Yes, he's coming.",
+          "kind": "sentence",
+          "asr": [
+            "はい来ます"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "c12",
+  "n": 12,
+  "title": "Describing Things",
+  "jpTitle": "けいようし",
+  "summary": "Describe the world with い-adjectives and な-adjectives: say what things are, are not, were and were not, in polite and casual speech.",
+  "sessions": [
+    {
+      "id": "c12.s01",
+      "title": "Big, small, pricey, cheap",
+      "goal": "You'll be able to describe things as big, small, expensive or cheap.",
+      "teach": "い-adjectives describe things, and they all end in い. Put one before です to describe something: おおきい です (it's big).\n\nDrop です and it becomes casual: おおきい (big!). Both are correct; です just adds politeness.\n\nYou can also put the adjective right before a noun, just like English: ちいさい いぬ (a small dog).",
+      "items": [
+        { "id": "w.ookii", "jp": "おおきい", "en": "big", "kind": "word", "asr": ["大きい"] },
+        { "id": "w.chiisai", "jp": "ちいさい", "en": "small", "kind": "word", "asr": ["小さい"] },
+        { "id": "w.c12.takai", "jp": "たかい", "en": "expensive; tall, high", "kind": "word", "hint": "Means both pricey and tall.", "asr": ["高い"] },
+        { "id": "w.c12.yasui", "jp": "やすい", "en": "cheap", "kind": "word", "asr": ["安い"] },
+        { "id": "s.c12.s01.1", "jp": "これ は たかい です。", "en": "This is expensive.", "kind": "sentence", "alt": ["これ は たかい。"], "asr": ["これは高いです", "これは高い"] },
+        { "id": "s.c12.s01.2", "jp": "ちいさい いぬ です。", "en": "It's a small dog.", "kind": "sentence", "asr": ["小さい犬です"] }
+      ]
+    },
+    {
+      "id": "c12.s02",
+      "title": "Tasty, fun, hot, cold",
+      "goal": "You'll be able to talk about food, fun and the weather.",
+      "teach": "Four more everyday い-adjectives. Use them alone with です, or before a noun.\n\nこの means 'this' right before a noun: この すし (this sushi). Compare これ, which stands alone: これ は すし です.\n\nAdd ね at the end to invite agreement, like 'isn't it?': さむい です ね.",
+      "items": [
+        { "id": "w.oishii", "jp": "おいしい", "en": "delicious, tasty", "kind": "word", "asr": ["美味しい", "おいしい"] },
+        { "id": "w.tanoshii", "jp": "たのしい", "en": "fun, enjoyable", "kind": "word", "asr": ["楽しい"] },
+        { "id": "w.atsui", "jp": "あつい", "en": "hot", "kind": "word", "hint": "For hot weather and hot things.", "asr": ["暑い", "熱い"] },
+        { "id": "w.samui", "jp": "さむい", "en": "cold (weather)", "kind": "word", "hint": "Only for weather and air. A cold drink is つめたい.", "asr": ["寒い"] },
+        { "id": "s.c12.s02.1", "jp": "きょう は さむい です ね。", "en": "It's cold today, isn't it?", "kind": "sentence", "alt": ["きょう は さむい ね。"], "asr": ["今日は寒いですね", "今日は寒いね"] },
+        { "id": "s.c12.s02.2", "jp": "この すし は おいしい です。", "en": "This sushi is delicious.", "kind": "sentence", "alt": ["この すし は おいしい。"], "asr": ["この寿司は美味しいです", "このすしはおいしいです"] }
+      ]
+    },
+    {
+      "id": "c12.s03",
+      "title": "Saying \"not\"",
+      "goal": "You'll be able to say something is not big, not cheap or not tasty.",
+      "teach": "To say an い-adjective is NOT true, swap the last い for くない: たかい → たかくない (not expensive). Add です to be polite: たかくない です.\n\nAnother polite version is たかく ありません. Both are fine.\n\nOnly the final い changes: おおきい → おおきくない.",
+      "items": [
+        { "id": "g.takakunai", "jp": "たかくない です", "en": "It's not expensive.", "kind": "phrase", "alt": ["たかくない", "たかく ありません"], "asr": ["高くないです", "高くない", "高くありません"] },
+        { "id": "g.ookikunai", "jp": "おおきくない です", "en": "It's not big.", "kind": "phrase", "alt": ["おおきくない", "おおきく ありません"], "asr": ["大きくないです", "大きくない", "大きくありません"] },
+        { "id": "g.oishikunai", "jp": "おいしくない です", "en": "It's not tasty.", "kind": "phrase", "alt": ["おいしくない", "おいしく ありません"], "asr": ["美味しくないです", "おいしくないです", "おいしくない"] },
+        { "id": "g.samukunai", "jp": "さむくない です", "en": "It's not cold.", "kind": "phrase", "alt": ["さむくない", "さむく ありません"], "asr": ["寒くないです", "寒くない", "寒くありません"] },
+        { "id": "s.c12.s03.1", "jp": "この かばん は やすくない です。", "en": "This bag isn't cheap.", "kind": "sentence", "alt": ["この かばん は やすくない。", "この かばん は やすく ありません。"], "asr": ["このかばんは安くないです", "このかばんは安くない", "このかばんは安くありません"] },
+        { "id": "s.c12.s03.2", "jp": "きょう は あつくない です。", "en": "It's not hot today.", "kind": "sentence", "alt": ["きょう は あつくない。", "きょう は あつく ありません。"], "asr": ["今日は暑くないです", "今日は暑くない"] }
+      ]
+    },
+    {
+      "id": "c12.s04",
+      "title": "Good and not good",
+      "goal": "You'll be able to say something is good or not good.",
+      "teach": "いい (good) is the one rebel. Its other forms come from an older word, よい. So 'not good' is よくない, never いくない.\n\nいい です: it's good.\nよくない です: it's not good.\n\nいい also means 'nice' or 'fine': いい てんき (nice weather).",
+      "items": [
+        { "id": "w.c12.ii", "jp": "いい", "en": "good, nice", "kind": "word", "hint": "Its other forms use よ: よくない, よかった.", "asr": ["いい", "良い"] },
+        { "id": "g.yokunai", "jp": "よくない です", "en": "It's not good.", "kind": "phrase", "alt": ["よくない", "よく ありません"], "hint": "Never いくない.", "asr": ["良くないです", "よくないです", "よくない", "良くありません"] },
+        { "id": "w.c12.tenki", "jp": "てんき", "en": "weather", "kind": "word", "asr": ["天気"] },
+        { "id": "s.c12.s04.1", "jp": "いい てんき です ね。", "en": "Nice weather, isn't it?", "kind": "sentence", "alt": ["いい てんき だ ね。"], "asr": ["いい天気ですね", "良い天気ですね"] },
+        { "id": "s.c12.s04.2", "jp": "これ は よくない です。", "en": "This isn't good.", "kind": "sentence", "alt": ["これ は よくない。", "これ は よく ありません。"], "asr": ["これは良くないです", "これはよくないです"] }
+      ]
+    },
+    {
+      "id": "c12.s05",
+      "title": "It was fun!",
+      "goal": "You'll be able to describe things in the past: it was fun, it was hot.",
+      "teach": "For the past, swap the last い for かった: たのしい → たのしかった (it was fun). Polite: たのしかった です.\n\nThe です stays です, never でした. The past is already inside the adjective.\n\nOur rebel again: いい → よかった (it was good). You'll hear よかった！ all the time; it also means 'Phew, I'm glad!'",
+      "items": [
+        { "id": "g.tanoshikatta", "jp": "たのしかった です", "en": "It was fun.", "kind": "phrase", "alt": ["たのしかった"], "asr": ["楽しかったです", "楽しかった"] },
+        { "id": "g.oishikatta", "jp": "おいしかった です", "en": "It was delicious.", "kind": "phrase", "alt": ["おいしかった"], "asr": ["美味しかったです", "おいしかったです", "おいしかった"] },
+        { "id": "g.samukatta", "jp": "さむかった です", "en": "It was cold.", "kind": "phrase", "alt": ["さむかった"], "asr": ["寒かったです", "寒かった"] },
+        { "id": "g.yokatta", "jp": "よかった です", "en": "It was good.", "kind": "phrase", "alt": ["よかった"], "hint": "From よい. Never いかった. Also: 'I'm glad!'", "asr": ["良かったです", "よかったです", "よかった"] },
+        { "id": "s.c12.s05.1", "jp": "きのう は あつかった です。", "en": "It was hot yesterday.", "kind": "sentence", "alt": ["きのう は あつかった。"], "asr": ["昨日は暑かったです", "昨日は暑かった"] },
+        { "id": "s.c12.s05.2", "jp": "パーティー は たのしかった です。", "en": "The party was fun.", "kind": "sentence", "alt": ["パーティー は たのしかった。"], "asr": ["パーティーは楽しかったです", "パーティーは楽しかった"] }
+      ]
+    },
+    {
+      "id": "c12.s06",
+      "title": "It wasn't",
+      "goal": "You'll be able to say something wasn't fun, wasn't expensive or wasn't good.",
+      "teach": "The past negative builds on the negative: たかくない (not expensive) → たかくなかった (wasn't expensive). Just swap the final い of くない for かった.\n\nPolite: たかくなかった です, or たかく ありませんでした.\n\nいい follows よい again: よくなかった (it wasn't good).",
+      "items": [
+        { "id": "g.takakunakatta", "jp": "たかくなかった です", "en": "It wasn't expensive.", "kind": "phrase", "alt": ["たかくなかった", "たかく ありませんでした"], "asr": ["高くなかったです", "高くなかった", "高くありませんでした"] },
+        { "id": "g.tanoshikunakatta", "jp": "たのしくなかった です", "en": "It wasn't fun.", "kind": "phrase", "alt": ["たのしくなかった", "たのしく ありませんでした"], "asr": ["楽しくなかったです", "楽しくなかった"] },
+        { "id": "g.yokunakatta", "jp": "よくなかった です", "en": "It wasn't good.", "kind": "phrase", "alt": ["よくなかった", "よく ありませんでした"], "asr": ["良くなかったです", "よくなかったです", "よくなかった"] },
+        { "id": "s.c12.s06.1", "jp": "えいが は たのしくなかった です。", "en": "The movie wasn't fun.", "kind": "sentence", "alt": ["えいが は たのしくなかった。", "えいが は たのしく ありませんでした。"], "asr": ["映画は楽しくなかったです", "映画は楽しくなかった"] },
+        { "id": "s.c12.s06.2", "jp": "きのう は さむくなかった です。", "en": "It wasn't cold yesterday.", "kind": "sentence", "alt": ["きのう は さむくなかった。", "きのう は さむく ありませんでした。"], "asr": ["昨日は寒くなかったです", "昨日は寒くなかった"] }
+      ]
+    },
+    {
+      "id": "c12.s07",
+      "title": "Pretty and quiet",
+      "goal": "You'll be able to use な-adjectives like pretty, quiet and healthy.",
+      "teach": "The second family is な-adjectives. They act more like nouns: きれい です (it's pretty), しずか です (it's quiet).\n\nBefore a noun, add な: きれい な へや (a pretty room), しずか な まち (a quiet town).\n\nWatch out: きれい ends in い, but it's a な-adjective. Never say きれくない!",
+      "items": [
+        { "id": "w.kirei", "jp": "きれい", "en": "pretty; clean", "kind": "word", "hint": "A な-adjective, even though it ends in い.", "asr": ["綺麗", "きれい"] },
+        { "id": "w.shizuka", "jp": "しずか", "en": "quiet", "kind": "word", "asr": ["静か"] },
+        { "id": "w.c12.genki", "jp": "げんき", "en": "healthy, energetic, well", "kind": "word", "hint": "As in おげんき です か (How are you?).", "asr": ["元気"] },
+        { "id": "g.kireinaheya", "jp": "きれい な へや", "en": "a pretty room", "kind": "phrase", "hint": "な links a な-adjective to a noun.", "asr": ["きれいな部屋", "綺麗な部屋"] },
+        { "id": "s.c12.s07.1", "jp": "この まち は しずか です。", "en": "This town is quiet.", "kind": "sentence", "alt": ["この まち は しずか だ。"], "asr": ["この町は静かです", "この町は静かだ"] },
+        { "id": "s.c12.s07.2", "jp": "しずか な へや が いい です。", "en": "I'd like a quiet room.", "kind": "sentence", "hint": "Lit. a quiet room is good.", "asr": ["静かな部屋がいいです"] }
+      ]
+    },
+    {
+      "id": "c12.s08",
+      "title": "Likes, dislikes and skills",
+      "goal": "You'll be able to say what you like, what you hate and what someone is good at.",
+      "teach": "すき (liked), きらい (disliked) and じょうず (skilled) are な-adjectives that mark their object with が: すし が すき です (I like sushi).\n\nEnglish says 'I like X'; Japanese says 'X is liked'. That's why it's が, not を.\n\nUse じょうず for other people, not yourself, or it sounds like bragging. When someone says にほんご が じょうず です ね, reply humbly: まだまだ です.",
+      "items": [
+        { "id": "w.suki", "jp": "すき", "en": "liked; to like", "kind": "word", "hint": "X が すき です = I like X.", "asr": ["好き"] },
+        { "id": "w.kirai", "jp": "きらい", "en": "disliked; to hate", "kind": "word", "hint": "A な-adjective, even though it ends in い.", "asr": ["嫌い"] },
+        { "id": "w.jouzu", "jp": "じょうず", "en": "skilled, good at", "kind": "word", "hint": "Use it about others, not yourself.", "asr": ["上手"] },
+        { "id": "s.c12.s08.1", "jp": "ねこ が すき です。", "en": "I like cats.", "kind": "sentence", "alt": ["ねこ が すき。"], "asr": ["猫が好きです", "猫が好き"] },
+        { "id": "s.c12.s08.2", "jp": "にほんご が じょうず です ね。", "en": "Your Japanese is good!", "kind": "sentence", "asr": ["日本語が上手ですね"] },
+        { "id": "p.madamada", "jp": "まだまだ です", "en": "I still have a long way to go.", "kind": "phrase", "hint": "The humble reply to a compliment.", "asr": ["まだまだです"] }
+      ]
+    },
+    {
+      "id": "c12.s09",
+      "title": "な-adjectives: not and was",
+      "goal": "You'll be able to say a な-adjective is not true, was true or wasn't true.",
+      "teach": "な-adjectives change just like nouns with です.\n\nしずか です: it's quiet.\nしずか じゃない です: it's not quiet (or しずか じゃありません).\nしずか でした: it was quiet.\nしずか じゃなかった です: it wasn't quiet (or じゃありませんでした).\n\nCasual speech drops です: しずか じゃない. For a casual 'it was', use だった: しずか だった.",
+      "items": [
+        { "id": "g.shizukajanai", "jp": "しずか じゃない です", "en": "It's not quiet.", "kind": "phrase", "alt": ["しずか じゃありません", "しずか じゃない"], "asr": ["静かじゃないです", "静かじゃありません", "静かじゃない"] },
+        { "id": "g.genkideshita", "jp": "げんき でした", "en": "I was well.", "kind": "phrase", "alt": ["げんき だった"], "asr": ["元気でした", "元気だった"] },
+        { "id": "g.sukijanakatta", "jp": "すき じゃなかった です", "en": "I didn't like it.", "kind": "phrase", "alt": ["すき じゃありませんでした", "すき じゃなかった"], "asr": ["好きじゃなかったです", "好きじゃありませんでした", "好きじゃなかった"] },
+        { "id": "s.c12.s09.1", "jp": "へや は きれい でした。", "en": "The room was clean.", "kind": "sentence", "alt": ["へや は きれい だった。"], "asr": ["部屋はきれいでした", "部屋は綺麗でした"] },
+        { "id": "s.c12.s09.2", "jp": "やさい が きらい でした。", "en": "I used to hate vegetables.", "kind": "sentence", "alt": ["やさい が きらい だった。"], "asr": ["野菜が嫌いでした", "野菜が嫌いだった"] },
+        { "id": "s.c12.s09.3", "jp": "その みせ は しずか じゃなかった です。", "en": "That shop wasn't quiet.", "kind": "sentence", "alt": ["その みせ は しずか じゃありませんでした。", "その みせ は しずか じゃなかった。"], "asr": ["その店は静かじゃなかったです", "その店は静かじゃありませんでした"] }
+      ]
+    },
+    {
+      "id": "c12.s10",
+      "title": "How was your trip?",
+      "goal": "You'll be able to talk about a trip using all your adjective forms.",
+      "teach": "Time to put it together. どう means 'how': どう でした か (how was it?).\n\nQuick recap:\nい-adjectives: たかい, たかくない, たかかった, たかくなかった.\nな-adjectives: きれい です, きれい じゃない です, きれい でした, きれい じゃなかった です.\n\nとても means 'very'. でも means 'but' at the start of a sentence.",
+      "items": [
+        { "id": "s.c12.s10.1", "jp": "りょこう は どう でした か。", "en": "How was your trip?", "kind": "sentence", "alt": ["りょこう は どう だった？"], "asr": ["旅行はどうでしたか", "旅行はどうだった"] },
+        { "id": "s.c12.s10.2", "jp": "とても たのしかった です。", "en": "It was really fun.", "kind": "sentence", "alt": ["とても たのしかった。"], "asr": ["とても楽しかったです", "とても楽しかった"] },
+        { "id": "s.c12.s10.3", "jp": "ホテル は きれい でした。", "en": "The hotel was clean.", "kind": "sentence", "alt": ["ホテル は きれい だった。"], "asr": ["ホテルはきれいでした", "ホテルは綺麗でした"] },
+        { "id": "s.c12.s10.4", "jp": "でも たかかった です。", "en": "But it was expensive.", "kind": "sentence", "alt": ["でも たかかった。"], "asr": ["でも高かったです", "でも高かった"] },
+        { "id": "s.c12.s10.5", "jp": "たべもの は おいしかった です か。", "en": "Was the food tasty?", "kind": "sentence", "alt": ["たべもの は おいしかった？"], "asr": ["食べ物は美味しかったですか", "食べ物はおいしかったですか"] },
+        { "id": "s.c12.s10.6", "jp": "とても おいしかった です よ。", "en": "It was really delicious!", "kind": "sentence", "alt": ["とても おいしかった よ。"], "asr": ["とても美味しかったですよ", "とてもおいしかったですよ"] }
+      ]
+    }
+  ]
+}

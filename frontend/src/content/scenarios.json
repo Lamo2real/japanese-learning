@@ -1,0 +1,1433 @@
+[
+  {
+    "id": "sc.meet",
+    "title": "Meeting someone new",
+    "icon": "👋",
+    "setting": "A friendly coworker introduces themselves on your first day.",
+    "minChapter": 7,
+    "lines": [
+      {
+        "who": "them",
+        "jp": "こんにちは。 はじめまして。 たなか です。",
+        "en": "Hello. Nice to meet you. I am Tanaka.",
+        "asr": [
+          "こんにちは。初めまして。田中です。",
+          "こんにちは初めまして田中です"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "はじめまして。 スミス です。",
+        "en": "Nice to meet you. I am Smith.",
+        "asr": [
+          "初めまして。スミスです。",
+          "初めましてスミスです",
+          "はじめまして。スミスです。",
+          "はじめましてスミスです"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "よろしく おねがいします。",
+        "en": "Pleased to meet you.",
+        "asr": [
+          "よろしくお願いします。",
+          "よろしくお願いします"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "こちら こそ、 よろしく おねがいします。",
+        "en": "Likewise, pleased to meet you.",
+        "asr": [
+          "こちらこそ、よろしくお願いします。",
+          "こちらこそよろしくお願いします",
+          "こちらこそよろしくお願いします。"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "わたし は にほんじん です。",
+        "en": "I am Japanese.",
+        "asr": [
+          "私は日本人です。",
+          "私は日本人です"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "わたし は アメリカじん です。",
+        "en": "I am American.",
+        "asr": [
+          "私はアメリカ人です。",
+          "私はアメリカ人です",
+          "わたしはアメリカ人です。",
+          "わたしはアメリカ人です"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "では、 また。",
+        "en": "Well then, see you.",
+        "asr": [
+          "では、また。",
+          "ではまた"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "さようなら。",
+        "en": "Goodbye.",
+        "asr": [
+          "さようなら。",
+          "さようなら",
+          "さよなら"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc.numbers",
+    "title": "Numbers and phone numbers",
+    "icon": "🔢",
+    "setting": "A new friend counts with you, then asks for your phone number.",
+    "minChapter": 7,
+    "lines": [
+      {
+        "who": "them",
+        "jp": "いち、 に、 さん。",
+        "en": "One, two, three.",
+        "asr": [
+          "1、2、3。",
+          "123",
+          "一、二、三。",
+          "一二三",
+          "いち、に、さん。",
+          "いちにさん"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "よん、 ご、 ろく。",
+        "en": "Four, five, six.",
+        "asr": [
+          "4、5、6。",
+          "456",
+          "四、五、六。",
+          "四五六",
+          "よん、ご、ろく。",
+          "よんごろく"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "なな、 はち。",
+        "en": "Seven, eight.",
+        "asr": [
+          "7、8。",
+          "78",
+          "七、八。",
+          "七八"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "きゅう、 じゅう。",
+        "en": "Nine, ten.",
+        "asr": [
+          "9、10。",
+          "910",
+          "九、十。",
+          "九十",
+          "きゅう、じゅう。",
+          "きゅうじゅう"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "でんわ ばんごう、 おねがいします。",
+        "en": "Your phone number, please.",
+        "asr": [
+          "電話番号、お願いします。",
+          "電話番号お願いします"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "ゼロ きゅう ゼロ、 いち に さん よん。",
+        "en": "090, 1234.",
+        "asr": [
+          "090-1234",
+          "090 1234",
+          "0901234",
+          "ゼロ九ゼロ一二三四",
+          "ゼロきゅうゼロいちにさんよん"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "ありがとう ございます。",
+        "en": "Thank you.",
+        "asr": [
+          "ありがとうございます。",
+          "ありがとうございます"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "どういたしまして。",
+        "en": "You are welcome.",
+        "asr": [
+          "どういたしまして。",
+          "どういたしまして"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc.konbini",
+    "title": "At the convenience store",
+    "icon": "🏪",
+    "setting": "You buy a rice ball at a convenience store counter.",
+    "minChapter": 8,
+    "lines": [
+      {
+        "who": "them",
+        "jp": "いらっしゃいませ。",
+        "en": "Welcome.",
+        "asr": [
+          "いらっしゃいませ。",
+          "いらっしゃいませ"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "すみません、 この おにぎり は いくら です か。",
+        "en": "Excuse me, how much is this rice ball?",
+        "asr": [
+          "すみません、このおにぎりはいくらですか。",
+          "すみませんこのおにぎりはいくらですか",
+          "すみません、このおにぎりはいくらですか？"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "ひゃくごじゅう えん です。",
+        "en": "It is 150 yen.",
+        "asr": [
+          "150円です。",
+          "150円です",
+          "百五十円です。",
+          "百五十円です"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "じゃ、 これ を ください。",
+        "en": "Then I will take this, please.",
+        "asr": [
+          "じゃ、これをください。",
+          "じゃこれをください",
+          "じゃあ、これをください。",
+          "じゃあこれをください",
+          "じゃあこれください"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "ふくろ は いかが です か。",
+        "en": "Would you like a bag?",
+        "asr": [
+          "袋はいかがですか。",
+          "袋はいかがですか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "いいえ、 けっこう です。",
+        "en": "No, I am fine.",
+        "asr": [
+          "いいえ、結構です。",
+          "いいえ結構です",
+          "いいえ、けっこうです。",
+          "いいえけっこうです"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "ありがとう ございました。",
+        "en": "Thank you very much.",
+        "asr": [
+          "ありがとうございました。",
+          "ありがとうございました"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "どうも。",
+        "en": "Thanks.",
+        "asr": [
+          "どうも。",
+          "どうも"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc.cafe",
+    "title": "Ordering at a cafe",
+    "icon": "☕",
+    "setting": "You order a coffee at the counter of a busy cafe.",
+    "minChapter": 8,
+    "lines": [
+      {
+        "who": "them",
+        "jp": "いらっしゃいませ。 ごちゅうもん は?",
+        "en": "Welcome. What would you like?",
+        "asr": [
+          "いらっしゃいませ。ご注文は？",
+          "いらっしゃいませご注文は"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "コーヒー を ひとつ ください。",
+        "en": "One coffee, please.",
+        "asr": [
+          "コーヒーを一つください。",
+          "コーヒーを一つください",
+          "コーヒーをひとつください。",
+          "コーヒーをひとつください",
+          "コーヒー1つください"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "ホット です か、 アイス です か。",
+        "en": "Hot or iced?",
+        "asr": [
+          "ホットですか、アイスですか。",
+          "ホットですかアイスですか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "ホット、 おねがいします。",
+        "en": "Hot, please.",
+        "asr": [
+          "ホット、お願いします。",
+          "ホットお願いします",
+          "ホットでお願いします"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "サイズ は エス です か、 エム です か。",
+        "en": "Is that a small or a medium?",
+        "asr": [
+          "サイズはSですか、Mですか。",
+          "サイズはSですかMですか",
+          "サイズはエスですか、エムですか。",
+          "サイズはエスですかエムですか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "エム、 おねがいします。",
+        "en": "Medium, please.",
+        "asr": [
+          "M、お願いします。",
+          "Mお願いします",
+          "エム、お願いします。",
+          "エムお願いします",
+          "Mでお願いします"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "よんひゃくごじゅう えん です。",
+        "en": "That is 450 yen.",
+        "asr": [
+          "450円です。",
+          "450円です",
+          "四百五十円です。",
+          "四百五十円です"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "はい。 あの、 トイレ は どこ です か。",
+        "en": "Here you are. Um, where is the restroom?",
+        "asr": [
+          "はい。あの、トイレはどこですか。",
+          "はいあのトイレはどこですか",
+          "はい。あの、トイレはどこですか？",
+          "トイレはどこですか"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "あちら です。",
+        "en": "It is over there.",
+        "asr": [
+          "あちらです。",
+          "あちらです"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "ありがとう ございます。",
+        "en": "Thank you.",
+        "asr": [
+          "ありがとうございます。",
+          "ありがとうございます"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc.restaurant",
+    "title": "At a restaurant",
+    "icon": "🍱",
+    "setting": "You sit down at a Japanese restaurant and order a meal.",
+    "minChapter": 9,
+    "lines": [
+      {
+        "who": "them",
+        "jp": "いらっしゃいませ。 おのみもの は なに に します か。",
+        "en": "Welcome. What will you have to drink?",
+        "asr": [
+          "いらっしゃいませ。お飲み物は何にしますか。",
+          "いらっしゃいませお飲み物は何にしますか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "おみず を ください。",
+        "en": "Water, please.",
+        "asr": [
+          "お水をください。",
+          "お水をください",
+          "おみずをください。",
+          "おみずをください"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "ごちゅうもん は なに に します か。",
+        "en": "What would you like to order?",
+        "asr": [
+          "ご注文は何にしますか。",
+          "ご注文は何にしますか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "てんぷら に します。",
+        "en": "I will have the tempura.",
+        "asr": [
+          "天ぷらにします。",
+          "天ぷらにします",
+          "てんぷらにします。",
+          "てんぷらにします",
+          "天麩羅にします。",
+          "天麩羅にします"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "おはし を つかいます か。",
+        "en": "Will you use chopsticks?",
+        "asr": [
+          "お箸を使いますか。",
+          "お箸を使いますか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "はい、 おはし を つかいます。",
+        "en": "Yes, I will use chopsticks.",
+        "asr": [
+          "はい、お箸を使います。",
+          "はいお箸を使います",
+          "はい、おはしを使います。",
+          "はいおはしを使います"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "しょうしょう おまち ください。",
+        "en": "Please wait a moment.",
+        "asr": [
+          "少々お待ちください。",
+          "少々お待ちください"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "すみません、 おかいけい を おねがいします。",
+        "en": "Excuse me, the check, please.",
+        "asr": [
+          "すみません、お会計をお願いします。",
+          "すみませんお会計をお願いします",
+          "すみません、お会計お願いします。",
+          "すみませんお会計お願いします"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "せんにひゃく えん です。",
+        "en": "That is 1,200 yen.",
+        "asr": [
+          "1200円です。",
+          "1200円です",
+          "千二百円です。",
+          "千二百円です",
+          "1,200円です。"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "カード で はらいます。",
+        "en": "I will pay by card.",
+        "asr": [
+          "カードで払います。",
+          "カードで払います",
+          "カードではらいます。",
+          "カードではらいます"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc.directions",
+    "title": "Asking directions",
+    "icon": "🗺️",
+    "setting": "You are lost on a street and a passerby offers to help.",
+    "minChapter": 9,
+    "lines": [
+      {
+        "who": "them",
+        "jp": "なにか おさがし です か。",
+        "en": "Are you looking for something?",
+        "asr": [
+          "何かお探しですか。",
+          "何かお探しですか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "はい。 えき に は どう いきます か。",
+        "en": "Yes. How do I get to the station?",
+        "asr": [
+          "はい。駅にはどう行きますか。",
+          "はい駅にはどう行きますか",
+          "はい。駅にはどう行きますか？",
+          "駅にはどう行きますか"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "この みち を まっすぐ いきます。 それから、 みぎ に まがります。",
+        "en": "You go straight along this road. Then you turn right.",
+        "asr": [
+          "この道をまっすぐ行きます。それから、右に曲がります。",
+          "この道をまっすぐ行きますそれから右に曲がります"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "みぎ に まがります ね。",
+        "en": "I turn right, right?",
+        "asr": [
+          "右に曲がりますね。",
+          "右に曲がりますね",
+          "みぎにまがりますね。",
+          "みぎにまがりますね"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "はい。 えき は ひだりがわ です。",
+        "en": "Yes. The station is on the left side.",
+        "asr": [
+          "はい。駅は左側です。",
+          "はい駅は左側です"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "ここ から なんぷん です か。",
+        "en": "How many minutes is it from here?",
+        "asr": [
+          "ここから何分ですか。",
+          "ここから何分ですか",
+          "ここから何分ですか？"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "ごふん ぐらい です。",
+        "en": "About five minutes.",
+        "asr": [
+          "5分ぐらいです。",
+          "5分ぐらいです",
+          "五分ぐらいです。",
+          "五分ぐらいです"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "どうも ありがとう ございます。",
+        "en": "Thank you very much.",
+        "asr": [
+          "どうもありがとうございます。",
+          "どうもありがとうございます"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc.station",
+    "title": "At the train station",
+    "icon": "🚄",
+    "setting": "You buy a bullet train ticket to Kyoto at the ticket window.",
+    "minChapter": 9,
+    "lines": [
+      {
+        "who": "them",
+        "jp": "つぎ の かた、 どうぞ。",
+        "en": "Next person, please.",
+        "asr": [
+          "次の方、どうぞ。",
+          "次の方どうぞ"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "きょうと まで の きっぷ を ください。",
+        "en": "A ticket to Kyoto, please.",
+        "asr": [
+          "京都までの切符をください。",
+          "京都までの切符をください",
+          "京都までのきっぷをください。",
+          "京都までのきっぷをください"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "しんかんせん です か。",
+        "en": "Is that for the bullet train?",
+        "asr": [
+          "新幹線ですか。",
+          "新幹線ですか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "はい、 しんかんせん で いきます。",
+        "en": "Yes, I will go by bullet train.",
+        "asr": [
+          "はい、新幹線で行きます。",
+          "はい新幹線で行きます"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "なんじ の でんしゃ に のります か。",
+        "en": "What time train will you take?",
+        "asr": [
+          "何時の電車に乗りますか。",
+          "何時の電車に乗りますか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "じゅうじ の でんしゃ に のります。",
+        "en": "I will take the ten o'clock train.",
+        "asr": [
+          "10時の電車に乗ります。",
+          "10時の電車に乗ります",
+          "十時の電車に乗ります。",
+          "十時の電車に乗ります"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "いちまんよんせん えん です。",
+        "en": "That is 14,000 yen.",
+        "asr": [
+          "14000円です。",
+          "14000円です",
+          "1万4000円です。",
+          "1万4000円です",
+          "一万四千円です。",
+          "一万四千円です",
+          "14,000円です。"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "なんばんせん から でます か。",
+        "en": "Which platform does it leave from?",
+        "asr": [
+          "何番線から出ますか。",
+          "何番線から出ますか",
+          "何番線から出ますか？"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "じゅうよんばんせん から でます。",
+        "en": "It leaves from platform 14.",
+        "asr": [
+          "14番線から出ます。",
+          "14番線から出ます",
+          "十四番線から出ます。",
+          "十四番線から出ます"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "ありがとう ございます。",
+        "en": "Thank you.",
+        "asr": [
+          "ありがとうございます。",
+          "ありがとうございます"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc.weekend",
+    "title": "Talking about your weekend",
+    "icon": "🎬",
+    "setting": "On Monday morning a coworker asks what you did over the weekend.",
+    "minChapter": 10,
+    "lines": [
+      {
+        "who": "them",
+        "jp": "しゅうまつ は なに を しました か。",
+        "en": "What did you do on the weekend?",
+        "asr": [
+          "週末は何をしましたか。",
+          "週末は何をしましたか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "ともだち と えいが を みました。",
+        "en": "I saw a movie with a friend.",
+        "asr": [
+          "友達と映画を見ました。",
+          "友達と映画を見ました",
+          "友だちと映画を観ました。",
+          "友だちと映画を観ました"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "そう です か。 どこ で みました か。",
+        "en": "Oh really? Where did you see it?",
+        "asr": [
+          "そうですか。どこで見ましたか。",
+          "そうですかどこで見ましたか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "しぶや で みました。",
+        "en": "I saw it in Shibuya.",
+        "asr": [
+          "渋谷で見ました。",
+          "渋谷で見ました",
+          "渋谷で観ました。",
+          "渋谷で観ました"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "にちようび も でかけました か。",
+        "en": "Did you go out on Sunday too?",
+        "asr": [
+          "日曜日も出かけましたか。",
+          "日曜日も出かけましたか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "いいえ、 どこ も いきません でした。",
+        "en": "No, I did not go anywhere.",
+        "asr": [
+          "いいえ、どこも行きませんでした。",
+          "いいえどこも行きませんでした"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "うち で なに を しました か。",
+        "en": "What did you do at home?",
+        "asr": [
+          "家で何をしましたか。",
+          "家で何をしましたか",
+          "うちで何をしましたか。",
+          "うちで何をしましたか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "ほん を よみました。",
+        "en": "I read a book.",
+        "asr": [
+          "本を読みました。",
+          "本を読みました"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "わたし は しごと でした。",
+        "en": "I had work.",
+        "asr": [
+          "私は仕事でした。",
+          "私は仕事でした"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "たいへん でした ね。",
+        "en": "That must have been tough.",
+        "asr": [
+          "大変でしたね。",
+          "大変でしたね",
+          "たいへんでしたね。",
+          "たいへんでしたね"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc.plans",
+    "title": "Making plans with a friend",
+    "icon": "📅",
+    "setting": "A friend asks about your plans for the coming weekend.",
+    "minChapter": 11,
+    "lines": [
+      {
+        "who": "them",
+        "jp": "こんど の どようび、 なに を します か。",
+        "en": "What are you doing this coming Saturday?",
+        "asr": [
+          "今度の土曜日、何をしますか。",
+          "今度の土曜日何をしますか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "とくに なに も しません。",
+        "en": "Nothing in particular.",
+        "asr": [
+          "特に何もしません。",
+          "特に何もしません"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "じゃ、 いっしょに えいが を みません か。",
+        "en": "Then, would you like to see a movie together?",
+        "asr": [
+          "じゃ、一緒に映画を見ませんか。",
+          "じゃ一緒に映画を見ませんか",
+          "じゃあ、一緒に映画を見ませんか。",
+          "じゃあ一緒に映画を見ませんか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "はい、 みましょう。",
+        "en": "Yes, let's see one.",
+        "asr": [
+          "はい、見ましょう。",
+          "はい見ましょう",
+          "はい、観ましょう。",
+          "はい観ましょう"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "なんじ に あいましょう か。",
+        "en": "What time shall we meet?",
+        "asr": [
+          "何時に会いましょうか。",
+          "何時に会いましょうか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "にじ に えき で あいましょう。",
+        "en": "Let's meet at the station at two.",
+        "asr": [
+          "2時に駅で会いましょう。",
+          "2時に駅で会いましょう",
+          "二時に駅で会いましょう。",
+          "二時に駅で会いましょう"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "にちようび は どう します か。",
+        "en": "What about Sunday?",
+        "asr": [
+          "日曜日はどうしますか。",
+          "日曜日はどうしますか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "にちようび は かぞく と でかける つもり です。",
+        "en": "On Sunday I plan to go out with my family.",
+        "asr": [
+          "日曜日は家族と出かけるつもりです。",
+          "日曜日は家族と出かけるつもりです"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "そう です か。 じゃ、 どようび に。",
+        "en": "I see. Then, see you Saturday.",
+        "asr": [
+          "そうですか。じゃ、土曜日に。",
+          "そうですかじゃ土曜日に"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "はい、 また どようび に。",
+        "en": "Yes, see you on Saturday.",
+        "asr": [
+          "はい、また土曜日に。",
+          "はいまた土曜日に"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc.clothes",
+    "title": "Shopping for clothes",
+    "icon": "👕",
+    "setting": "You are looking for a shirt in a clothing shop.",
+    "minChapter": 12,
+    "lines": [
+      {
+        "who": "them",
+        "jp": "いらっしゃいませ。 なに を おさがし です か。",
+        "en": "Welcome. What are you looking for?",
+        "asr": [
+          "いらっしゃいませ。何をお探しですか。",
+          "いらっしゃいませ何をお探しですか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "しろい シャツ が ほしい です。",
+        "en": "I want a white shirt.",
+        "asr": [
+          "白いシャツが欲しいです。",
+          "白いシャツが欲しいです",
+          "白いシャツがほしいです。",
+          "白いシャツがほしいです"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "こちら は いかが です か。",
+        "en": "How about this one?",
+        "asr": [
+          "こちらはいかがですか。",
+          "こちらはいかがですか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "ちょっと おおきい です。 エム は どれ です か。",
+        "en": "It is a bit big. Which one is a medium?",
+        "asr": [
+          "ちょっと大きいです。Mはどれですか。",
+          "ちょっと大きいですMはどれですか",
+          "ちょっと大きいです。エムはどれですか。",
+          "ちょっと大きいですエムはどれですか"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "こちら が エム です。 あおい の も きれい です よ。",
+        "en": "This is the medium. The blue one is nice too.",
+        "asr": [
+          "こちらがMです。青いのもきれいですよ。",
+          "こちらがMです青いのもきれいですよ",
+          "こちらがエムです。青いのも綺麗ですよ。",
+          "こちらがエムです青いのも綺麗ですよ"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "あおい の は いくら です か。",
+        "en": "How much is the blue one?",
+        "asr": [
+          "青いのはいくらですか。",
+          "青いのはいくらですか",
+          "青いのはいくらですか？"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "さんぜん えん です。 しろい の より やすい です よ。",
+        "en": "It is 3,000 yen. It is cheaper than the white one.",
+        "asr": [
+          "3000円です。白いのより安いですよ。",
+          "3000円です白いのより安いですよ",
+          "三千円です。白いのより安いですよ。",
+          "三千円です白いのより安いですよ"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "いい いろ です ね。 あおい の に します。",
+        "en": "Nice colour. I will take the blue one.",
+        "asr": [
+          "いい色ですね。青いのにします。",
+          "いい色ですね青いのにします"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc.hotel",
+    "title": "Checking in at a hotel",
+    "icon": "🏨",
+    "setting": "You arrive at the front desk of your hotel in the evening.",
+    "minChapter": 13,
+    "lines": [
+      {
+        "who": "them",
+        "jp": "いらっしゃいませ。 チェックイン です か。",
+        "en": "Welcome. Are you checking in?",
+        "asr": [
+          "いらっしゃいませ。チェックインですか。",
+          "いらっしゃいませチェックインですか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "はい。 よやく が あります。 スミス です。",
+        "en": "Yes. I have a reservation. The name is Smith.",
+        "asr": [
+          "はい。予約があります。スミスです。",
+          "はい予約がありますスミスです"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "スミス さま、 おふたり で さんぱく です ね。",
+        "en": "Smith, two people for three nights, correct?",
+        "asr": [
+          "スミス様、お二人で三泊ですね。",
+          "スミス様お二人で三泊ですね"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "はい。 へや に ワイファイ は あります か。",
+        "en": "Yes. Is there Wi-Fi in the room?",
+        "asr": [
+          "はい。部屋にWi-Fiはありますか。",
+          "はい部屋にWi-Fiはありますか",
+          "はい。部屋にワイファイはありますか。",
+          "はい部屋にワイファイはありますか",
+          "部屋にWiFiはありますか"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "はい、 あります。 パスワード は こちら です。",
+        "en": "Yes, there is. Here is the password.",
+        "asr": [
+          "はい、あります。パスワードはこちらです。",
+          "はいありますパスワードはこちらです"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "レストラン は なんがい に あります か。",
+        "en": "Which floor is the restaurant on?",
+        "asr": [
+          "レストランは何階にありますか。",
+          "レストランは何階にありますか",
+          "レストランは何階にありますか？"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "にかい に あります。 ちょうしょく は しちじ から です。",
+        "en": "It is on the second floor. Breakfast is from seven.",
+        "asr": [
+          "2階にあります。朝食は7時からです。",
+          "2階にあります朝食は7時からです",
+          "二階にあります。朝食は七時からです。",
+          "二階にあります朝食は七時からです"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "タオル を もう にまい ください。",
+        "en": "Two more towels, please.",
+        "asr": [
+          "タオルをもう2枚ください。",
+          "タオルをもう2枚ください",
+          "タオルをもう二枚ください。",
+          "タオルをもう二枚ください"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "かしこまりました。 おへや は ごまるさん ごうしつ です。",
+        "en": "Certainly. Your room is number 503.",
+        "asr": [
+          "かしこまりました。お部屋は503号室です。",
+          "かしこまりましたお部屋は503号室です"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "ありがとう ございます。",
+        "en": "Thank you.",
+        "asr": [
+          "ありがとうございます。",
+          "ありがとうございます"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc.doctor",
+    "title": "At the doctor",
+    "icon": "🩺",
+    "setting": "You feel unwell and visit a local clinic.",
+    "minChapter": 14,
+    "lines": [
+      {
+        "who": "them",
+        "jp": "きょう は どう しました か。",
+        "en": "What seems to be the problem today?",
+        "asr": [
+          "今日はどうしましたか。",
+          "今日はどうしましたか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "あたま が いたくて、 ねつ も あります。",
+        "en": "I have a headache, and a fever too.",
+        "asr": [
+          "頭が痛くて、熱もあります。",
+          "頭が痛くて熱もあります"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "いつ から です か。",
+        "en": "Since when?",
+        "asr": [
+          "いつからですか。",
+          "いつからですか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "きのう から せき が でて います。",
+        "en": "I have had a cough since yesterday.",
+        "asr": [
+          "昨日から咳が出ています。",
+          "昨日から咳が出ています",
+          "きのうから咳が出ています。",
+          "きのうから咳が出ています"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "ちょっと くち を あけて ください。",
+        "en": "Please open your mouth for a moment.",
+        "asr": [
+          "ちょっと口を開けてください。",
+          "ちょっと口を開けてください"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "はい。 のど も いたい です。",
+        "en": "OK. My throat hurts too.",
+        "asr": [
+          "はい。喉も痛いです。",
+          "はい喉も痛いです",
+          "はい。のども痛いです。",
+          "はいのども痛いです"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "かぜ です ね。 この くすり を のんで、 ゆっくり やすんで ください。",
+        "en": "It is a cold. Take this medicine and get plenty of rest.",
+        "asr": [
+          "風邪ですね。この薬を飲んで、ゆっくり休んでください。",
+          "風邪ですねこの薬を飲んでゆっくり休んでください"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "いちにち なんかい のみます か。",
+        "en": "How many times a day do I take it?",
+        "asr": [
+          "1日何回飲みますか。",
+          "1日何回飲みますか",
+          "一日何回飲みますか。",
+          "一日何回飲みますか",
+          "1日何回飲みますか？"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "いちにち さんかい、 しょくご に のんで ください。",
+        "en": "Three times a day, after meals.",
+        "asr": [
+          "1日3回、食後に飲んでください。",
+          "1日3回食後に飲んでください",
+          "一日三回、食後に飲んでください。",
+          "一日三回食後に飲んでください"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "わかりました。 ありがとう ございました。",
+        "en": "Understood. Thank you very much.",
+        "asr": [
+          "わかりました。ありがとうございました。",
+          "わかりましたありがとうございました",
+          "分かりました。ありがとうございました。",
+          "分かりましたありがとうございました"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc.hobbies",
+    "title": "Hobby small talk",
+    "icon": "🎨",
+    "setting": "At a party, someone asks about your hobbies and travels.",
+    "minChapter": 15,
+    "lines": [
+      {
+        "who": "them",
+        "jp": "スミス さん の しゅみ は なん です か。",
+        "en": "What are your hobbies, Smith?",
+        "asr": [
+          "スミスさんの趣味は何ですか。",
+          "スミスさんの趣味は何ですか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "りょうり です。 にほん りょうり が つくれます。",
+        "en": "Cooking. I can make Japanese food.",
+        "asr": [
+          "料理です。日本料理が作れます。",
+          "料理です日本料理が作れます"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "すごい です ね。 すし も つくれます か。",
+        "en": "Amazing. Can you make sushi too?",
+        "asr": [
+          "すごいですね。寿司も作れますか。",
+          "すごいですね寿司も作れますか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "いいえ、 すし は まだ つくれません。",
+        "en": "No, I cannot make sushi yet.",
+        "asr": [
+          "いいえ、寿司はまだ作れません。",
+          "いいえ寿司はまだ作れません",
+          "いいえ、すしはまだ作れません。",
+          "いいえすしはまだ作れません",
+          "いいえ、お寿司はまだ作れません。",
+          "いいえお寿司はまだ作れません"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "にほん に いった こと が あります か。",
+        "en": "Have you ever been to Japan?",
+        "asr": [
+          "日本に行ったことがありますか。",
+          "日本に行ったことがありますか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "はい、 いちど いった こと が あります。",
+        "en": "Yes, I have been once.",
+        "asr": [
+          "はい、一度行ったことがあります。",
+          "はい一度行ったことがあります"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "こんど は どこ に いきたい です か。",
+        "en": "Where do you want to go next time?",
+        "asr": [
+          "今度はどこに行きたいですか。",
+          "今度はどこに行きたいですか"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "ほっかいどう に いきたい です。",
+        "en": "I want to go to Hokkaido.",
+        "asr": [
+          "北海道に行きたいです。",
+          "北海道に行きたいです"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "いい です ね。 ふゆ の ほっかいどう は きれい です よ。",
+        "en": "Nice. Hokkaido is beautiful in winter.",
+        "asr": [
+          "いいですね。冬の北海道はきれいですよ。",
+          "いいですね冬の北海道はきれいですよ",
+          "いいですね。冬の北海道は綺麗ですよ。",
+          "いいですね冬の北海道は綺麗ですよ"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "ゆき が みたい です。",
+        "en": "I want to see the snow.",
+        "asr": [
+          "雪が見たいです。",
+          "雪が見たいです"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sc.casual",
+    "title": "Casual chat with a friend",
+    "icon": "😄",
+    "setting": "You bump into a close friend you have not seen for a while.",
+    "minChapter": 16,
+    "lines": [
+      {
+        "who": "them",
+        "jp": "ひさしぶり! げんき?",
+        "en": "Long time no see! How are you?",
+        "asr": [
+          "久しぶり！元気？",
+          "久しぶり元気",
+          "久しぶり!元気?"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "うん、 げんき。 そっち は?",
+        "en": "Yeah, good. And you?",
+        "asr": [
+          "うん、元気。そっちは？",
+          "うん元気そっちは",
+          "うん、元気。そっちは?"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "まあまあ かな。 さいきん しごと が いそがしくて。",
+        "en": "So-so, I guess. Work has been busy lately.",
+        "asr": [
+          "まあまあかな。最近仕事が忙しくて。",
+          "まあまあかな最近仕事が忙しくて"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "そう なんだ。 むり しないで ね。",
+        "en": "Oh, I see. Don't overdo it.",
+        "asr": [
+          "そうなんだ。無理しないでね。",
+          "そうなんだ無理しないでね"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "ありがとう。 ねえ、 こんど の しゅうまつ、 ひま?",
+        "en": "Thanks. Hey, are you free this weekend?",
+        "asr": [
+          "ありがとう。ねえ、今度の週末、暇？",
+          "ありがとうねえ今度の週末暇"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "うん、 ひま だ よ。",
+        "en": "Yeah, I'm free.",
+        "asr": [
+          "うん、暇だよ。",
+          "うん暇だよ",
+          "うん、ひまだよ。",
+          "うんひまだよ"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "じゃあ、 ラーメン たべに いかない?",
+        "en": "Then, want to go get ramen?",
+        "asr": [
+          "じゃあ、ラーメン食べに行かない？",
+          "じゃあラーメン食べに行かない"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "いい ね! いこう いこう。",
+        "en": "Sounds good! Let's go.",
+        "asr": [
+          "いいね！行こう行こう。",
+          "いいね行こう行こう",
+          "いいね!行こう行こう。"
+        ]
+      },
+      {
+        "who": "them",
+        "jp": "じゃ、 どようび の じゅうにじ に えき で ね。",
+        "en": "OK, see you at the station at twelve on Saturday.",
+        "asr": [
+          "じゃ、土曜日の12時に駅でね。",
+          "じゃ土曜日の12時に駅でね",
+          "じゃ、土曜日の十二時に駅でね。",
+          "じゃ土曜日の十二時に駅でね"
+        ]
+      },
+      {
+        "who": "you",
+        "jp": "オッケー。 じゃ、 また ね。",
+        "en": "OK. See you then.",
+        "asr": [
+          "オッケー。じゃ、またね。",
+          "オッケーじゃまたね",
+          "OK。じゃ、またね。",
+          "OKじゃまたね"
+        ]
+      }
+    ]
+  }
+]

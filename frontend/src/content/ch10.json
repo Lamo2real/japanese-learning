@@ -1,0 +1,557 @@
+{
+  "id": "c10",
+  "n": 10,
+  "title": "Did and didn't",
+  "jpTitle": "きのう の こと",
+  "summary": "Say what you don't do, what you did, and what you didn't do.",
+  "sessions": [
+    {
+      "id": "c10.s01",
+      "title": "I don't",
+      "goal": "You'll be able to say what you don't do.",
+      "teach": "To make a verb negative, change ます to ません.\n\nのみます → のみません: I don't drink / I won't drink.\n\nJust like ます, ません covers both habits and the future.",
+      "items": [
+        {
+          "id": "w.osake",
+          "jp": "おさけ",
+          "en": "alcohol, sake",
+          "kind": "word",
+          "asr": [
+            "お酒"
+          ]
+        },
+        {
+          "id": "w.niku",
+          "jp": "にく",
+          "en": "meat",
+          "kind": "word",
+          "asr": [
+            "肉"
+          ]
+        },
+        {
+          "id": "s.c10.s01.1",
+          "jp": "おさけ を のみません。",
+          "en": "I don't drink alcohol.",
+          "kind": "sentence",
+          "asr": [
+            "お酒を飲みません"
+          ]
+        },
+        {
+          "id": "s.c10.s01.2",
+          "jp": "にく を たべません。",
+          "en": "I don't eat meat.",
+          "kind": "sentence",
+          "asr": [
+            "肉を食べません"
+          ]
+        },
+        {
+          "id": "s.c10.s01.3",
+          "jp": "テレビ を みません。",
+          "en": "I don't watch TV.",
+          "kind": "sentence",
+          "asr": [
+            "テレビを見ません"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c10.s02",
+      "title": "Not much, not at all",
+      "goal": "You'll be able to soften or strengthen a negative.",
+      "teach": "Two handy words that only go with negative verbs:\n\nあまり ... ません: not much, not often\nぜんぜん ... ません: not at all\n\nあまり テレビ を みません。 I don't watch much TV.",
+      "items": [
+        {
+          "id": "w.amari",
+          "jp": "あまり",
+          "en": "not much (with a negative)",
+          "kind": "word",
+          "asr": [
+            "あまり"
+          ]
+        },
+        {
+          "id": "w.zenzen",
+          "jp": "ぜんぜん",
+          "en": "not at all (with a negative)",
+          "kind": "word",
+          "asr": [
+            "全然"
+          ]
+        },
+        {
+          "id": "s.c10.s02.1",
+          "jp": "あまり テレビ を みません。",
+          "en": "I don't watch much TV.",
+          "kind": "sentence",
+          "asr": [
+            "あまりテレビを見ません"
+          ]
+        },
+        {
+          "id": "s.c10.s02.2",
+          "jp": "ぜんぜん おさけ を のみません。",
+          "en": "I don't drink alcohol at all.",
+          "kind": "sentence",
+          "asr": [
+            "全然お酒を飲みません"
+          ]
+        },
+        {
+          "id": "s.c10.s02.3",
+          "jp": "わたし は にく を あまり たべません。",
+          "en": "I don't eat much meat.",
+          "kind": "sentence",
+          "asr": [
+            "私は肉をあまり食べません"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c10.s03",
+      "title": "Yesterday",
+      "goal": "You'll be able to say what you did.",
+      "teach": "For the past, change ます to ました.\n\nみます → みました: I watched / I saw\nかいます → かいました: I bought\n\nきのう (yesterday) goes near the start, no particle needed.",
+      "items": [
+        {
+          "id": "w.kinou",
+          "jp": "きのう",
+          "en": "yesterday",
+          "kind": "word",
+          "asr": [
+            "昨日"
+          ]
+        },
+        {
+          "id": "s.c10.s03.1",
+          "jp": "きのう えいが を みました。",
+          "en": "I watched a movie yesterday.",
+          "kind": "sentence",
+          "asr": [
+            "昨日映画を見ました"
+          ]
+        },
+        {
+          "id": "s.c10.s03.2",
+          "jp": "きのう ともだち と はなしました。",
+          "en": "I talked with a friend yesterday.",
+          "kind": "sentence",
+          "asr": [
+            "昨日友達と話しました"
+          ]
+        },
+        {
+          "id": "s.c10.s03.3",
+          "jp": "パン を かいました。",
+          "en": "I bought bread.",
+          "kind": "sentence",
+          "asr": [
+            "パンを買いました"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c10.s04",
+      "title": "I ate, I did eat",
+      "goal": "You'll be able to say, stress and ask about past actions.",
+      "teach": "\"I ate\" and \"I did eat\" are both たべました. Japanese has no separate \"did\" for emphasis.\n\nTo stress it, use your tone of voice, or add a little extra:\nたべました よ。 I did eat! (よ = \"I'm telling you\")\nたべた ん です。 I did eat (that's the thing). たべた is the casual past; you'll learn it properly later.\n\n\"Did you eat?\" is simply たべました か.",
+      "items": [
+        {
+          "id": "s.c10.s04.1",
+          "jp": "ごはん を たべました。",
+          "en": "I ate.",
+          "kind": "sentence",
+          "asr": [
+            "ご飯を食べました"
+          ]
+        },
+        {
+          "id": "s.c10.s04.2",
+          "jp": "ごはん を たべました か。",
+          "en": "Did you eat?",
+          "kind": "sentence",
+          "asr": [
+            "ご飯を食べましたか"
+          ]
+        },
+        {
+          "id": "s.c10.s04.3",
+          "jp": "はい、 たべました よ。",
+          "en": "Yes, I did eat!",
+          "kind": "sentence",
+          "hint": "よ adds friendly emphasis.",
+          "asr": [
+            "はい食べましたよ"
+          ]
+        },
+        {
+          "id": "s.c10.s04.4",
+          "jp": "たべた ん です。",
+          "en": "I did eat (really).",
+          "kind": "sentence",
+          "hint": "Explaining tone: \"the thing is, I ate\".",
+          "alt": [
+            "たべたん です。"
+          ],
+          "asr": [
+            "食べたんです"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c10.s05",
+      "title": "I didn't",
+      "goal": "You'll be able to say what you didn't do.",
+      "teach": "For the past negative, change ます to ませんでした.\n\nたべます → たべませんでした: I didn't eat.\n\nなにも ... ません means \"nothing\": なにも たべませんでした。 I didn't eat anything.",
+      "items": [
+        {
+          "id": "w.nanimo",
+          "jp": "なにも",
+          "en": "nothing (with a negative)",
+          "kind": "word",
+          "asr": [
+            "何も"
+          ]
+        },
+        {
+          "id": "s.c10.s05.1",
+          "jp": "あさごはん を たべませんでした。",
+          "en": "I didn't eat breakfast.",
+          "kind": "sentence",
+          "asr": [
+            "朝ご飯を食べませんでした"
+          ]
+        },
+        {
+          "id": "s.c10.s05.2",
+          "jp": "きのう テレビ を みませんでした。",
+          "en": "I didn't watch TV yesterday.",
+          "kind": "sentence",
+          "asr": [
+            "昨日テレビを見ませんでした"
+          ]
+        },
+        {
+          "id": "s.c10.s05.3",
+          "jp": "いいえ、 のみませんでした。",
+          "en": "No, I didn't drink it.",
+          "kind": "sentence",
+          "asr": [
+            "いいえ飲みませんでした"
+          ]
+        },
+        {
+          "id": "s.c10.s05.4",
+          "jp": "なにも たべませんでした。",
+          "en": "I didn't eat anything.",
+          "kind": "sentence",
+          "asr": [
+            "何も食べませんでした"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c10.s06",
+      "title": "This morning, last week",
+      "goal": "You'll be able to place past actions in time.",
+      "teach": "More time words for the past:\n\nけさ: this morning\nせんしゅう: last week\n\nLike きのう, they need no particle.",
+      "items": [
+        {
+          "id": "w.kesa",
+          "jp": "けさ",
+          "en": "this morning",
+          "kind": "word",
+          "asr": [
+            "今朝"
+          ]
+        },
+        {
+          "id": "w.senshuu",
+          "jp": "せんしゅう",
+          "en": "last week",
+          "kind": "word",
+          "asr": [
+            "先週"
+          ]
+        },
+        {
+          "id": "w.nihon",
+          "jp": "にほん",
+          "en": "Japan",
+          "kind": "word",
+          "asr": [
+            "日本"
+          ]
+        },
+        {
+          "id": "s.c10.s06.1",
+          "jp": "けさ コーヒー を のみました。",
+          "en": "I drank coffee this morning.",
+          "kind": "sentence",
+          "asr": [
+            "今朝コーヒーを飲みました"
+          ]
+        },
+        {
+          "id": "s.c10.s06.2",
+          "jp": "せんしゅう にほん に いきました。",
+          "en": "I went to Japan last week.",
+          "kind": "sentence",
+          "alt": [
+            "せんしゅう にほん へ いきました。"
+          ],
+          "asr": [
+            "先週日本に行きました",
+            "先週日本へ行きました"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c10.s07",
+      "title": "What did you do?",
+      "goal": "You'll be able to ask about someone's past.",
+      "teach": "Past questions are easy: ました + か.\n\nきのう なに を しました か。 What did you do yesterday?\n\nかいもの に いきます means \"go shopping\": に shows the purpose here.",
+      "items": [
+        {
+          "id": "w.kaimono",
+          "jp": "かいもの",
+          "en": "shopping",
+          "kind": "word",
+          "asr": [
+            "買い物"
+          ]
+        },
+        {
+          "id": "s.c10.s07.1",
+          "jp": "きのう なに を しました か。",
+          "en": "What did you do yesterday?",
+          "kind": "sentence",
+          "asr": [
+            "昨日何をしましたか"
+          ]
+        },
+        {
+          "id": "s.c10.s07.2",
+          "jp": "どこ に いきました か。",
+          "en": "Where did you go?",
+          "kind": "sentence",
+          "alt": [
+            "どこ へ いきました か。"
+          ],
+          "asr": [
+            "どこに行きましたか",
+            "どこへ行きましたか"
+          ]
+        },
+        {
+          "id": "s.c10.s07.3",
+          "jp": "かいもの に いきました。",
+          "en": "I went shopping.",
+          "kind": "sentence",
+          "asr": [
+            "買い物に行きました"
+          ]
+        },
+        {
+          "id": "s.c10.s07.4",
+          "jp": "だれ と いきました か。",
+          "en": "Who did you go with?",
+          "kind": "sentence",
+          "asr": [
+            "誰と行きましたか"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c10.s08",
+      "title": "Early and late",
+      "goal": "You'll be able to say when you got up and went to bed.",
+      "teach": "はやく (early) and おそく (late) go right before the verb.\n\nけさ はやく おきました。 I got up early this morning.\n\nYou can also put は after a time word to contrast it: せんしゅう は べんきょう しませんでした (last week, at least, I didn't study).",
+      "items": [
+        {
+          "id": "w.hayaku",
+          "jp": "はやく",
+          "en": "early",
+          "kind": "word",
+          "asr": [
+            "早く"
+          ]
+        },
+        {
+          "id": "w.osoku",
+          "jp": "おそく",
+          "en": "late",
+          "kind": "word",
+          "asr": [
+            "遅く"
+          ]
+        },
+        {
+          "id": "s.c10.s08.1",
+          "jp": "けさ はやく おきました。",
+          "en": "I got up early this morning.",
+          "kind": "sentence",
+          "asr": [
+            "今朝早く起きました"
+          ]
+        },
+        {
+          "id": "s.c10.s08.2",
+          "jp": "きのう おそく ねました。",
+          "en": "I went to bed late yesterday.",
+          "kind": "sentence",
+          "asr": [
+            "昨日遅く寝ました"
+          ]
+        },
+        {
+          "id": "s.c10.s08.3",
+          "jp": "せんしゅう は べんきょう しませんでした。",
+          "en": "I didn't study last week.",
+          "kind": "sentence",
+          "alt": [
+            "せんしゅう は べんきょうしませんでした。"
+          ],
+          "asr": [
+            "先週は勉強しませんでした"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c10.s09",
+      "title": "Telling a story",
+      "goal": "You'll be able to describe yesterday in long sentences.",
+      "items": [
+        {
+          "id": "w.bangohan",
+          "jp": "ばんごはん",
+          "en": "dinner",
+          "kind": "word",
+          "hint": "ばん (evening) + ごはん (meal).",
+          "asr": [
+            "晩ご飯",
+            "晩ごはん"
+          ]
+        },
+        {
+          "id": "s.c10.s09.1",
+          "jp": "きのう ともだち と レストラン で ばんごはん を たべました。",
+          "en": "Yesterday I had dinner with a friend at a restaurant.",
+          "kind": "sentence",
+          "asr": [
+            "昨日友達とレストランで晩ご飯を食べました"
+          ]
+        },
+        {
+          "id": "s.c10.s09.2",
+          "jp": "けさ は なにも たべませんでした。",
+          "en": "This morning I didn't eat anything.",
+          "kind": "sentence",
+          "alt": [
+            "けさ なにも たべませんでした。"
+          ],
+          "asr": [
+            "今朝は何も食べませんでした",
+            "今朝何も食べませんでした"
+          ]
+        },
+        {
+          "id": "s.c10.s09.3",
+          "jp": "せんしゅう てがみ を かきました か。",
+          "en": "Did you write a letter last week?",
+          "kind": "sentence",
+          "asr": [
+            "先週手紙を書きましたか"
+          ]
+        },
+        {
+          "id": "s.c10.s09.4",
+          "jp": "いいえ、 かきませんでした。",
+          "en": "No, I didn't write one.",
+          "kind": "sentence",
+          "asr": [
+            "いいえ書きませんでした"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c10.s10",
+      "title": "How was yesterday?",
+      "goal": "You'll be able to chat about what you did and didn't do.",
+      "items": [
+        {
+          "id": "s.c10.s10.1",
+          "jp": "きのう えいが を みました か。",
+          "en": "Did you see a movie yesterday?",
+          "kind": "sentence",
+          "asr": [
+            "昨日映画を見ましたか"
+          ]
+        },
+        {
+          "id": "s.c10.s10.2",
+          "jp": "はい、 みました よ。",
+          "en": "Yes, I did!",
+          "kind": "sentence",
+          "asr": [
+            "はい見ましたよ"
+          ]
+        },
+        {
+          "id": "s.c10.s10.3",
+          "jp": "だれ と みました か。",
+          "en": "Who did you see it with?",
+          "kind": "sentence",
+          "asr": [
+            "誰と見ましたか"
+          ]
+        },
+        {
+          "id": "s.c10.s10.4",
+          "jp": "ともだち と みました。",
+          "en": "I saw it with a friend.",
+          "kind": "sentence",
+          "asr": [
+            "友達と見ました"
+          ]
+        },
+        {
+          "id": "s.c10.s10.5",
+          "jp": "わたし は うち に かえりました。",
+          "en": "I went home.",
+          "kind": "sentence",
+          "alt": [
+            "わたし は うち へ かえりました。"
+          ],
+          "asr": [
+            "私は家に帰りました",
+            "私はうちに帰りました"
+          ]
+        },
+        {
+          "id": "s.c10.s10.6",
+          "jp": "ぜんぜん べんきょう しませんでした。",
+          "en": "I didn't study at all.",
+          "kind": "sentence",
+          "alt": [
+            "ぜんぜん べんきょうしませんでした。"
+          ],
+          "asr": [
+            "全然勉強しませんでした"
+          ]
+        }
+      ]
+    }
+  ]
+}

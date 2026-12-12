@@ -1,0 +1,148 @@
+{
+  "id": "c13",
+  "n": 13,
+  "title": "Having and Existing",
+  "jpTitle": "あります と います",
+  "summary": "Say what there is and what you have: あります for things, います for people and animals, もっています for owning, plus counting things and people.",
+  "sessions": [
+    {
+      "id": "c13.s01",
+      "title": "There is, I have",
+      "goal": "You'll be able to say there is something, or that you have it.",
+      "teach": "Japanese has two verbs for 'there is'. あります is for things that don't move on their own: books, cars, money, time.\n\nThe thing takes が: くるま が あります.\n\nJapanese doesn't need 'I', so くるま が あります means 'there's a car' or, when talking about yourself, 'I have a car'. Context decides.",
+      "items": [
+        { "id": "w.arimasu", "jp": "あります", "en": "there is; I have (things)", "kind": "word", "hint": "For objects, plants and ideas.", "asr": ["あります", "有ります"] },
+        { "id": "w.c13.kuruma", "jp": "くるま", "en": "car", "kind": "word", "asr": ["車"] },
+        { "id": "w.c13.okane", "jp": "おかね", "en": "money", "kind": "word", "asr": ["お金"] },
+        { "id": "w.c13.jikan", "jp": "じかん", "en": "time", "kind": "word", "asr": ["時間"] },
+        { "id": "s.c13.s01.1", "jp": "くるま が あります。", "en": "I have a car.", "kind": "sentence", "hint": "Also: there's a car.", "asr": ["車があります"] },
+        { "id": "s.c13.s01.2", "jp": "じかん が あります か。", "en": "Do you have time?", "kind": "sentence", "alt": ["じかん ある？"], "asr": ["時間がありますか", "時間ある"] }
+      ]
+    },
+    {
+      "id": "c13.s02",
+      "title": "People and animals",
+      "goal": "You'll be able to say there is a person or animal, or that you have a pet or a friend.",
+      "teach": "います is for living things that move on their own: people and animals.\n\nいぬ が います: there's a dog, or I have a dog.\nともだち が います: I have a friend.\n\nRule of thumb: if it can walk away, use います. Everything else (including plants) uses あります.",
+      "items": [
+        { "id": "w.imasu", "jp": "います", "en": "there is; I have (people, animals)", "kind": "word", "hint": "If it can walk away, use います.", "asr": ["います", "居ます"] },
+        { "id": "w.c13.inu", "jp": "いぬ", "en": "dog", "kind": "word", "asr": ["犬"] },
+        { "id": "w.c13.neko", "jp": "ねこ", "en": "cat", "kind": "word", "asr": ["猫"] },
+        { "id": "w.c13.tomodachi", "jp": "ともだち", "en": "friend", "kind": "word", "asr": ["友達"] },
+        { "id": "s.c13.s02.1", "jp": "ねこ が います。", "en": "I have a cat.", "kind": "sentence", "hint": "Also: there's a cat.", "asr": ["猫がいます"] },
+        { "id": "s.c13.s02.2", "jp": "にほんじん の ともだち が います。", "en": "I have a Japanese friend.", "kind": "sentence", "asr": ["日本人の友達がいます"] }
+      ]
+    },
+    {
+      "id": "c13.s03",
+      "title": "Where things are",
+      "goal": "You'll be able to say where something or someone is.",
+      "teach": "Mark WHERE something is with に: place に thing が あります.\n\nつくえ の うえ に ほん が あります: there's a book on the desk. (Lit. desk's top, at, book, exists.)\n\nTo talk about a thing you already mentioned, flip it and use は: ほん は つくえ の うえ に あります (the book is on the desk).",
+      "items": [
+        { "id": "w.c13.ue", "jp": "うえ", "en": "on top, above", "kind": "word", "asr": ["上"] },
+        { "id": "w.c13.shita", "jp": "した", "en": "under, below", "kind": "word", "asr": ["下"] },
+        { "id": "w.c13.naka", "jp": "なか", "en": "inside", "kind": "word", "asr": ["中"] },
+        { "id": "s.c13.s03.1", "jp": "つくえ の うえ に ほん が あります。", "en": "There's a book on the desk.", "kind": "sentence", "asr": ["机の上に本があります"] },
+        { "id": "s.c13.s03.2", "jp": "こうえん に いぬ が います。", "en": "There's a dog in the park.", "kind": "sentence", "asr": ["公園に犬がいます"] },
+        { "id": "s.c13.s03.3", "jp": "トイレ は どこ に あります か。", "en": "Where is the toilet?", "kind": "sentence", "alt": ["トイレ は どこ です か。"], "asr": ["トイレはどこにありますか", "トイレはどこですか"] }
+      ]
+    },
+    {
+      "id": "c13.s04",
+      "title": "I don't have",
+      "goal": "You'll be able to say you don't have something, or that something isn't there.",
+      "teach": "Negative: あります → ありません, います → いません.\n\nおかね が ありません: I don't have money.\nきょうだい が いません: I don't have siblings.\n\nIn the negative, Japanese often swaps が for は: くるま は ありません. Both are correct; は adds a feel of 'as for a car, no'.",
+      "items": [
+        { "id": "g.arimasen", "jp": "ありません", "en": "there isn't; I don't have (things)", "kind": "word", "asr": ["ありません", "有りません"] },
+        { "id": "g.imasen", "jp": "いません", "en": "there isn't; I don't have (people, animals)", "kind": "word", "asr": ["いません", "居ません"] },
+        { "id": "w.c13.kyoudai", "jp": "きょうだい", "en": "siblings", "kind": "word", "asr": ["兄弟"] },
+        { "id": "s.c13.s04.1", "jp": "くるま が ありません。", "en": "I don't have a car.", "kind": "sentence", "alt": ["くるま は ありません。"], "asr": ["車がありません", "車はありません"] },
+        { "id": "s.c13.s04.2", "jp": "きょうだい が いません。", "en": "I don't have any siblings.", "kind": "sentence", "alt": ["きょうだい は いません。"], "asr": ["兄弟がいません", "兄弟はいません"] },
+        { "id": "s.c13.s04.3", "jp": "いま じかん が ありません。", "en": "I don't have time now.", "kind": "sentence", "alt": ["いま じかん は ありません。"], "asr": ["今時間がありません", "今時間はありません"] }
+      ]
+    },
+    {
+      "id": "c13.s05",
+      "title": "I own it",
+      "goal": "You'll be able to say you own or carry something with もっています.",
+      "teach": "もっています means 'I have' in the sense of owning or carrying. It comes from もつ (to hold). The thing takes を: かさ を もっています (I have an umbrella).\n\nくるま が あります and くるま を もっています both mean 'I have a car'. もっています stresses ownership.\n\nDon't use it for people or pets: say いぬ が います.",
+      "items": [
+        { "id": "w.c13.motsu", "jp": "もつ", "en": "to hold, to carry", "kind": "word", "asr": ["持つ"] },
+        { "id": "g.motteimasu", "jp": "もっています", "en": "I have, I own", "kind": "word", "alt": ["もってる"], "hint": "Thing を もっています.", "asr": ["持っています", "持ってる"] },
+        { "id": "w.c13.kasa", "jp": "かさ", "en": "umbrella", "kind": "word", "asr": ["傘"] },
+        { "id": "s.c13.s05.1", "jp": "くるま を もっています。", "en": "I have a car.", "kind": "sentence", "alt": ["くるま が あります。"], "asr": ["車を持っています", "車があります"] },
+        { "id": "s.c13.s05.2", "jp": "かさ を もっています か。", "en": "Do you have an umbrella?", "kind": "sentence", "alt": ["かさ もってる？"], "asr": ["傘を持っていますか", "傘持ってる"] },
+        { "id": "s.c13.s05.3", "jp": "パスポート を もっていません。", "en": "I don't have my passport.", "kind": "sentence", "asr": ["パスポートを持っていません"] }
+      ]
+    },
+    {
+      "id": "c13.s06",
+      "title": "I had, I did have",
+      "goal": "You'll be able to say what you had in the past, with or without emphasis.",
+      "teach": "Past: あります → ありました, います → いました, もっています → もっていました.\n\nむかし くるま が ありました: I had a car before.\n\nWhat about 'I DID have a car'? English uses 'did' for emphasis. Japanese uses the same past form and adds よ (I'm telling you) or んです (explaining): くるま は ありました よ.",
+      "items": [
+        { "id": "g.arimashita", "jp": "ありました", "en": "there was; I had (things)", "kind": "word", "asr": ["ありました", "有りました"] },
+        { "id": "g.imashita", "jp": "いました", "en": "there was; I had (people, animals)", "kind": "word", "asr": ["いました", "居ました"] },
+        { "id": "g.motteimashita", "jp": "もっていました", "en": "I had, I owned", "kind": "word", "alt": ["もってた"], "asr": ["持っていました", "持ってた"] },
+        { "id": "w.c13.mukashi", "jp": "むかし", "en": "long ago, in the past", "kind": "word", "asr": ["昔"] },
+        { "id": "s.c13.s06.1", "jp": "むかし くるま が ありました。", "en": "I had a car before.", "kind": "sentence", "alt": ["むかし くるま を もっていました。"], "asr": ["昔車がありました", "昔車を持っていました"] },
+        { "id": "s.c13.s06.2", "jp": "くるま は ありました よ。", "en": "I did have a car!", "kind": "sentence", "alt": ["くるま が ありました よ。"], "hint": "よ adds the emphasis English gets from 'did'.", "asr": ["車はありましたよ", "車がありましたよ"] }
+      ]
+    },
+    {
+      "id": "c13.s07",
+      "title": "I will have",
+      "goal": "You'll be able to say you will have, or plan to have, something.",
+      "teach": "Japanese has no separate future tense. The present form covers it: あした じかん が あります (I'll have time tomorrow).\n\nFor 'I'm going to have (own)', use つもり with the plain form もつ: くるま を もつ つもり です (I plan to have a car).\n\n'I won't have' is simply ありません: こんばん は じかん が ありません.",
+      "items": [
+        { "id": "w.c13.rainen", "jp": "らいねん", "en": "next year", "kind": "word", "asr": ["来年"] },
+        { "id": "g.motsutsumori", "jp": "もつ つもり です", "en": "I plan to have", "kind": "phrase", "asr": ["持つつもりです"] },
+        { "id": "s.c13.s07.1", "jp": "あした じかん が あります。", "en": "I'll have time tomorrow.", "kind": "sentence", "alt": ["あした は じかん が あります。"], "asr": ["明日時間があります", "明日は時間があります"] },
+        { "id": "s.c13.s07.2", "jp": "らいねん くるま を もつ つもり です。", "en": "I'm going to have a car next year.", "kind": "sentence", "asr": ["来年車を持つつもりです"] },
+        { "id": "s.c13.s07.3", "jp": "こんばん は じかん が ありません。", "en": "I won't have time tonight.", "kind": "sentence", "asr": ["今晩は時間がありません"] }
+      ]
+    },
+    {
+      "id": "c13.s08",
+      "title": "Counting things",
+      "goal": "You'll be able to count things from one to ten and order more than one.",
+      "teach": "To count things, Japanese uses the つ series: ひとつ, ふたつ, みっつ, よっつ, いつつ, むっつ, ななつ, やっつ, ここのつ, and とお (ten, no つ!).\n\nThe number goes after the thing and its particle, right before the verb: りんご が みっつ あります (there are three apples).\n\nIn shops: これ を ふたつ ください (two of these, please).",
+      "items": [
+        { "id": "w.c13.hitotsu", "jp": "ひとつ", "en": "one (thing)", "kind": "word", "asr": ["一つ", "ひとつ"] },
+        { "id": "w.c13.futatsu", "jp": "ふたつ", "en": "two (things)", "kind": "word", "asr": ["二つ", "ふたつ"] },
+        { "id": "w.c13.mittsu", "jp": "みっつ", "en": "three (things)", "kind": "word", "asr": ["三つ", "みっつ"] },
+        { "id": "w.c13.too", "jp": "とお", "en": "ten (things)", "kind": "word", "hint": "The only one without つ.", "asr": ["十", "とお"] },
+        { "id": "s.c13.s08.1", "jp": "りんご が みっつ あります。", "en": "There are three apples.", "kind": "sentence", "asr": ["りんごが三つあります"] },
+        { "id": "s.c13.s08.2", "jp": "これ を ふたつ ください。", "en": "Two of these, please.", "kind": "sentence", "asr": ["これを二つください"] }
+      ]
+    },
+    {
+      "id": "c13.s09",
+      "title": "Counting people",
+      "goal": "You'll be able to count people and say how many are in your family.",
+      "teach": "People have their own counter: ひとり (1 person), ふたり (2 people), then number plus にん: さんにん, よにん (4, never しにん), ごにん.\n\nかぞく は よにん です: there are four of us in my family.\nきょうだい が ふたり います: I have two siblings.\n\nひとり also means 'alone': ひとり です (it's just me).",
+      "items": [
+        { "id": "w.c13.hitori", "jp": "ひとり", "en": "one person; alone", "kind": "word", "asr": ["一人", "ひとり"] },
+        { "id": "w.c13.futari", "jp": "ふたり", "en": "two people", "kind": "word", "asr": ["二人", "ふたり"] },
+        { "id": "w.c13.sannin", "jp": "さんにん", "en": "three people", "kind": "word", "asr": ["三人"] },
+        { "id": "s.c13.s09.1", "jp": "きょうだい が ふたり います。", "en": "I have two siblings.", "kind": "sentence", "asr": ["兄弟が二人います"] },
+        { "id": "s.c13.s09.2", "jp": "かぞく は よにん です。", "en": "There are four people in my family.", "kind": "sentence", "asr": ["家族は四人です"] },
+        { "id": "s.c13.s09.3", "jp": "ひとり です。", "en": "It's just me.", "kind": "sentence", "hint": "Handy at restaurants: a table for one.", "asr": ["一人です"] }
+      ]
+    },
+    {
+      "id": "c13.s10",
+      "title": "Pets, cars and bags",
+      "goal": "You'll be able to chat about what you have and had.",
+      "teach": "A short chat about what people have. Notice the switch between あります (things) and います (animals), and how よ adds emphasis.\n\nでも means 'but' at the start of a sentence. なに means 'what'.",
+      "items": [
+        { "id": "s.c13.s10.1", "jp": "ペット が います か。", "en": "Do you have a pet?", "kind": "sentence", "alt": ["ペット いる？"], "asr": ["ペットがいますか", "ペットいる"] },
+        { "id": "s.c13.s10.2", "jp": "はい いぬ が います。", "en": "Yes, I have a dog.", "kind": "sentence", "asr": ["はい犬がいます", "はい、犬がいます"] },
+        { "id": "s.c13.s10.3", "jp": "くるま は あります か。", "en": "Do you have a car?", "kind": "sentence", "alt": ["くるま が あります か。", "くるま を もっています か。"], "asr": ["車はありますか", "車がありますか", "車を持っていますか"] },
+        { "id": "s.c13.s10.4", "jp": "いいえ ありません。", "en": "No, I don't.", "kind": "sentence", "asr": ["いいえありません", "いいえ、ありません"] },
+        { "id": "s.c13.s10.5", "jp": "でも むかし は もっていました よ。", "en": "But I did have one before!", "kind": "sentence", "alt": ["でも むかし は ありました よ。"], "asr": ["でも昔は持っていましたよ", "でも昔はありましたよ"] },
+        { "id": "s.c13.s10.6", "jp": "かばん の なか に なに が あります か。", "en": "What's in your bag?", "kind": "sentence", "asr": ["かばんの中に何がありますか"] }
+      ]
+    }
+  ]
+}
