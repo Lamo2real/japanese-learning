@@ -12,8 +12,33 @@ function jaVoice(): SpeechSynthesisVoice | undefined {
 
 export const canSpeak = () => typeof speechSynthesis !== 'undefined'
 
+/** Where to add a Japanese voice on this device, for the hint shown when there is none. */
+function voiceHelp() {
+  const ua = navigator.userAgent
+  if (/Windows/.test(ua)) return 'Windows Settings › Time & language › Speech › Add voices › Japanese, then restart the app.'
+  if (/Mac OS X/.test(ua) && !/iPhone|iPad/.test(ua)) return 'System Settings › Accessibility › Spoken Content › System voice › Manage voices › Japanese.'
+  if (/Android/.test(ua)) return 'Settings › Text-to-speech › install Japanese voice data.'
+  return 'Add a Japanese voice in your device settings.'
+}
+
+let hinted = false
+function noVoiceHint() {
+  if (hinted) return
+  hinted = true
+  const el = document.createElement('div')
+  el.className = 'toast glass strong'
+  el.setAttribute('role', 'status')
+  el.innerHTML = '<b>No Japanese voice on this device</b><span></span><button class="btn btn-ghost">OK</button>'
+  el.querySelector('span')!.textContent = voiceHelp()
+  el.querySelector('button')!.onclick = () => el.remove()
+  document.body.appendChild(el)
+  setTimeout(() => el.remove(), 15000)
+}
+
 export function say(jp: string, slow = false) {
-  if (!canSpeak()) return
+  if (!canSpeak()) return noVoiceHint()
+  // Voices load late on some browsers; only call it missing once the list has arrived.
+  if (speechSynthesis.getVoices().length && !jaVoice()) return noVoiceHint()
   speechSynthesis.cancel()
   const u = new SpeechSynthesisUtterance(display(jp))
   u.lang = 'ja-JP'
