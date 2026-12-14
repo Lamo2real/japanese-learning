@@ -4,6 +4,7 @@ import { api, localDay, type SessionResult } from '../api'
 import { navigate, type Ctx } from '../App'
 import { PASS } from '../unlock'
 import { burst } from '../components/Sakura'
+import { centerOf, playFx, PLUM_RIBBON, SAKURA } from '../pixelfx/stage'
 import { CHAPTERS, ITEMS } from '../content'
 import { buildChapterTest, buildLesson, buildReview, display, exItems, romaji, type Ex, type Plan } from '../engine'
 import { chime, say } from '../speech'
@@ -39,6 +40,7 @@ export default function Player({ ctx, route }: { ctx: Ctx; route: string }) {
   const [score, setScore] = useState({ correct: 0, total: 0 })
   const [result, setResult] = useState<SessionResult | null>(null)
   const [saveError, setSaveError] = useState('')
+  const run = useRef(0) // right answers in a row
   const itemResults = useRef(new Map<string, boolean>())
   const retried = useRef(new Set<Ex>())
   const started = useRef(Date.now())
@@ -78,6 +80,14 @@ export default function Player({ ctx, route }: { ctx: Ctx; route: string }) {
   const answer = (ok: boolean, opts: { skip?: boolean } = {}) => {
     if (current.t === 'intro') return next()
     chime(ok ? 'right' : 'wrong')
+    run.current = ok && !opts.skip ? run.current + 1 : 0
+    if (ok && !opts.skip) {
+      const card = document.querySelector('.player .card')
+      const [x, y] = centerOf(card, -40)
+      // the streak banner sits on the card's top edge so it never covers the kana
+      if ([3, 5, 10, 15, 20].includes(run.current)) playFx('combo', x, Math.max(60, (card?.getBoundingClientRect().top ?? 100) - 10), { palette: SAKURA, count: run.current, label: 'STREAK' })
+      else playFx('collect', x, y, { palette: SAKURA, seed: run.current })
+    }
     if (!opts.skip) {
       for (const it of exItems(current)) {
         const prev = itemResults.current.get(it.id)
@@ -139,7 +149,7 @@ function Top({ progress, label }: { progress: number; label?: string }) {
   return (
     <div className="topbar">
       <button className="icon-btn" onClick={() => navigate('/')} aria-label="Leave this lesson"><X size={22} /></button>
-      <div className="bar" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${progress}%` }} /></div>
+      <div className="bar" role="progressbar" aria-valuenow={Math.round(progress)} aria-valuemin={0} aria-valuemax={100}><i style={{ transform: `scaleX(${progress / 100})` }} /></div>
       {label && <span className="phase">{label}</span>}
     </div>
   )
@@ -155,7 +165,7 @@ function Sheet({ fb, onNext }: { fb: Feedback; onNext: () => void }) {
   return (
     <div className={`sheet glass ${fb.ok ? 'good' : 'bad'}`} role="alert">
       <h3>{fb.ok ? <CheckCircle2 aria-hidden="true" /> : <XCircle aria-hidden="true" />}
-        {fb.skip ? 'Skipped, no problem' : fb.ok ? pick(['Nice!', 'Correct!', 'すばらしい!', 'Great memory!']) : 'Not quite'}</h3>
+        {fb.skip ? 'Skipped, no problem' : fb.ok ? pick(['Nice', 'Correct', 'すばらしい', 'Great memory']) : 'Not quite'}</h3>
       {item && (
         <div className="row spread">
           <div>
@@ -187,17 +197,22 @@ function Result({ plan, score, result, error, retry }: { plan: Plan; score: { co
         clearInterval(id)
         const r = ring.current?.getBoundingClientRect()
         if (r && grade >= 6) burst(r.left + r.width / 2, r.top + r.height / 2)
+        const [x, y] = centerOf(ring.current)
+        const chapterPassed = plan.kind === 'chapter_test' && grade >= PASS
+        if (grade >= PASS) playFx('banner', x, y + (ring.current?.offsetHeight ?? 0) / 2 + 24, { ribbon: PLUM_RIBBON, text: chapterPassed ? 'CHAPTER CLEAR' : grade >= 9 ? 'PERFECT' : 'SESSION CLEAR' })
+        if (chapterPassed || grade >= 9) { playFx('firework', x - 140, y + 60, { palette: SAKURA.slice(1), seed: 2 }); playFx('firework', x + 150, y + 90, { palette: SAKURA.slice(1), seed: 5 }) }
+        else if (grade >= PASS) playFx('confetti', x, y + 40, { seed: grade })
       }
     }, 90)
     return () => clearInterval(id)
-  }, [grade])
-  const headline = !result ? 'Saving…' : grade >= 9 ? 'Outstanding!' : grade >= PASS ? 'Well done!' : grade >= 5 ? 'Good effort' : 'Every try builds memory'
+  }, [grade, plan.kind])
+  const headline = !result ? 'Saving…' : grade >= 9 ? 'Outstanding' : grade >= PASS ? 'Well done' : grade >= 5 ? 'Good effort' : 'Every try builds memory'
   const failedChapter = result && plan.kind === 'chapter_test' && grade < PASS
   return (
     <div className="player">
       <div />
       <div className="result glass strong">
-        <div className="grade-ring" ref={ring}><b className="num">{result ? shown : '·'}</b><span>out of 10</span></div>
+        <div className={`grade-ring ${result && shown >= grade ? 'stamped' : ''}`} ref={ring}><b className="num">{result ? shown : '·'}</b><span>out of 10</span></div>
         <h2>{headline}</h2>
         <p className="muted num">{score.correct} of {score.total} right in the {plan.kind === 'lesson' ? 'quick test' : 'test'}.</p>
         {result && (

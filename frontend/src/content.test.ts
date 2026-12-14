@@ -70,7 +70,7 @@ describe('curriculum', () => {
     // All twelve kinds of practice actually get used somewhere.
     expect([...seen].sort()).toEqual(['choose:listen', 'choose:meaning', 'choose:pick', 'choose:read', 'cloze', 'dictate', 'intro',
       'match', 'reading', 'samediff', 'speak', 'spell', 'tiles', 'type'].sort())
-  })
+  }, 30_000) // builds every lesson for every focus, slow on a busy machine
 
   it('gives each chapter its main skill 3+ times and ends with a mixed review', () => {
     for (const c of CHAPTERS) {

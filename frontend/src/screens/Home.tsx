@@ -48,7 +48,7 @@ export default function Home({ ctx }: { ctx: Ctx }) {
           </button>
         </section>
       ) : (
-        <section className="next glass"><h2>You finished every chapter. すごい!</h2><p className="muted">Keep your memory fresh with reviews and speaking practice.</p></section>
+        <section className="next glass"><h2>You finished every chapter. すごい</h2><p className="muted">Keep your memory fresh with reviews and speaking practice.</p></section>
       )}
 
       {p.due.length > 0 && (
