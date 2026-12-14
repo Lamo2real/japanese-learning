@@ -399,3 +399,9 @@ p { margin: 0; text-wrap: pretty; }
 /* the path's chapters arrive as one short wave on load */
 .chapter { animation: rise 0.5s var(--ease) backwards; }
 .chapter:nth-child(2) { animation-delay: 50ms; } .chapter:nth-child(3) { animation-delay: 100ms; } .chapter:nth-child(n+4) { animation-delay: 150ms; }
+
+/* one-off notices (e.g. no Japanese voice) */
+.toast { position: fixed; left: 0; right: 0; margin: 0 auto; top: max(16px, env(safe-area-inset-top)); z-index: 70; width: min(92vw, 440px);
+  padding: 16px 20px; border-radius: 16px; display: grid; gap: 8px; animation: rise 0.4s var(--ease); }
+.toast span { color: var(--text-2); line-height: 1.5; }
+.toast button { justify-self: end; min-height: 40px; padding: 0 16px; }
