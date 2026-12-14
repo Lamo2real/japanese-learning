@@ -7,6 +7,7 @@ import { CHAPTERS, SCENARIOS, type Scenario } from '../content'
 import { display, romaji, speechMatches } from '../engine'
 import { canListen, chime, listen, say } from '../speech'
 import { burst } from '../components/Sakura'
+import { playFx, PLUM_RIBBON } from '../pixelfx/stage'
 
 export default function Speak({ ctx, path }: { ctx: Ctx; path: string }) {
   const id = path.split('/')[2]
@@ -65,7 +66,7 @@ function RolePlay({ sc, ctx }: { sc: Scenario; ctx: Ctx }) {
     api<SessionResult>('/api/sessions', {
       method: 'POST',
       body: JSON.stringify({ id: saveId.current, lesson: sc.id, kind: 'speaking', correct, total: Math.max(1, results.length), seconds: Math.round((Date.now() - started.current) / 1000), local_day: localDay(), items: [] }),
-    }).then((r) => { setFinal(r); chime('finish'); if (r.grade >= 7) burst(innerWidth / 2, innerHeight / 3); ctx.reload().catch(() => {}) })
+    }).then((r) => { setFinal(r); chime('finish'); if (r.grade >= 7) { burst(innerWidth / 2, innerHeight / 3); playFx('banner', innerWidth / 2, innerHeight / 2, { ribbon: PLUM_RIBBON, text: 'WELL SPOKEN' }) } ctx.reload().catch(() => {}) })
       .catch((e) => setSaveError(e instanceof Error ? e.message : 'Could not save.'))
   }
 

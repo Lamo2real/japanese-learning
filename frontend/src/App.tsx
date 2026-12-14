@@ -1,5 +1,6 @@
 import { BarChart3, BookOpen, Map, Mic, Settings as SettingsIcon } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { api, ApiError, DEFAULT_SETTINGS, refresh, type Me, type Progress, type Settings } from './api'
 import Sakura from './components/Sakura'
 import { setRate, setSounds } from './speech'
@@ -20,7 +21,12 @@ export function navigate(to: string) {
 function usePath() {
   const [path, setPath] = useState(location.pathname)
   useEffect(() => {
-    const on = () => setPath(location.pathname)
+    // Screens cross-fade with the View Transitions API where the browser has it.
+    const on = () => {
+      const go = () => flushSync(() => setPath(location.pathname))
+      if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(go)
+      else go()
+    }
     addEventListener('popstate', on)
     return () => removeEventListener('popstate', on)
   }, [])
