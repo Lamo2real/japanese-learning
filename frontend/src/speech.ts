@@ -36,17 +36,35 @@ function noVoiceHint() {
   setTimeout(() => el.remove(), 15000)
 }
 
-let clip: HTMLAudioElement | null = null
+let clip: { el: HTMLAudioElement; gain: GainNode } | null = null
+
+/** One shared AudioContext for voice and UI sounds. It stays awake, so Windows never clips the start of a sound. */
+function out() {
+  ctx ??= new AudioContext()
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {})
+  return ctx
+}
 
 /** Plays the recorded file for this text; falls back to the device voice when there is none. */
 export function say(jp: string, slow = false) {
-  clip?.pause()
+  const c = out()
+  if (clip) { // fade the previous clip out instead of cutting it off mid-sound
+    const { el, gain } = clip
+    gain.gain.setTargetAtTime(0, c.currentTime, 0.02)
+    setTimeout(() => el.pause(), 120)
+  }
   if (canSpeak()) speechSynthesis.cancel()
-  clip = new Audio(`/audio/${audioKey(jp)}.mp3`)
-  clip.playbackRate = (slow ? rate * 0.7 : rate) / 0.85 // files are recorded at the default 0.85 pace
-  clip.preservesPitch = true
+  const el = new Audio(`/audio/${audioKey(jp)}.mp3`)
+  el.preload = 'auto'
+  el.playbackRate = (slow ? rate * 0.7 : rate) / 0.85 // files are recorded at the default 0.85 pace
+  el.preservesPitch = true
+  const gain = c.createGain()
+  gain.gain.setValueAtTime(0, c.currentTime)
+  gain.gain.linearRampToValueAtTime(1, c.currentTime + 0.025) // a soft start, no click
+  c.createMediaElementSource(el).connect(gain).connect(c.destination)
+  clip = { el, gain }
   // Only a file that cannot load falls back. Blocked autoplay (no tap yet) and a play cut short by the next one stay quiet.
-  clip.play().catch((e: DOMException) => { if (e.name === 'NotSupportedError') deviceSay(jp, slow) })
+  el.play().catch((e: DOMException) => { if (e.name === 'NotSupportedError') deviceSay(jp, slow) })
 }
 
 function deviceSay(jp: string, slow: boolean) {
@@ -94,7 +112,7 @@ let soundsOn = true
 export const setSounds = (on: boolean) => { soundsOn = on }
 
 function tone(freq: number, at: number, dur: number, gain = 0.08, type: OscillatorType = 'sine', slideTo?: number) {
-  ctx ??= new AudioContext()
+  const ctx = out()
   const o = ctx.createOscillator()
   const g = ctx.createGain()
   o.type = type
