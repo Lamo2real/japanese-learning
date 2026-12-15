@@ -37,6 +37,8 @@ function noVoiceHint() {
 }
 
 let clip: { el: HTMLAudioElement; gain: GainNode } | null = null
+let last = { jp: '', at: 0 }
+const files = new Map<string, Promise<string | null>>() // text -> blob URL of the whole file, or null if there is none
 
 /** One shared AudioContext for voice and UI sounds. It stays awake, so Windows never clips the start of a sound. */
 function out() {
@@ -45,26 +47,47 @@ function out() {
   return ctx
 }
 
+/** Downloads the whole recording once, so playback never waits on the network mid-word. */
+function load(jp: string) {
+  let f = files.get(jp)
+  if (!f) {
+    f = fetch(`/audio/${audioKey(jp)}.mp3`)
+      .then((r) => (r.ok ? r.blob() : null))
+      .then((b) => (b && b.size ? URL.createObjectURL(b) : null))
+      .catch(() => null)
+    files.set(jp, f)
+  }
+  return f
+}
+
 /** Plays the recorded file for this text; falls back to the device voice when there is none. */
 export function say(jp: string, slow = false) {
+  const now = performance.now()
+  // Screens and taps can ask for the same word twice in a row; restarting it would chop it mid-sound.
+  if (jp === last.jp && now - last.at < 600 && clip && !clip.el.ended) return
+  last = { jp, at: now }
   const c = out()
   if (clip) { // fade the previous clip out instead of cutting it off mid-sound
     const { el, gain } = clip
     gain.gain.setTargetAtTime(0, c.currentTime, 0.02)
     setTimeout(() => el.pause(), 120)
+    clip = null
   }
   if (canSpeak()) speechSynthesis.cancel()
-  const el = new Audio(`/audio/${audioKey(jp)}.mp3`)
-  el.preload = 'auto'
-  el.playbackRate = (slow ? rate * 0.7 : rate) / 0.85 // files are recorded at the default 0.85 pace
-  el.preservesPitch = true
+  const el = new Audio()
   const gain = c.createGain()
-  gain.gain.setValueAtTime(0, c.currentTime)
-  gain.gain.linearRampToValueAtTime(1, c.currentTime + 0.025) // a soft start, no click
   c.createMediaElementSource(el).connect(gain).connect(c.destination)
   clip = { el, gain }
-  // Only a file that cannot load falls back. Blocked autoplay (no tap yet) and a play cut short by the next one stay quiet.
-  el.play().catch((e: DOMException) => { if (e.name === 'NotSupportedError') deviceSay(jp, slow) })
+  load(jp).then((url) => {
+    if (clip?.el !== el) return // a newer sound took over while this one loaded
+    if (!url) return deviceSay(jp, slow)
+    el.src = url
+    el.playbackRate = (slow ? rate * 0.7 : rate) / 0.85 // files are recorded at the default 0.85 pace
+    el.preservesPitch = true
+    gain.gain.setValueAtTime(0, c.currentTime)
+    gain.gain.linearRampToValueAtTime(1, c.currentTime + 0.025) // a soft start, no click
+    el.play().catch(() => {}) // blocked autoplay (no tap yet) stays quiet
+  })
 }
 
 function deviceSay(jp: string, slow: boolean) {
