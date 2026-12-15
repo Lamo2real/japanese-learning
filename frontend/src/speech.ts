@@ -1,5 +1,6 @@
 // Text-to-speech (device voices), speech recognition (where the browser has it) and small UI sounds.
 import { display } from './engine'
+import { audioKey } from './speechTexts'
 
 let rate = 0.85
 export const setRate = (r: number) => { rate = r }
@@ -35,7 +36,20 @@ function noVoiceHint() {
   setTimeout(() => el.remove(), 15000)
 }
 
+let clip: HTMLAudioElement | null = null
+
+/** Plays the recorded file for this text; falls back to the device voice when there is none. */
 export function say(jp: string, slow = false) {
+  clip?.pause()
+  if (canSpeak()) speechSynthesis.cancel()
+  clip = new Audio(`/audio/${audioKey(jp)}.mp3`)
+  clip.playbackRate = (slow ? rate * 0.7 : rate) / 0.85 // files are recorded at the default 0.85 pace
+  clip.preservesPitch = true
+  // Only a file that cannot load falls back. Blocked autoplay (no tap yet) and a play cut short by the next one stay quiet.
+  clip.play().catch((e: DOMException) => { if (e.name === 'NotSupportedError') deviceSay(jp, slow) })
+}
+
+function deviceSay(jp: string, slow: boolean) {
   if (!canSpeak()) return noVoiceHint()
   // Voices load late on some browsers; only call it missing once the list has arrived.
   if (speechSynthesis.getVoices().length && !jaVoice()) return noVoiceHint()
