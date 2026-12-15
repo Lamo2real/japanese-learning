@@ -58,8 +58,11 @@ resource "aws_iam_role" "deploy" {
       Action    = "sts:AssumeRoleWithWebIdentity"
       Condition = {
         StringEquals = { "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com" }
-        # Only the main branch may deploy.
-        StringLike = { "token.actions.githubusercontent.com:sub" = "repo:${var.github_repo}:ref:refs/heads/main" }
+        # Only the main branch may deploy. GitHub may send the subject with immutable ids (owner@id/repo@id).
+        StringLike = { "token.actions.githubusercontent.com:sub" = [
+          "repo:${var.github_repo}:ref:refs/heads/main",
+          "repo:${split("/", var.github_repo)[0]}@*/${split("/", var.github_repo)[1]}@*:ref:refs/heads/main",
+        ] }
       }
     }]
   })
