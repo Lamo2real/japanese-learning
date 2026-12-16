@@ -1,3 +1,4 @@
+import os
 import re
 import time
 import uuid
@@ -58,6 +59,27 @@ class Register(Credentials):
     name: str = Field(min_length=1, max_length=40)
 
 
+def is_admin(email: str) -> bool:
+    return email in {e.strip().lower() for e in os.environ.get("ADMIN_EMAILS", "").split(",") if e.strip()}
+
+
+def create_user(email: str, name: str, password: str) -> str:
+    user_id = uuid.uuid4().hex
+    # Profile first, email link last: if the link write fails, the email stays free to retry.
+    # A profile nobody links to is harmless.
+    db.put({"pk": f"USER#{user_id}", "sk": "PROFILE", "email": email, "name": name.strip(),
+            "password": auth.hash_password(password), "created": int(time.time()),
+            "xp": 0, "streak": 0, "best_streak": 0, "settings": {}})
+    try:
+        db.put({"pk": f"EMAIL#{email}", "sk": "USER", "user_id": user_id},
+               ConditionExpression="attribute_not_exists(pk)")
+    except ClientError as e:
+        if e.response["Error"]["Code"] == "ConditionalCheckFailedException":
+            raise HTTPException(409, "That email already has an account.")
+        raise
+    return user_id
+
+
 def _login_response(response: Response, user_id: str, refresh: str) -> dict:
     response.set_cookie(COOKIE, refresh, max_age=auth.REFRESH_TTL, httponly=True, secure=True,
                         samesite="strict", path="/api/auth")
@@ -66,19 +88,10 @@ def _login_response(response: Response, user_id: str, refresh: str) -> dict:
 
 @app.post("/api/auth/register")
 def register(body: Register, response: Response):
-    user_id = uuid.uuid4().hex
-    # Profile first, email link last: if the link write fails, the email stays free to retry.
-    # A profile nobody links to is harmless.
-    db.put({"pk": f"USER#{user_id}", "sk": "PROFILE", "email": body.email, "name": body.name.strip(),
-            "password": auth.hash_password(body.password), "created": int(time.time()),
-            "xp": 0, "streak": 0, "best_streak": 0, "settings": {}})
-    try:
-        db.put({"pk": f"EMAIL#{body.email}", "sk": "USER", "user_id": user_id},
-               ConditionExpression="attribute_not_exists(pk)")
-    except ClientError as e:
-        if e.response["Error"]["Code"] == "ConditionalCheckFailedException":
-            raise HTTPException(409, "That email already has an account. Try logging in.")
-        raise
+    # With admins configured, accounts are invite-only: only an admin may sign themselves up.
+    if os.environ.get("ADMIN_EMAILS") and not is_admin(body.email):
+        raise HTTPException(403, "New accounts are added by the admin. Ask them to add you, then log in.")
+    user_id = create_user(body.email, body.name, body.password)
     return _login_response(response, user_id, auth.issue_refresh(user_id))
 
 
@@ -140,11 +153,16 @@ def _profile(user_id: str) -> dict:
 @app.get("/api/me")
 def me(user_id: str = Depends(current_user)):
     p = _profile(user_id)
-    return plain({k: p.get(k) for k in ("email", "name", "xp", "streak", "best_streak", "last_day", "settings")})
+    return plain({**{k: p.get(k) for k in ("email", "name", "xp", "streak", "best_streak", "last_day", "settings")},
+                  "admin": is_admin(p["email"])})
 
 
 @app.get("/api/progress")
 def progress(user_id: str = Depends(current_user)):
+    return progress_of(user_id)
+
+
+def progress_of(user_id: str) -> dict:
     lessons = db.query_prefix(f"USER#{user_id}", "LESSON#")
     hist = db.query_prefix(f"USER#{user_id}", "HIST#", newest=200)
     srs = db.query_prefix(f"USER#{user_id}", "SRS#")
@@ -224,6 +242,99 @@ def save_settings(body: Settings, user_id: str = Depends(current_user)):
     _profile(user_id)
     db.update(f"USER#{user_id}", "PROFILE", "SET settings = :s", {":s": dec(body.settings)})
     return {"ok": True}
+
+
+# ---------- admin ----------
+
+def current_admin(user_id: str = Depends(current_user)) -> str:
+    if not is_admin(_profile(user_id)["email"]):
+        raise HTTPException(403, "Admins only")
+    return user_id
+
+
+def _summary(p: dict) -> dict:
+    return plain({"id": p["pk"][5:], "email": p["email"], "name": p["name"], "created": p.get("created"),
+                  "xp": p.get("xp", 0), "streak": p.get("streak", 0), "last_day": p.get("last_day"),
+                  "admin": is_admin(p["email"])})
+
+
+class NewUser(Register):
+    pass
+
+
+class UserEdit(BaseModel):
+    name: str | None = Field(default=None, min_length=1, max_length=40)
+    email: str | None = Field(default=None, max_length=254)
+    password: str | None = Field(default=None, min_length=8, max_length=128)
+    xp: int | None = Field(default=None, ge=0, le=10_000_000)
+    streak: int | None = Field(default=None, ge=0, le=100_000)
+
+    @field_validator("email")
+    @classmethod
+    def norm_email(cls, v):
+        return None if v is None else Credentials.norm_email(v)
+
+
+@app.get("/api/admin/users")
+def admin_list(_: str = Depends(current_admin)):
+    return sorted((_summary(p) for p in db.profiles()), key=lambda u: u["email"])
+
+
+@app.post("/api/admin/users", status_code=201)
+def admin_create(body: NewUser, _: str = Depends(current_admin)):
+    return _summary(_profile(create_user(body.email, body.name, body.password)))
+
+
+@app.get("/api/admin/users/{user_id}")
+def admin_get(user_id: str, _: str = Depends(current_admin)):
+    return {**_summary(_user_or_404(user_id)), "progress": progress_of(user_id)}
+
+
+@app.patch("/api/admin/users/{user_id}")
+def admin_edit(user_id: str, body: UserEdit, admin_id: str = Depends(current_admin)):
+    p = _user_or_404(user_id)
+    if body.email and body.email != p["email"]:
+        if user_id == admin_id:
+            raise HTTPException(400, "Change your own email in the deploy settings, not here.")
+        try:  # claim the new address before letting go of the old one
+            db.put({"pk": f"EMAIL#{body.email}", "sk": "USER", "user_id": user_id}, ConditionExpression="attribute_not_exists(pk)")
+        except ClientError as e:
+            if e.response["Error"]["Code"] == "ConditionalCheckFailedException":
+                raise HTTPException(409, "That email already has an account.")
+            raise
+        db.delete(f"EMAIL#{p['email']}", "USER")
+    sets = {k: v for k, v in body.model_dump(exclude_none=True).items() if k != "password"}
+    if body.password:
+        sets["password"] = auth.hash_password(body.password)
+    if sets:
+        expr = "SET " + ", ".join(f"#{k} = :{k}" for k in sets)
+        db.update(f"USER#{user_id}", "PROFILE", expr, {f":{k}": v for k, v in sets.items()},
+                  ExpressionAttributeNames={f"#{k}": k for k in sets})
+    return _summary(_user_or_404(user_id))
+
+
+@app.delete("/api/admin/users/{user_id}/progress", status_code=204)
+def admin_reset(user_id: str, _: str = Depends(current_admin)):
+    _user_or_404(user_id)
+    for prefix in ("LESSON#", "SRS#", "HIST#", "DONE#"):
+        db.delete_all(f"USER#{user_id}", prefix)
+    db.update(f"USER#{user_id}", "PROFILE", "SET xp = :z, streak = :z, best_streak = :z REMOVE last_day", {":z": 0})
+
+
+@app.delete("/api/admin/users/{user_id}", status_code=204)
+def admin_delete(user_id: str, admin_id: str = Depends(current_admin)):
+    if user_id == admin_id:
+        raise HTTPException(400, "You can't delete your own account.")
+    p = _user_or_404(user_id)
+    db.delete(f"EMAIL#{p['email']}", "USER")  # first, so the address is free and nobody can log in
+    db.delete_all(f"USER#{user_id}")  # open sessions end at their next refresh: /api/me finds no profile
+
+
+def _user_or_404(user_id: str) -> dict:
+    p = db.get(f"USER#{user_id}", "PROFILE") if re.fullmatch(r"[0-9a-f]{32}", user_id) else None
+    if not p:
+        raise HTTPException(404, "No such learner")
+    return p
 
 
 @app.get("/api/health")

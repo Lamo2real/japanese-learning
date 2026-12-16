@@ -74,6 +74,8 @@ resource "aws_lambda_function" "api" {
       TABLE_NAME = aws_dynamodb_table.main.name
       # shortcut: secret lives in Lambda env (encrypted at rest, also in tf state); move to SSM if more people get console access.
       JWT_SECRET = random_password.jwt.result
+      # Who may manage learners; with any set, sign-up is closed to everyone else.
+      ADMIN_EMAILS = var.admin_emails
     }
   }
   depends_on = [aws_cloudwatch_log_group.api]

@@ -139,3 +139,37 @@ def test_streak():
     assert learning.streak_update("2026-01-01", 1, "2026-01-02") == 2
     assert learning.streak_update("2026-01-01", 5, "2026-01-03") == 6  # one missed day forgiven
     assert learning.streak_update("2026-01-01", 5, "2026-01-05") == 1
+
+
+def test_admin_manages_learners(client, monkeypatch):
+    monkeypatch.setenv("ADMIN_EMAILS", "boss@b.co")
+    blocked = client.post("/api/auth/register", json={"email": "a@b.co", "password": "hunter2hunter2", "name": "Ann"})
+    assert blocked.status_code == 403  # invite-only once an admin exists
+    boss = register(client, "boss@b.co")
+    assert client.get("/api/me", headers=boss).json()["admin"] is True
+
+    r = client.post("/api/admin/users", headers=boss, json={"email": "Ann@B.co", "password": "hunter2hunter2", "name": "Ann"})
+    assert r.status_code == 201, r.text
+    ann_id = r.json()["id"]
+    ann = {"Authorization": f"Bearer {client.post('/api/auth/login', json={'email': 'ann@b.co', 'password': 'hunter2hunter2'}).json()['access_token']}"}
+    assert client.get("/api/admin/users", headers=ann).status_code == 403
+    assert [u["email"] for u in client.get("/api/admin/users", headers=boss).json()] == ["ann@b.co", "boss@b.co"]
+
+    client.post("/api/sessions", headers=ann, json={"lesson": "c01.s01", "kind": "lesson", "correct": 9, "total": 10,
+                                                   "seconds": 300, "local_day": "2026-12-16", "items": [{"id": "k.a", "correct": True}]})
+    assert client.get(f"/api/admin/users/{ann_id}", headers=boss).json()["progress"]["lessons"]["c01.s01"]["best"] == 8
+
+    r = client.patch(f"/api/admin/users/{ann_id}", headers=boss, json={"name": "Anna", "email": "anna@b.co", "password": "newpass123"})
+    assert r.json()["name"] == "Anna" and r.json()["email"] == "anna@b.co"
+    assert client.post("/api/auth/login", json={"email": "ann@b.co", "password": "hunter2hunter2"}).status_code == 401
+    assert client.post("/api/auth/login", json={"email": "anna@b.co", "password": "newpass123"}).status_code == 200
+
+    assert client.delete(f"/api/admin/users/{ann_id}/progress", headers=boss).status_code == 204
+    detail = client.get(f"/api/admin/users/{ann_id}", headers=boss).json()
+    assert detail["progress"]["lessons"] == {} and detail["xp"] == 0
+
+    assert client.delete(f"/api/admin/users/{ann_id}", headers=boss).status_code == 204
+    assert client.get(f"/api/admin/users/{ann_id}", headers=boss).status_code == 404
+    assert client.post("/api/auth/login", json={"email": "anna@b.co", "password": "newpass123"}).status_code == 401
+    boss_id = next(u["id"] for u in client.get("/api/admin/users", headers=boss).json())
+    assert client.delete(f"/api/admin/users/{boss_id}", headers=boss).status_code == 400
