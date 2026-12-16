@@ -225,7 +225,7 @@ function Result({ plan, score, result, error, retry }: { plan: Plan; score: { co
         {failedChapter && <p className="muted">You need {PASS} to move on. Redo a lesson or two from this chapter, then try again. It gets easier.</p>}
         {error && <p className="error" role="alert">{error} <button className="btn btn-ghost" onClick={retry}>Try again</button></p>}
       </div>
-      <div className="footer stack" style={{ gap: 10 }}>
+      <div className="footer stack tight">
         <button className="btn btn-primary btn-block" autoFocus onClick={() => navigate('/')} disabled={!result && !error}>Continue</button>
       </div>
     </div>

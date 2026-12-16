@@ -92,8 +92,7 @@ def login(body: Credentials, response: Response):
         raise HTTPException(429, "Too many wrong passwords. Wait 15 minutes, then try again.")
     link = db.get(f"EMAIL#{body.email}", "USER")
     user = link and db.get(f"USER#{link['user_id']}", "PROFILE")
-    # Same message either way so the endpoint doesn't reveal which emails exist.
-    # Hash even for unknown emails so response time doesn't leak which accounts exist.
+    # Same message and the same hashing work for unknown emails, so neither reveals which accounts exist.
     if not auth.verify_password(body.password, user["password"] if user else "scrypt$00$00"):
         if active:
             db.update(fail_pk, "COUNT", "ADD n :one", {":one": 1})

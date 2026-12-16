@@ -42,7 +42,6 @@ export interface Line {
 export interface Scenario {
   id: string // "sc.restaurant"
   title: string
-  icon: string // one emoji
   setting: string // one sentence scene description
   minChapter: number // chapter number after which it unlocks
   lines: Line[] // 6 to 10 lines, alternating, the learner speaks the 'you' lines
