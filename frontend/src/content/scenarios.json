@@ -2,7 +2,6 @@
   {
     "id": "sc.meet",
     "title": "Meeting someone new",
-    "icon": "👋",
     "setting": "A friendly coworker introduces themselves on your first day.",
     "minChapter": 7,
     "lines": [
@@ -89,7 +88,6 @@
   {
     "id": "sc.numbers",
     "title": "Numbers and phone numbers",
-    "icon": "🔢",
     "setting": "A new friend counts with you, then asks for your phone number.",
     "minChapter": 7,
     "lines": [
@@ -187,7 +185,6 @@
   {
     "id": "sc.konbini",
     "title": "At the convenience store",
-    "icon": "🏪",
     "setting": "You buy a rice ball at a convenience store counter.",
     "minChapter": 8,
     "lines": [
@@ -276,7 +273,6 @@
   {
     "id": "sc.cafe",
     "title": "Ordering at a cafe",
-    "icon": "☕",
     "setting": "You order a coffee at the counter of a busy cafe.",
     "minChapter": 8,
     "lines": [
@@ -388,7 +384,6 @@
   {
     "id": "sc.restaurant",
     "title": "At a restaurant",
-    "icon": "🍱",
     "setting": "You sit down at a Japanese restaurant and order a meal.",
     "minChapter": 9,
     "lines": [
@@ -502,7 +497,6 @@
   {
     "id": "sc.directions",
     "title": "Asking directions",
-    "icon": "🗺️",
     "setting": "You are lost on a street and a passerby offers to help.",
     "minChapter": 9,
     "lines": [
@@ -590,7 +584,6 @@
   {
     "id": "sc.station",
     "title": "At the train station",
-    "icon": "🚄",
     "setting": "You buy a bullet train ticket to Kyoto at the ticket window.",
     "minChapter": 9,
     "lines": [
@@ -701,7 +694,6 @@
   {
     "id": "sc.weekend",
     "title": "Talking about your weekend",
-    "icon": "🎬",
     "setting": "On Monday morning a coworker asks what you did over the weekend.",
     "minChapter": 10,
     "lines": [
@@ -808,7 +800,6 @@
   {
     "id": "sc.plans",
     "title": "Making plans with a friend",
-    "icon": "📅",
     "setting": "A friend asks about your plans for the coming weekend.",
     "minChapter": 11,
     "lines": [
@@ -913,7 +904,6 @@
   {
     "id": "sc.clothes",
     "title": "Shopping for clothes",
-    "icon": "👕",
     "setting": "You are looking for a shirt in a clothing shop.",
     "minChapter": 12,
     "lines": [
@@ -1003,7 +993,6 @@
   {
     "id": "sc.hotel",
     "title": "Checking in at a hotel",
-    "icon": "🏨",
     "setting": "You arrive at the front desk of your hotel in the evening.",
     "minChapter": 13,
     "lines": [
@@ -1110,7 +1099,6 @@
   {
     "id": "sc.doctor",
     "title": "At the doctor",
-    "icon": "🩺",
     "setting": "You feel unwell and visit a local clinic.",
     "minChapter": 14,
     "lines": [
@@ -1220,7 +1208,6 @@
   {
     "id": "sc.hobbies",
     "title": "Hobby small talk",
-    "icon": "🎨",
     "setting": "At a party, someone asks about your hobbies and travels.",
     "minChapter": 15,
     "lines": [
@@ -1325,7 +1312,6 @@
   {
     "id": "sc.casual",
     "title": "Casual chat with a friend",
-    "icon": "😄",
     "setting": "You bump into a close friend you have not seen for a while.",
     "minChapter": 16,
     "lines": [

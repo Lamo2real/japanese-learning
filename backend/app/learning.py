@@ -27,26 +27,33 @@ def _clamp_d(d: float) -> float:
     return min(10.0, max(1.0, d))
 
 
+def _init_d(g: int) -> float:
+    return W[4] - (g - 3) * W[5]
+
+
 def srs_update(state: dict | None, correct: bool, now: datetime) -> dict:
     g = 3 if correct else 1
     if not state or not state.get("stability"):
-        s, d = W[g - 1], _clamp_d(W[4] - (g - 3) * W[5])
+        s, d = W[g - 1], _clamp_d(_init_d(g))
         lapses = 0 if correct else 1
     else:
         s, d, lapses = float(state["stability"]), float(state["difficulty"]), int(state.get("lapses", 0))
         last = datetime.fromisoformat(state["last"])
         elapsed = max(0.0, (now - last).total_seconds() / 86400)
         r = (1 + FACTOR * elapsed / s) ** DECAY
-        d = _clamp_d(W[7] * (W[4]) + (1 - W[7]) * (d - W[6] * (g - 3)))
+        d = _clamp_d(W[7] * _init_d(4) + (1 - W[7]) * (d - W[6] * (g - 3)))  # mean reversion toward an Easy start
         if correct:
             s = s * (math.exp(W[8]) * (11 - d) * s ** -W[9] * (math.exp(W[10] * (1 - r)) - 1) + 1)
         else:
             s = min(s, W[11] * d ** -W[12] * ((s + 1) ** W[13] - 1) * math.exp(W[14] * (1 - r)))
             lapses += 1
     due = now + (timedelta(days=max(1, round(s))) if correct else timedelta(minutes=10))
-    utc = lambda t: t.astimezone(timezone.utc).isoformat()  # noqa: E731
     return {"stability": round(s, 4), "difficulty": round(d, 4), "lapses": lapses,
-            "reps": int((state or {}).get("reps", 0)) + 1, "last": utc(now), "due": utc(due)}
+            "reps": int((state or {}).get("reps", 0)) + 1, "last": _utc(now), "due": _utc(due)}
+
+
+def _utc(t: datetime) -> str:
+    return t.astimezone(timezone.utc).isoformat()
 
 
 def streak_update(last_day: str | None, streak: int, today: str) -> int:

@@ -23,9 +23,9 @@ export default function Speak({ ctx, path }: { ctx: Ctx; path: string }) {
         const open = chapterUnlocked(c, ctx.progress)
         const best = ctx.progress.lessons[s.id]?.best
         return (
-          <button key={s.id} className="scenario glass" disabled={!open} onClick={() => navigate(`/speak/${s.id}`)} style={{ opacity: open ? 1 : 0.55 }}>
+          <button key={s.id} className="scenario glass" disabled={!open} onClick={() => navigate(`/speak/${s.id}`)}>
             <span className="mark num" aria-label={`Chapter ${s.minChapter}`}>{s.minChapter}</span>
-            <span style={{ flex: 1 }}><b>{s.title}</b><br /><span className="small muted">{open ? s.setting : `Opens with chapter ${s.minChapter}`}</span></span>
+            <span className="grow"><b>{s.title}</b><br /><span className="small muted">{open ? s.setting : `Opens with chapter ${s.minChapter}`}</span></span>
             {best ? <b className="num">{best}/10</b> : !open && <Lock size={18} />}
           </button>
         )
@@ -96,23 +96,23 @@ function RolePlay({ sc, ctx }: { sc: Scenario; ctx: Ctx }) {
     <div className="stack">
       <div className="row">
         <button className="icon-btn" onClick={() => navigate('/speak')} aria-label="Back to all scenes"><ArrowLeft size={22} /></button>
-        <div><h1 className="screen-title" style={{ margin: 0 }}>{sc.title}</h1><p className="small muted">{sc.setting}</p></div>
+        <div><h1 className="screen-title flush">{sc.title}</h1><p className="small muted">{sc.setting}</p></div>
       </div>
-      <div className="panel glass stack" style={{ gap: 12 }}>
+      <div className="panel glass stack chat">
         {sc.lines.slice(0, Math.min(step + 1, sc.lines.length)).map((l, i) => {
           const hidden = l.who === 'you' && i === step && !done
           return (
             <div key={i} className={`bubble ${l.who}`}>
               <p className="jp" lang="ja">{display(l.jp)}</p>
               <p className="small muted">{hidden || ctx.settings.romaji ? `${romaji(l.jp)} · ` : ''}{l.en}</p>
-              {l.who === 'them' && <button className="icon-btn" style={{ width: 36, height: 36, marginTop: 6 }} onClick={() => say(l.jp)} aria-label="Hear again"><Volume2 size={18} /></button>}
+              {l.who === 'them' && <button className="icon-btn replay" onClick={() => say(l.jp)} aria-label="Hear again"><Volume2 size={18} /></button>}
             </div>
           )
         })}
         <div ref={bottom} />
       </div>
       {!done && line?.who === 'you' && (
-        <div className="panel glass strong stack" style={{ justifyItems: 'center', textAlign: 'center' }}>
+        <div className="panel glass strong stack your-turn">
           <p><b>Your turn.</b> Say the pink line.</p>
           {canListen() && (
             <button className={`mic ${state === 'listening' ? 'on' : ''}`} onClick={speak} disabled={state === 'listening'} aria-label="Tap and speak"><Mic size={44} /></button>

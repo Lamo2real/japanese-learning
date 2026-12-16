@@ -124,10 +124,10 @@ function TypeIt({ item, onAnswer, graded, dictate = false }: { item: Item; onAns
         <p className="ask">{prompt}</p>
         {dictate ? <SoundButton jp={item.jp} big /> : item.kind !== 'kana' && <p className="meaning">{item.en}</p>}
         {!dictate && !graded && item.kind !== 'kana' && <SoundButton jp={item.jp} />}
-        <input ref={ref} className="input jp" lang="ja" style={{ fontSize: '1.6rem', textAlign: 'center' }}
+        <input ref={ref} className="input input-big jp" lang="ja"
           aria-label="Your answer in kana" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false}
           onInput={(e) => setVal(e.currentTarget.value)} placeholder={kata ? 'カタカナ' : 'ひらがな'} />
-        <p className="small muted" style={{ textAlign: 'center' }}>Use your phone's Japanese keyboard, or type romaji and it turns into kana.</p>
+        <p className="small muted centered">Use your phone's Japanese keyboard, or type romaji and it turns into kana.</p>
       </div>
       <div className="footer"><CheckButton disabled={!val.trim()} onClick={() => onAnswer(isCorrect(ref.current!.value, item))} /></div>
     </>
@@ -181,13 +181,13 @@ function Match({ items, onAnswer }: { items: Item[]; onAnswer: Answer }) {
     <div className="card glass strong">
       <p className="ask">Tap the matching pairs</p>
       <div className="match">
-        <div className="stack" style={{ gap: 10 }}>
+        <div className="stack tight">
           {left.map((i) => (
             <button key={i.id} className={`opt jp ${done.includes(i.id) ? 'done right' : ''}`} disabled={done.includes(i.id)}
               aria-pressed={sel === i.id} onClick={() => { setSel(i.id); say(i.jp) }} lang="ja">{display(i.jp)}</button>
           ))}
         </div>
-        <div className="stack" style={{ gap: 10 }}>
+        <div className="stack tight">
           {right.map((i) => (
             <button key={i.id} className={`opt ${done.includes(i.id) ? 'done right' : miss === i.id ? 'wrong' : ''}`}
               disabled={done.includes(i.id)} onClick={() => pickRight(i.id)}>{i.en}</button>
@@ -229,13 +229,13 @@ function Speak({ item, onAnswer }: { item: Item; onAnswer: Answer }) {
             <Mic size={44} aria-hidden="true" />
           </button>
         ) : <p className="hint">This browser can't listen. Say it out loud anyway (shadowing still works), then tap "I said it".</p>}
-        <p className="small muted" style={{ textAlign: 'center' }} role="status">
+        <p className="small muted centered" role="status">
           {state === 'listening' ? 'Listening… speak now.' : state === 'missed' ? `Heard "${heard || 'nothing'}". Listen once more and try again.`
             : state === 'error' ? 'The microphone is not available. Check the permission, or skip.' : 'Tap the microphone, then speak.'}
         </p>
       </div>
       <div className="footer row">
-        <button className="btn btn-ghost" style={{ flex: 1 }} onClick={() => onAnswer(true, { skip: true })}>
+        <button className="btn btn-ghost grow" onClick={() => onAnswer(true, { skip: true })}>
           {canListen() ? "Can't talk now" : 'I said it'}
         </button>
       </div>
@@ -252,7 +252,7 @@ function Reading({ item, onAnswer }: { item: Item; onAnswer: Answer }) {
       <div className="card glass strong">
         <p className="ask">How do you read this? Type it in romaji</p>
         <Prompt item={item} showRomaji={false} />
-        <input ref={ref} className="input" style={{ fontSize: '1.4rem', textAlign: 'center' }} value={val} onChange={(e) => setVal(e.target.value)}
+        <input ref={ref} className="input input-big" value={val} onChange={(e) => setVal(e.target.value)}
           aria-label="How it is read, in romaji" autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} placeholder="romaji" />
       </div>
       <div className="footer"><CheckButton disabled={!val.trim()} onClick={() => onAnswer(readingCorrect(val, item))} /></div>

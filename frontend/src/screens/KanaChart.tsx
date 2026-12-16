@@ -30,7 +30,7 @@ export default function KanaChart() {
       </div>
       <p className="muted">Tap any kana to hear it.</p>
       <section className="panel glass"><div className="kana-grid">{LAYOUT.flatMap((row) => [...row.padEnd(5)].map(cell))}</div></section>
-      <h2 style={{ fontSize: '1.3rem' }}>With marks (voiced)</h2>
+      <h2 className="panel-title">With marks (voiced)</h2>
       <section className="panel glass"><div className="kana-grid">{DAKUTEN_TABLE.map(([k], i) => cell(k, i))}</div></section>
     </div>
   )

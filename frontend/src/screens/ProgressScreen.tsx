@@ -30,7 +30,6 @@ export default function ProgressScreen({ ctx }: { ctx: Ctx }) {
   const minutes = Math.round(p.history.reduce((a, h) => a + h.seconds, 0) / 60)
   const kanaTable = kata ? KATAKANA_TABLE : HIRAGANA_TABLE
 
-  // bar chart geometry
   const W = 640, H = 220, pad = { l: 28, r: 8, t: 12, b: 24 }
   const bw = recent.length ? Math.min(32, (W - pad.l - pad.r) / recent.length) : 0
   const y = (g: number) => pad.t + (H - pad.t - pad.b) * (1 - g / 10)
@@ -48,14 +47,14 @@ export default function ProgressScreen({ ctx }: { ctx: Ctx }) {
 
       <section className="panel glass stack">
         <div className="row spread">
-          <h2 style={{ fontSize: '1.25rem' }}>Recent grades</h2>
-          <button className="btn btn-ghost" style={{ minHeight: 40, padding: '0 16px', fontSize: '0.9rem' }} onClick={() => setTable(!table)} aria-pressed={table}>
+          <h2 className="panel-title">Recent grades</h2>
+          <button className="btn btn-ghost btn-small" onClick={() => setTable(!table)} aria-pressed={table}>
             {table ? 'Show chart' : 'Show table'}
           </button>
         </div>
         {!recent.length && <p className="muted">Finish your first lesson and your grades appear here.</p>}
         {recent.length > 0 && !table && (
-          <div style={{ position: 'relative' }}>
+          <div className="chart-wrap">
             <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Bar chart of your last ${recent.length} grades`} onMouseLeave={() => setHover(null)}>
               {[0, 5, 10].map((g) => (
                 <g key={g}>
@@ -76,23 +75,23 @@ export default function ProgressScreen({ ctx }: { ctx: Ctx }) {
               })}
             </svg>
             {hover !== null && recent[hover] && (
-              <div className="glass strong small" style={{ position: 'absolute', top: 0, left: `${Math.min(70, (hover / recent.length) * 100)}%`, padding: '8px 12px', pointerEvents: 'none' }}>
+              <div className="tip glass strong small" style={{ left: `${Math.min(70, (hover / recent.length) * 100)}%` }}>
                 <b className="num">{recent[hover].grade}/10</b> · {label(recent[hover].lesson)}<br />
                 <span className="muted num">{new Date(recent[hover].at).toLocaleDateString()} · {recent[hover].correct}/{recent[hover].total} right</span>
               </div>
             )}
-            <div className="row small muted" style={{ marginTop: 8, gap: 16 }}>
-              <span className="row" style={{ gap: 6 }}><i style={{ width: 12, height: 12, borderRadius: 3, background: 'var(--blossom)' }} />Lesson</span>
-              <span className="row" style={{ gap: 6 }}><i style={{ width: 12, height: 12, borderRadius: 3, background: 'var(--amber)' }} />Chapter test</span>
+            <div className="legend small muted">
+              <span><i style={{ background: 'var(--blossom)' }} />Lesson</span>
+              <span><i style={{ background: 'var(--amber)' }} />Chapter test</span>
             </div>
           </div>
         )}
         {recent.length > 0 && table && (
-          <table className="small" style={{ width: '100%', borderCollapse: 'collapse' }}>
-            <thead><tr style={{ textAlign: 'left' }}><th>Date</th><th>Lesson</th><th className="num">Right</th><th className="num">Grade</th></tr></thead>
+          <table className="grades small">
+            <thead><tr><th>Date</th><th>Lesson</th><th className="num">Right</th><th className="num">Grade</th></tr></thead>
             <tbody>{[...recent].reverse().map((h) => (
-              <tr key={h.at} style={{ borderTop: '1px solid var(--line)' }}>
-                <td style={{ padding: '8px 0' }}>{new Date(h.at).toLocaleDateString()}</td><td>{label(h.lesson)}</td>
+              <tr key={h.at}>
+                <td>{new Date(h.at).toLocaleDateString()}</td><td>{label(h.lesson)}</td>
                 <td className="num">{h.correct}/{h.total}</td><td className="num"><b>{h.grade}</b></td>
               </tr>))}
             </tbody>
@@ -102,7 +101,7 @@ export default function ProgressScreen({ ctx }: { ctx: Ctx }) {
 
       <section className="panel glass stack">
         <div className="row spread">
-          <h2 style={{ fontSize: '1.25rem' }}>Kana memory</h2>
+          <h2 className="panel-title">Kana memory</h2>
           <div className="seg" role="group" aria-label="Alphabet">
             <button aria-pressed={!kata} onClick={() => setKata(false)}>ひらがな</button>
             <button aria-pressed={kata} onClick={() => setKata(true)}>カタカナ</button>
@@ -114,8 +113,8 @@ export default function ProgressScreen({ ctx }: { ctx: Ctx }) {
             return <div key={k} style={{ background: lv.bg, color: lv.fg }} title={`${k} (${r}): ${lv.label}`} lang="ja">{k}</div>
           })}
         </div>
-        <div className="row small muted" style={{ flexWrap: 'wrap', gap: 14 }}>
-          {LEVELS.map((l) => <span key={l.label} className="row" style={{ gap: 6 }}><i style={{ width: 14, height: 14, borderRadius: 4, background: l.bg, boxShadow: 'inset 0 0 0 1px var(--line)' }} />{l.label}</span>)}
+        <div className="legend small muted">
+          {LEVELS.map((l) => <span key={l.label}><i style={{ background: l.bg }} />{l.label}</span>)}
         </div>
       </section>
     </div>

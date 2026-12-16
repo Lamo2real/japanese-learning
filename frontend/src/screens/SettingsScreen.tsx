@@ -49,7 +49,7 @@ export default function SettingsScreen({ ctx }: { ctx: Ctx }) {
         <Tree {...tree} id="app" icon={Download} title="App" sub="Install on this device">
           {isInstalled()
             ? <Leaf label="Installed" help="You're using the app. Nothing to download."><span /></Leaf>
-            : <div className="leaf" style={{ display: 'grid', gap: 10 }}><InstallHelp platform={detectPlatform()} /></div>}
+            : <div className="leaf stack tight"><InstallHelp platform={detectPlatform()} /></div>}
           <Leaf label="Version"><span className="muted num">{__APP_VERSION__}</span></Leaf>
         </Tree>
       </div>

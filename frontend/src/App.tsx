@@ -117,10 +117,10 @@ export default function App() {
 
   const scene = <Sakura density={settings.petals} />
 
-  if (state === 'loading') return <>{scene}<div className="center" style={{ position: 'relative', zIndex: 1 }}><p className="jp" style={{ fontSize: '2rem' }}>さくらみち</p></div></>
+  if (state === 'loading') return <>{scene}<div className="center above"><p className="jp wordmark">さくらみち</p></div></>
   if (state === 'offline') {
-    return <>{scene}<div className="center" style={{ position: 'relative', zIndex: 1 }}><div className="panel glass stack" role="alert">
-      <p className="jp" style={{ fontSize: '2rem', margin: 0 }}>さくらみち</p>
+    return <>{scene}<div className="center above"><div className="panel glass stack" role="alert">
+      <p className="jp wordmark">さくらみち</p>
       <p>No connection right now. You're still logged in.</p>
       <button className="btn btn-primary" onClick={boot}>Try again</button>
     </div></div></>
