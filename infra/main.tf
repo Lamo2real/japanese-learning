@@ -35,3 +35,9 @@ locals {
 }
 
 data "aws_caller_identity" "me" {}
+
+variable "admin_emails" {
+  description = "Comma-separated emails of admins (set from the ADMIN_EMAILS GitHub repo variable)"
+  type        = string
+  default     = ""
+}

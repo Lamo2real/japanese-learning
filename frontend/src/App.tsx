@@ -1,9 +1,11 @@
-import { BarChart3, BookOpen, Map, Mic, Settings as SettingsIcon } from 'lucide-react'
+import { BarChart3, BookOpen, Map, Mic, Settings as SettingsIcon, Users } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { api, ApiError, DEFAULT_SETTINGS, refresh, type Me, type Progress, type Settings } from './api'
 import Sakura from './components/Sakura'
+import { UpdateBar, WhatsNew } from './components/Updates'
 import { setRate, setSounds } from './speech'
+import Admin from './screens/Admin'
 import Auth from './screens/Auth'
 import Home from './screens/Home'
 import KanaChart from './screens/KanaChart'
@@ -40,6 +42,7 @@ export interface Ctx {
   reload: () => Promise<void>
   saveSettings: (s: Settings) => void
   signOut: () => void
+  showWhatsNew: () => void
 }
 
 const PENDING = 'kp_settings_pending'
@@ -50,6 +53,7 @@ export default function App() {
   const [state, setState] = useState<'loading' | 'out' | 'in' | 'offline'>('loading')
   const [me, setMe] = useState<Me | null>(null)
   const [progress, setProgress] = useState<Progress>(EMPTY)
+  const [whatsNew, setWhatsNew] = useState(false)
   const [settings, setSettings] = useState<Settings>(() => ({ ...DEFAULT_SETTINGS, ...JSON.parse(localStorage.getItem('kp_settings') ?? '{}') }))
 
   const apply = (s: Settings) => {
@@ -108,6 +112,7 @@ export default function App() {
       apply(s)
       pushSettings(s)
     },
+    showWhatsNew: () => setWhatsNew(true),
     signOut: () => {
       setMe(null)
       setState('out')
@@ -115,7 +120,7 @@ export default function App() {
     },
   }
 
-  const scene = <Sakura density={settings.petals} />
+  const scene = <><Sakura density={settings.petals} /><UpdateBar /></>
 
   if (state === 'loading') return <>{scene}<div className="center above"><p className="jp wordmark">さくらみち</p></div></>
   if (state === 'offline') {
@@ -142,6 +147,7 @@ export default function App() {
     { to: '/kana', label: 'Kana', icon: BookOpen },
     { to: '/progress', label: 'Progress', icon: BarChart3 },
     { to: '/settings', label: 'Settings', icon: SettingsIcon },
+    ...(me?.admin ? [{ to: '/admin', label: 'Learners', icon: Users }] : []),
   ]
   const active = tabs.slice().reverse().find((t) => path === t.to || (t.to !== '/' && path.startsWith(t.to)))?.to ?? '/'
 
@@ -158,12 +164,14 @@ export default function App() {
             </button>
           ))}
         </nav>
+        <WhatsNew admin={!!me?.admin} open={whatsNew} onClose={() => setWhatsNew(false)} />
         <main className="main">
           {active === '/' && <Home ctx={ctx} />}
           {active === '/speak' && <Speak ctx={ctx} path={path} />}
           {active === '/kana' && <KanaChart />}
           {active === '/progress' && <ProgressScreen ctx={ctx} />}
           {active === '/settings' && <SettingsScreen ctx={ctx} />}
+          {active === '/admin' && <Admin ctx={ctx} path={path} />}
         </main>
       </div>
     </>

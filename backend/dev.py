@@ -2,6 +2,7 @@
 import os
 
 os.environ.setdefault("JWT_SECRET", "dev-only-secret-dev-only-secret-dev-only")
+os.environ.setdefault("ADMIN_EMAILS", "admin@example.test")
 os.environ.setdefault("AWS_DEFAULT_REGION", "eu-north-1")
 os.environ.setdefault("AWS_ACCESS_KEY_ID", "dev")
 os.environ.setdefault("AWS_SECRET_ACCESS_KEY", "dev")

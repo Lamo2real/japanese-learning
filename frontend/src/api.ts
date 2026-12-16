@@ -55,7 +55,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   let r = await go()
   if (r.status === 401 && (await refresh())) r = await go()
   if (!r.ok) throw await readError(r)
-  return r.json()
+  return r.status === 204 ? (undefined as T) : r.json()
 }
 
 export async function authenticate(kind: 'login' | 'register', body: Record<string, string>) {
@@ -71,7 +71,7 @@ export async function logout() {
   access = null
 }
 
-export interface Me { email: string; name: string; xp: number; streak: number; best_streak: number; last_day?: string; settings: Partial<Settings> }
+export interface Me { email: string; name: string; xp: number; streak: number; best_streak: number; last_day?: string; settings: Partial<Settings>; admin?: boolean }
 export interface Progress {
   lessons: Record<string, { best: number; last: number; attempts: number }>
   history: { at: string; lesson: string; kind: string; grade: number; correct: number; total: number; seconds: number }[]

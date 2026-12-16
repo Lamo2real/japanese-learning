@@ -46,10 +46,11 @@ export default function SettingsScreen({ ctx }: { ctx: Ctx }) {
           <Leaf label="Theme"><Seg label="Theme" value={s.theme} options={[['night', 'Night'], ['day', 'Day']]} onPick={(v) => set('theme', v)} /></Leaf>
           <Leaf label="Falling petals"><Seg label="Falling petals" value={s.petals} options={[['many', 'Many'], ['few', 'Few'], ['off', 'Off']]} onPick={(v) => set('petals', v)} /></Leaf>
         </Tree>
-        <Tree {...tree} id="app" icon={Download} title="App" sub="Install on this device">
+        <Tree {...tree} id="app" icon={Download} title="App" sub="Install, updates and version">
           {isInstalled()
             ? <Leaf label="Installed" help="You're using the app. Nothing to download."><span /></Leaf>
             : <div className="leaf stack tight"><InstallHelp platform={detectPlatform()} /></div>}
+          <Leaf label="What’s new" help="Changes in the latest update"><button className="btn btn-ghost" data-spot="whats-new" onClick={ctx.showWhatsNew}>Show</button></Leaf>
           <Leaf label="Version"><span className="muted num">{__APP_VERSION__}</span></Leaf>
         </Tree>
       </div>

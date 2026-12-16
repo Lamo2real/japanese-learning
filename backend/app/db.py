@@ -12,7 +12,7 @@ import os
 from functools import lru_cache
 
 import boto3
-from boto3.dynamodb.conditions import Key
+from boto3.dynamodb.conditions import Attr, Key
 
 
 @lru_cache
@@ -30,6 +30,29 @@ def put(item: dict, **kwargs):
     table().put_item(Item=item, **kwargs)
 
 
+def delete(pk: str, sk: str, **kwargs):
+    table().delete_item(Key={"pk": pk, "sk": sk}, **kwargs)
+
+
+def delete_all(pk: str, prefix: str = ""):
+    """Deletes every item under pk (or only those whose sk starts with prefix)."""
+    with table().batch_writer() as batch:
+        for item in query_prefix(pk, prefix):
+            batch.delete_item(Key={"pk": item["pk"], "sk": item["sk"]})
+
+
+def profiles() -> list[dict]:
+    """Every learner profile. shortcut: a full table scan, fine for a few thousand learners; add a GSI beyond that."""
+    kwargs = {"FilterExpression": Attr("sk").eq("PROFILE")}
+    items = []
+    while True:
+        page = table().scan(**kwargs)
+        items += page["Items"]
+        if "LastEvaluatedKey" not in page:
+            return items
+        kwargs["ExclusiveStartKey"] = page["LastEvaluatedKey"]
+
+
 def update(pk: str, sk: str, expr: str, values: dict, **kwargs) -> dict:
     """Change only the named attributes, so concurrent writers don't erase each other's fields."""
     return table().update_item(Key={"pk": pk, "sk": sk}, UpdateExpression=expr, ExpressionAttributeValues=values,
@@ -38,7 +61,8 @@ def update(pk: str, sk: str, expr: str, values: dict, **kwargs) -> dict:
 
 def query_prefix(pk: str, prefix: str, newest: int | None = None) -> list[dict]:
     """All items under pk whose sk starts with prefix, oldest first. newest=N reads only the last N."""
-    kwargs = {"KeyConditionExpression": Key("pk").eq(pk) & Key("sk").begins_with(prefix)}
+    cond = Key("pk").eq(pk)
+    kwargs = {"KeyConditionExpression": cond & Key("sk").begins_with(prefix) if prefix else cond}
     if newest:
         return table().query(**kwargs, ScanIndexForward=False, Limit=newest)["Items"][::-1]
     items = []
