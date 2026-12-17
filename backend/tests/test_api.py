@@ -10,6 +10,7 @@ from moto import mock_aws  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app import auth, db, learning  # noqa: E402
+from app import main  # noqa: E402
 from app.main import app  # noqa: E402
 
 
@@ -37,6 +38,15 @@ def test_register_login_me(client):
     assert client.post("/api/auth/login", json={"email": "a@b.co", "password": "hunter2hunter2"}).status_code == 200
     assert client.get("/api/me").status_code == 401
     assert client.get("/api/me", headers={"Authorization": "Bearer junk"}).status_code == 401
+
+
+def test_register_rejects_bad_names_and_emails(client):
+    ok = {"email": "c@b.co", "password": "hunter2hunter2", "name": "  Cy  "}
+    for bad in ({"name": "   "}, {"name": "x" * 41}, {"name": "Cy\u202e"}, {"name": "Cy\x07"},
+                {"email": "c\u00e9@b.co"}, {"email": "c\x7f@b.co"}):
+        assert client.post("/api/auth/register", json={**ok, **bad}).status_code == 422, bad
+    h = {"Authorization": f"Bearer {client.post('/api/auth/register', json=ok).json()['access_token']}"}
+    assert client.get("/api/me", headers=h).json()["name"] == "Cy"
 
 
 def test_refresh_rotates_and_detects_reuse(client, monkeypatch):
@@ -115,6 +125,9 @@ def test_session_updates_progress(client):
     assert client.get("/api/progress", headers=h).json()["lessons"]["c1.s1"]["attempts"] == 3
     assert client.put("/api/settings", json={"settings": {"theme": "night", "speed": 0.9}}, headers=h).status_code == 200
     assert client.get("/api/me", headers=h).json()["settings"]["speed"] == 0.9
+    assert client.put("/api/settings", json={"settings": {"a": [1.5]}}, headers=h).status_code == 200
+    assert client.get("/api/me", headers=h).json()["settings"] == {"a": [1.5]}
+    assert client.put("/api/settings", json={"settings": {"big": "x" * 5000}}, headers=h).status_code == 413
 
 
 def test_grade_rubric():
@@ -145,7 +158,10 @@ def test_admin_manages_learners(client, monkeypatch):
     monkeypatch.setenv("ADMIN_EMAILS", "boss@b.co")
     anyone = register(client, "walk-in@b.co")  # sign-up stays open to everyone
     assert client.get("/api/me", headers=anyone).json()["admin"] is False
-    boss = register(client, "boss@b.co")
+    assert client.post("/api/auth/register", json={"email": "Boss@b.co", "password": "hunter2hunter2", "name": "x"}).status_code == 403
+    main.create_user("boss@b.co", "Boss", "hunter2hunter2")  # the owner's account exists before sign-up opens
+    r = client.post("/api/auth/login", json={"email": "boss@b.co", "password": "hunter2hunter2"})
+    boss = {"Authorization": f"Bearer {r.json()['access_token']}"}
     assert client.get("/api/me", headers=boss).json()["admin"] is True
 
     r = client.post("/api/admin/users", headers=boss, json={"email": "Ann@B.co", "password": "hunter2hunter2", "name": "Ann"})
@@ -153,6 +169,7 @@ def test_admin_manages_learners(client, monkeypatch):
     ann_id = r.json()["id"]
     ann = {"Authorization": f"Bearer {client.post('/api/auth/login', json={'email': 'ann@b.co', 'password': 'hunter2hunter2'}).json()['access_token']}"}
     assert client.get("/api/admin/users", headers=ann).status_code == 403
+    assert client.post("/api/auth/register", json={"email": "walk-in@b.co", "password": "hunter2hunter2", "name": "x"}).status_code == 409
     assert [u["email"] for u in client.get("/api/admin/users", headers=boss).json()] == ["ann@b.co", "boss@b.co", "walk-in@b.co"]
 
     client.post("/api/sessions", headers=ann, json={"lesson": "c01.s01", "kind": "lesson", "correct": 9, "total": 10,
@@ -173,3 +190,8 @@ def test_admin_manages_learners(client, monkeypatch):
     assert client.post("/api/auth/login", json={"email": "anna@b.co", "password": "newpass123"}).status_code == 401
     boss_id = next(u["id"] for u in client.get("/api/admin/users", headers=boss).json())
     assert client.delete(f"/api/admin/users/{boss_id}", headers=boss).status_code == 400
+
+    # A stale profile that shares an email must not free the address its real owner still uses.
+    db.put({"pk": "USER#" + "0" * 32, "sk": "PROFILE", "email": "walk-in@b.co", "name": "Old"})
+    assert client.delete("/api/admin/users/" + "0" * 32, headers=boss).status_code == 204
+    assert client.post("/api/auth/login", json={"email": "walk-in@b.co", "password": "hunter2hunter2"}).status_code == 200
