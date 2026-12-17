@@ -13,6 +13,13 @@ export type Release = { id: string; date: string; changes: Change[] }
 
 export const RELEASES: Release[] = [
   {
+    id: '2026.12.18',
+    date: '18 December 2026',
+    changes: [
+      { kind: 'improved', title: 'Anyone can join', text: 'New learners sign up on their own with New here. No invite needed.' },
+    ],
+  },
+  {
     id: '2026.12.16.2',
     date: '16 December 2026',
     changes: [

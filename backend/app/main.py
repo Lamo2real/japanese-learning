@@ -88,9 +88,6 @@ def _login_response(response: Response, user_id: str, refresh: str) -> dict:
 
 @app.post("/api/auth/register")
 def register(body: Register, response: Response):
-    # With admins configured, accounts are invite-only: only an admin may sign themselves up.
-    if os.environ.get("ADMIN_EMAILS") and not is_admin(body.email):
-        raise HTTPException(403, "New accounts are added by the admin. Ask them to add you, then log in.")
     user_id = create_user(body.email, body.name, body.password)
     return _login_response(response, user_id, auth.issue_refresh(user_id))
 

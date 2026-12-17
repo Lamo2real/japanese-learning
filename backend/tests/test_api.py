@@ -143,8 +143,8 @@ def test_streak():
 
 def test_admin_manages_learners(client, monkeypatch):
     monkeypatch.setenv("ADMIN_EMAILS", "boss@b.co")
-    blocked = client.post("/api/auth/register", json={"email": "a@b.co", "password": "hunter2hunter2", "name": "Ann"})
-    assert blocked.status_code == 403  # invite-only once an admin exists
+    anyone = register(client, "walk-in@b.co")  # sign-up stays open to everyone
+    assert client.get("/api/me", headers=anyone).json()["admin"] is False
     boss = register(client, "boss@b.co")
     assert client.get("/api/me", headers=boss).json()["admin"] is True
 
@@ -153,7 +153,7 @@ def test_admin_manages_learners(client, monkeypatch):
     ann_id = r.json()["id"]
     ann = {"Authorization": f"Bearer {client.post('/api/auth/login', json={'email': 'ann@b.co', 'password': 'hunter2hunter2'}).json()['access_token']}"}
     assert client.get("/api/admin/users", headers=ann).status_code == 403
-    assert [u["email"] for u in client.get("/api/admin/users", headers=boss).json()] == ["ann@b.co", "boss@b.co"]
+    assert [u["email"] for u in client.get("/api/admin/users", headers=boss).json()] == ["ann@b.co", "boss@b.co", "walk-in@b.co"]
 
     client.post("/api/sessions", headers=ann, json={"lesson": "c01.s01", "kind": "lesson", "correct": 9, "total": 10,
                                                    "seconds": 300, "local_day": "2026-12-16", "items": [{"id": "k.a", "correct": True}]})
