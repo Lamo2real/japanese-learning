@@ -17,6 +17,7 @@ export const RELEASES: Release[] = [
     date: '18 December 2026',
     changes: [
       { kind: 'improved', title: 'Anyone can join', text: 'New learners sign up on their own with New here. No invite needed.' },
+      { kind: 'improved', title: 'Easier log in', text: 'Signed up before? The sign-in screen now notices and takes you straight to log in with your email filled in.' },
     ],
   },
   {

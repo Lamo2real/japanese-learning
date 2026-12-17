@@ -22,6 +22,11 @@ resource "aws_dynamodb_table" "main" {
   server_side_encryption {
     enabled = true
   }
+  # Caps what a flood of requests can cost on on-demand billing.
+  on_demand_throughput {
+    max_read_request_units  = 400
+    max_write_request_units = 200
+  }
 }
 
 resource "random_password" "jwt" {
@@ -69,12 +74,13 @@ resource "aws_lambda_function" "api" {
   source_code_hash = filebase64sha256(var.lambda_zip)
   memory_size      = 512 # scrypt password hashing wants the CPU that comes with memory
   timeout          = 15
+  # shortcut: no reserved_concurrent_executions; the lab account's concurrency limit may be too low to reserve any.
   environment {
     variables = {
       TABLE_NAME = aws_dynamodb_table.main.name
       # shortcut: secret lives in Lambda env (encrypted at rest, also in tf state); move to SSM if more people get console access.
       JWT_SECRET = random_password.jwt.result
-      # Who may manage learners; with any set, sign-up is closed to everyone else.
+      # Who is admin (manages learners); sign-up is open, but these emails can't self-register.
       ADMIN_EMAILS = var.admin_emails
     }
   }

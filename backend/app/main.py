@@ -1,5 +1,7 @@
+import json
 import os
 import re
+import unicodedata
 import time
 import uuid
 from datetime import datetime, timezone
@@ -27,6 +29,8 @@ def dec(v):
         return Decimal(str(v))
     if isinstance(v, dict):
         return {k: dec(x) for k, x in v.items()}
+    if isinstance(v, list):
+        return [dec(x) for x in v]
     return v
 
 
@@ -50,13 +54,24 @@ class Credentials(BaseModel):
     @classmethod
     def norm_email(cls, v: str) -> str:
         v = v.strip().lower()
-        if not EMAIL_RE.match(v):
+        if not EMAIL_RE.match(v) or not all("!" <= ch <= "~" for ch in v):
             raise ValueError("Enter a valid email address")
         return v
 
 
+def clean_name(v):
+    if not isinstance(v, str):
+        return v
+    v = v.strip()
+    if any(unicodedata.category(ch) in ("Cc", "Cf") for ch in v):  # Cf covers invisible bidi overrides
+        raise ValueError("Name has characters that can't be shown")
+    return v
+
+
 class Register(Credentials):
     name: str = Field(min_length=1, max_length=40)
+
+    _clean_name = field_validator("name", mode="before")(clean_name)
 
 
 def is_admin(email: str) -> bool:
@@ -66,8 +81,7 @@ def is_admin(email: str) -> bool:
 def create_user(email: str, name: str, password: str) -> str:
     user_id = uuid.uuid4().hex
     # Profile first, email link last: if the link write fails, the email stays free to retry.
-    # A profile nobody links to is harmless.
-    db.put({"pk": f"USER#{user_id}", "sk": "PROFILE", "email": email, "name": name.strip(),
+    db.put({"pk": f"USER#{user_id}", "sk": "PROFILE", "email": email, "name": name,
             "password": auth.hash_password(password), "created": int(time.time()),
             "xp": 0, "streak": 0, "best_streak": 0, "settings": {}})
     try:
@@ -75,6 +89,7 @@ def create_user(email: str, name: str, password: str) -> str:
                ConditionExpression="attribute_not_exists(pk)")
     except ClientError as e:
         if e.response["Error"]["Code"] == "ConditionalCheckFailedException":
+            db.delete(f"USER#{user_id}", "PROFILE")  # admin_list scans profiles, so don't leave this one behind
             raise HTTPException(409, "That email already has an account.")
         raise
     return user_id
@@ -88,6 +103,8 @@ def _login_response(response: Response, user_id: str, refresh: str) -> dict:
 
 @app.post("/api/auth/register")
 def register(body: Register, response: Response):
+    if is_admin(body.email):  # the owner already has an account; open sign-up must not let anyone claim it
+        raise HTTPException(403, "This email can't be used to sign up. Log in instead.")
     user_id = create_user(body.email, body.name, body.password)
     return _login_response(response, user_id, auth.issue_refresh(user_id))
 
@@ -96,19 +113,22 @@ def register(body: Register, response: Response):
 def login(body: Credentials, response: Response):
     now = int(time.time())
     fail_pk = f"LOGINFAIL#{body.email}"
-    fails = db.get(fail_pk, "COUNT")
-    active = fails and fails["until"] > now  # TTL deletion can lag for hours, so check the window here
-    if active and fails["n"] >= MAX_FAILS:
+    try:  # TTL deletion can lag for hours, so start a fresh window here once the old one ends
+        db.put({"pk": fail_pk, "sk": "COUNT", "n": 0, "until": now + FAIL_WINDOW, "ttl": now + FAIL_WINDOW},
+               ConditionExpression="attribute_not_exists(#u) OR #u <= :now",  # an ADD after TTL deletion leaves no until
+               ExpressionAttributeNames={"#u": "until"}, ExpressionAttributeValues={":now": now})
+    except ClientError as e:
+        if e.response["Error"]["Code"] != "ConditionalCheckFailedException":
+            raise
+    # Count the attempt before checking the password, so parallel guesses can't all read the same old count.
+    if db.update(fail_pk, "COUNT", "ADD n :one", {":one": 1})["n"] > MAX_FAILS:
         raise HTTPException(429, "Too many wrong passwords. Wait 15 minutes, then try again.")
     link = db.get(f"EMAIL#{body.email}", "USER")
     user = link and db.get(f"USER#{link['user_id']}", "PROFILE")
     # Same message and the same hashing work for unknown emails, so neither reveals which accounts exist.
     if not auth.verify_password(body.password, user["password"] if user else "scrypt$00$00"):
-        if active:
-            db.update(fail_pk, "COUNT", "ADD n :one", {":one": 1})
-        else:
-            db.put({"pk": fail_pk, "sk": "COUNT", "n": 1, "until": now + FAIL_WINDOW, "ttl": now + FAIL_WINDOW})
         raise HTTPException(401, "Email or password is wrong.")
+    db.update(fail_pk, "COUNT", "ADD n :minus", {":minus": -1})  # a right password isn't a failure
     return _login_response(response, link["user_id"], auth.issue_refresh(link["user_id"]))
 
 
@@ -236,6 +256,8 @@ class Settings(BaseModel):
 
 @app.put("/api/settings")
 def save_settings(body: Settings, user_id: str = Depends(current_user)):
+    if len(json.dumps(body.settings)) > 4096:
+        raise HTTPException(413, "Settings are too large.")
     _profile(user_id)
     db.update(f"USER#{user_id}", "PROFILE", "SET settings = :s", {":s": dec(body.settings)})
     return {"ok": True}
@@ -265,6 +287,8 @@ class UserEdit(BaseModel):
     password: str | None = Field(default=None, min_length=8, max_length=128)
     xp: int | None = Field(default=None, ge=0, le=10_000_000)
     streak: int | None = Field(default=None, ge=0, le=100_000)
+
+    _clean_name = field_validator("name", mode="before")(clean_name)
 
     @field_validator("email")
     @classmethod
@@ -299,7 +323,7 @@ def admin_edit(user_id: str, body: UserEdit, admin_id: str = Depends(current_adm
             if e.response["Error"]["Code"] == "ConditionalCheckFailedException":
                 raise HTTPException(409, "That email already has an account.")
             raise
-        db.delete(f"EMAIL#{p['email']}", "USER")
+        db.delete_if(f"EMAIL#{p['email']}", "USER", "user_id", user_id)
     sets = {k: v for k, v in body.model_dump(exclude_none=True).items() if k != "password"}
     if body.password:
         sets["password"] = auth.hash_password(body.password)
@@ -323,7 +347,7 @@ def admin_delete(user_id: str, admin_id: str = Depends(current_admin)):
     if user_id == admin_id:
         raise HTTPException(400, "You can't delete your own account.")
     p = _user_or_404(user_id)
-    db.delete(f"EMAIL#{p['email']}", "USER")  # first, so the address is free and nobody can log in
+    db.delete_if(f"EMAIL#{p['email']}", "USER", "user_id", user_id)  # first, so the address is free and nobody can log in
     db.delete_all(f"USER#{user_id}")  # open sessions end at their next refresh: /api/me finds no profile
 
 

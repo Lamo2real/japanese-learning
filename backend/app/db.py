@@ -13,6 +13,7 @@ from functools import lru_cache
 
 import boto3
 from boto3.dynamodb.conditions import Attr, Key
+from botocore.exceptions import ClientError
 
 
 @lru_cache
@@ -32,6 +33,15 @@ def put(item: dict, **kwargs):
 
 def delete(pk: str, sk: str, **kwargs):
     table().delete_item(Key={"pk": pk, "sk": sk}, **kwargs)
+
+
+def delete_if(pk: str, sk: str, attr: str, value) -> None:
+    """Deletes the item only while item[attr] == value; otherwise leaves it alone."""
+    try:
+        delete(pk, sk, ConditionExpression=Attr(attr).eq(value))
+    except ClientError as e:
+        if e.response["Error"]["Code"] != "ConditionalCheckFailedException":
+            raise
 
 
 def delete_all(pk: str, prefix: str = ""):
